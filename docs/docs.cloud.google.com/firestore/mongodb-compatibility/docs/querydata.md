@@ -1,18 +1,18 @@
 ---
 name: documents/docs.cloud.google.com/firestore/mongodb-compatibility/docs/querydata
 uri: https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/querydata
-title: Query databases in natural language with QueryData
+title: Query database in natural language with QueryData
 description: Use QueryData to query Firestore with MongoDB compatibility databases using natural language.
 data_source: docs.cloud.google.com
 ---
 
-# Query databases in natural language with QueryData
+# Query database in natural language with QueryData
 
 > **Preview**
 >
 > This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
-QueryData lets you interact with the data in your Firestore with MongoDB compatibility database using conversational language and build data agents. You provide database-specific information in the form of context sets to improve generator accuracy.
+QueryData lets you translate natural language questions into dialect-specific queries for the data in your Firestore with MongoDB compatibility database for use in your applications and AI agents. You provide database-specific information in the form of context sets to improve query generation accuracy.
 
 ## Context sets
 
@@ -26,7 +26,7 @@ To learn more, see the following resources:
 
 ## QueryData
 
-QueryData writes queries for your database using context sets, translating natural language questions into accurate MongoDB-compatible Query Language (MQL) queries.
+QueryData writes queries for your database by using context sets, translating natural language questions into accurate MongoDB-compatible Query Language (MQL) queries.
 
 To learn more, see the following resources:
 

@@ -170,7 +170,7 @@ You can also view previous rulesets in the timeline and clone or restore them.
 
 ### Use the Firebase CLI
 
-You can also deploy rules using the [Firebase CLI](https://firebase.google.com/docs/cli) . Using the CLI allows you to keep your rules under version control with your application code and deploy rules as part of your existing deployment process.
+You can also deploy rules using the [Firebase CLI](https://firebase.google.com/docs/cli) . Using the CLI lets you keep your rules under version control with your application code and deploy rules as part of your existing deployment process.
 
 ```
 // Set up Firestore in your project directory, creates a .rules file

@@ -94,8 +94,7 @@ The following tables show the limits that apply to Firestore with MongoDB compat
 <td>Constraints on field names</td>
 <td><ul>
 <li>Must be valid UTF-8 characters</li>
-<li>Can't be the empty string ( <code>""</code> )</li>
-<li>Can't match the regular expression <code>__.*__</code></li>
+<li>Can't match the regular expressions <code>__fs_.*__</code> , <code>__.{1,3}:.*__</code> , or <code>__esc.*__</code> (reserved for system use and Firestore interoperability)</li>
 </ul></td>
 </tr>
 <tr class="odd">

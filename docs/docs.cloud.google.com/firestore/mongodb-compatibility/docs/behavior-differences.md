@@ -32,8 +32,7 @@ The following differences apply to naming parts of your data model.
 
 ### Fields
 
-- Field names matching `__.*__` are not supported.
-- Empty field names are not supported.
+- Field names matching `__fs_.*__` , `__.{1,3}:.*__` , or `__esc.*__` are reserved and not supported as regular field names (certain `__fs_.*__` and `__esc.*__` names are used for [Firestore interoperability](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/supported-data-types-drivers#bson-type-compatibility) ).
 
 ## Documents
 

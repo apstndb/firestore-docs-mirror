@@ -32,7 +32,7 @@ The Cloud Function below deletes a collection and all of its descendants.
 
 Instead of implementing your own recursive delete logic for your Cloud Function, you can take advantage of the `firestore:delete` command in the Firebase Command Line Interface (CLI). You can import any function of the Firebase CLI into your Node.js application using the `firebase-tools` package.
 
-> **Note:** Deleting data with the Firebase CLI incurs read and delete costs. For more information, see [Pricing](https://firebase.google.com/docs/firestore/pricing) .
+> **Note:** Deleting data with the Firebase CLI incurs read and delete costs. For more information, see [Pricing](https://docs.cloud.google.com/firestore/pricing) .
 
 The Firebase CLI uses the Firestore REST API to find all documents under the specified path and delete them individually. This implementation requires no knowledge of your app's specific data hierarchy and will even find and delete "orphaned" documents that no longer have a parent.
 

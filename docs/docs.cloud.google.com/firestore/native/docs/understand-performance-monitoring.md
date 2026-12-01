@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Understand performance monitoring in Firestore
 
-[Cloud Monitoring](https://cloud.google.com/monitoring/docs/) collects metrics, events, and metadata from Google Cloud products. The data that is reported on the [Usage dashboard](https://firebase.google.com/docs/firestore/monitor-usage#usage_dashboard) and [Security rule usage](https://firebase.google.com/docs/firestore/monitor-usage#security_rule_usage) can also be accessed through Cloud Monitoring for more detailed analysis. With Cloud Monitoring, you can also set up custom dashboards and usage alerts.
+[Cloud Monitoring](https://cloud.google.com/monitoring/docs/) collects metrics, events, and metadata from Google Cloud products. The data that is reported on the [Usage dashboard](https://docs.cloud.google.com/firestore/native/docs/monitor-usage#usage_dashboard) and [Security rule usage](https://docs.cloud.google.com/firestore/native/docs/monitor-usage#security_rule_usage) can also be accessed through Cloud Monitoring for more detailed analysis. With Cloud Monitoring, you can also set up custom dashboards and usage alerts.
 
 This document guides you through using metrics, learning about custom metrics dashboard, and setting alerts.
 
@@ -123,10 +123,10 @@ In figure 7, you can see how index write rate can be contrasted with document wr
 
 ### Clients connected directly to the database using Firebase SDKs
 
-[Two gauge metrics](https://cloud.google.com/monitoring/api/v3/kinds-and-types#metric-kinds) are available to track activity from clients connected directly to Firestore databases through either Mobile SDKs, Web SDKs, or both. These metrics include a functionality related to real time [snapshot listeners](https://firebase.google.com/docs/firestore/query-data/listen) where relevant changes in the database are immediately streamed back to clients.
+[Two gauge metrics](https://cloud.google.com/monitoring/api/v3/kinds-and-types#metric-kinds) are available to track activity from clients connected directly to Firestore databases through either Mobile SDKs, Web SDKs, or both. These metrics include a functionality related to real time [snapshot listeners](https://docs.cloud.google.com/firestore/native/docs/query-data/listen) where relevant changes in the database are immediately streamed back to clients.
 
 - `network/active_connections` : The number of active connections at the point in time. Each web or mobile client has one connection.
-- `network/snapshot_listeners` : The number of [snapshot listeners](https://firebase.google.com/docs/firestore/query-data/listen) currently registered across all connected clients. There may be multiple connections per-client.
+- `network/snapshot_listeners` : The number of [snapshot listeners](https://docs.cloud.google.com/firestore/native/docs/query-data/listen) currently registered across all connected clients. There may be multiple connections per-client.
 
 You can view these metrics in the `Usage` tab within the Firestore database in the Firebase console.
 
@@ -146,7 +146,7 @@ In figure 9, you can see the rate of documents deleted every minute over a perio
 
 ![**Figure 10.** Time taken in seconds for Firestore to delete documents with TTL policies (click to enlarge).](https://docs.cloud.google.com/static/firestore/native/docs/images/cloudmon-firestore-ttl-delay.png)
 
-In figure 10, you can see that this metric provides a distribution of the time in seconds that it took for Firestore to delete documents with TTL policies. It takes less than 0.5 seconds to delete TTL-expired documents at the 99th percentile. This implies the system is functioning normally. Firestore typically deletes expired documents within 24 hours, but this is not guaranteed. If you see it taking longer than 24 hours, [contact support](https://firebase.google.com/support/troubleshooter/contact) .
+In figure 10, you can see that this metric provides a distribution of the time in seconds that it took for Firestore to delete documents with TTL policies. It takes less than 0.5 seconds to delete TTL-expired documents at the 99th percentile. This implies the system is functioning normally. Firestore typically deletes expired documents within 24 hours, but this is not guaranteed. If you see it taking longer than 24 hours, [contact support](https://docs.cloud.google.com/support-hub) .
 
 ## What's next
 

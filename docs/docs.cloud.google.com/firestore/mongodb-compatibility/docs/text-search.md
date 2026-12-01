@@ -14,7 +14,7 @@ Use text search features in Firestore with MongoDB compatibility to search for s
 
 Before you start using text searches, do the following:
 
-1.  Ensure that you have access to an existing MongoDB compatible operations database, or [Create a database and connect to it](https://firebase.google.com/docs/firestore/enterprise/create-and-query-database) .
+1.  Ensure that you have access to an existing MongoDB compatible operations database, or [Create a database and connect to it](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/create-and-query-database) .
 
 2.  Ensure that you have a text index, or [Create a text index](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/indexing#create-text-index) .
 

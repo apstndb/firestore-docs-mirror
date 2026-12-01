@@ -121,7 +121,7 @@ For more information about Firebase Admin SDKs, see the following resources:
 
 Firestore supports SDKs for Android, iOS, and web. Combined with [Firestore security rules](https://cloud.google.com/firestore/docs/security/get-started) and [Firebase Auth](https://firebase.google.com/docs/auth/) , the mobile and web SDKs support serverless app architectures where clients connect directly to your Firestore database. With a serverless architecture, you don't need to maintain an intermediary server between your clients and your Firestore database.
 
-The mobile and web SDKs also support [realtime updates](https://cloud.google.com/firestore/docs/query-data/listen) and [offline data persistence](https://firebase.google.com/docs/firestore/manage-data/enable-offline) .
+The mobile and web SDKs also support [realtime updates](https://cloud.google.com/firestore/docs/query-data/listen) and [offline data persistence](https://docs.cloud.google.com/firestore/native/docs/manage-data/enable-offline) .
 
 To get started with the Android or Apple platforms, or Web SDK, see [Create a Firestore database by using a web or mobile client library](https://docs.cloud.google.com/firestore/native/docs/create-database-web-mobile-client-library) .
 

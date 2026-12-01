@@ -729,7 +729,7 @@ You can [delete documents and collections from the Firestore page in the console
 
 You can also use the [Firebase CLI](https://firebase.google.com/docs/cli) to delete documents and collections. Use the following command to delete data:
 
-> **Note:** Deleting data with the Firebase CLI incurs read and delete costs. For more information, see [Pricing](https://firebase.google.com/docs/firestore/pricing#pricing_by_location) .
+> **Note:** Deleting data with the Firebase CLI incurs read and delete costs. For more information, see [Pricing](https://docs.cloud.google.com/firestore/pricing) .
 
 ```
 firebase firestore:delete  --database=DATABASE_ID PATH

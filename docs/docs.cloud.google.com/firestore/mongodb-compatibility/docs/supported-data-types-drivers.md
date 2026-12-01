@@ -423,7 +423,9 @@ These Firestore types are represented as specially structured maps when converte
 
 ### Field names
 
-Field names from MongoDB that match `__.*__` are escaped by incorporating `r:` when stored in Firestore. For example, a BSON field `__foo__` becomes `__r:foo__` in Firestore.
+Field names from MongoDB that match `__.*__` (except reserved names matching `__fs_.*__` , `__.{1,3}:.*__` , or `__esc.*__` ) are escaped by incorporating `r:` when stored in Firestore. For example, a BSON field `__foo__` becomes `__r:foo__` in Firestore.
+
+Empty field names ( `""` ) from MongoDB are stored as `__empty__` in Firestore. A MongoDB field named `__empty__` is escaped to `__r:empty__` .
 
 ### BSON data types in client SDKs
 

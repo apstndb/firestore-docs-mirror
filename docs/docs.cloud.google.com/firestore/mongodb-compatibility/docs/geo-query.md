@@ -12,7 +12,7 @@ Use geospatial queries in MongoDB compatible operations to query documents that 
 
 ## Before you begin
 
-1.  Ensure that you have access to an existing MongoDB compatible operations database, or [Create a database and connect to it](https://firebase.google.com/docs/firestore/enterprise/create-and-query-database) .
+1.  Ensure that you have access to an existing MongoDB compatible operations database, or [Create a database and connect to it](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/create-and-query-database) .
 
 2.  Ensure that you have at least one 2dsphere index, or [Create a 2dsphere index](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/indexing#create-2dsphere-index) .
 
