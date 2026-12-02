@@ -12,7 +12,7 @@ Firestore Security Rules allow you to control access to documents and collection
 
 This guide describes the basic syntax and structure of security rules. Combine this syntax with [security rules conditions](https://docs.cloud.google.com/firestore/native/docs/security/rules-conditions) to create complete rulesets.
 
-> **Note:** The server client libraries bypass all Firestore Security Rules and instead authenticate through [Google Application Default Credentials](https://cloud.google.com/docs/authentication/production) . If you're using the server client libraries or the REST or RPC APIs, make sure to set up [Identity and Access Management (IAM) for Firestore](https://cloud.google.com/firestore/docs/security/iam) .
+> **Note:** The server client libraries bypass all Firestore Security Rules and instead authenticate through [Google Application Default Credentials](https://cloud.google.com/docs/authentication/production) . If you're using the server client libraries or the REST or RPC APIs, make sure to set up [Identity and Access Management (IAM) for Firestore](https://docs.cloud.google.com/firestore/native/docs/security/iam) .
 
 ## Service and database declaration
 

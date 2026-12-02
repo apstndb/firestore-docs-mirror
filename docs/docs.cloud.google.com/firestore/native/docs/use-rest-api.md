@@ -46,7 +46,7 @@ This token must have the following scope to send requests to the Firestore REST 
 
 If you authenticate your requests with a service account and a Google Identity OAuth 2.0 token, Firestore assumes that your requests act on behalf of your application instead of an individual user. Firestore allows these requests to ignore your security rules. Instead, Firestore uses [IAM](https://cloud.google.com/iam/docs/overview) to determine if a request is authorized.
 
-You can control the access permissions of service accounts by assigning [Firestore IAM roles](https://cloud.google.com/firestore/docs/security/iam#roles) .
+You can control the access permissions of service accounts by assigning [Firestore IAM roles](https://docs.cloud.google.com/firestore/native/docs/security/iam#roles) .
 
 ### Authenticating with an access token
 

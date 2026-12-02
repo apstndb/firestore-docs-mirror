@@ -2035,8 +2035,8 @@ end
 
 Pricing for realtime listener operations depends on the edition of the database. See the following:
 
-- [Standard edition pricing](https://cloud.google.com/firestore/pricing)
-- [Enterprise edition pricing](https://cloud.google.com/firestore/enterprise/pricing)
+- [Standard edition pricing](https://docs.cloud.google.com/firestore/pricing)
+- [Enterprise edition pricing](https://docs.cloud.google.com/firestore/enterprise/pricing)
 
 ## What's next
 

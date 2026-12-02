@@ -172,7 +172,7 @@ The `firestore-to-firestore` job migrates only data. **Indexes and other databas
   - [Firestore Enterprise edition index overview](https://docs.cloud.google.com/firestore/native/docs/enterprise-index-overview) .
   - [Optimize query performance with indexes](https://docs.cloud.google.com/firestore/native/docs/enterprise-optimize-query-performance#use_indexes) .
   - You can use the Firebase CLI to [export indexes and deploy them to the new database](https://firebase.google.com/docs/reference/firestore/indexes) .
-  - Use [Query Insights](https://docs.cloud.google.com/firestore/native/docs/query-insights) to identify queries you can optimize with an index.
+  - Use [Query Insights](https://docs.cloud.google.com/firestore/native/docs/enterprise-query-insights) to identify queries you can optimize with an index.
 
 - **TTL** : [Create TTL policies](https://docs.cloud.google.com/firestore/native/docs/ttl) .
 

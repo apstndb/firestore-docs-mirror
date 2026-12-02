@@ -30,7 +30,7 @@ Only one version of a document is retained in case of multiple writes. For examp
 
 You can read from the data created during the PITR window. The data is stored at a minute granularity and you can recover data at the same granularity. The PITR feature is disabled by default.
 
-The [`earliestVersionTime`](https://cloud.google.com/firestore/docs/reference/rest/v1/projects.databases#Database) field of your database specifies the earliest permissible read time for your data.
+The [`earliestVersionTime`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases#Database) field of your database specifies the earliest permissible read time for your data.
 
 Regardless of whether PITR is enabled or not, you can read (but not export) documents at any microsecond-granularity timestamp within the past hour, but not before the `earliestVersionTime` .
 

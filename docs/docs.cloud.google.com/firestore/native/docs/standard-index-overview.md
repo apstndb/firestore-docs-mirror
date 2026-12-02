@@ -428,7 +428,7 @@ This indexing configuration results in the following index entries for the docum
 
 ## Indexes and pricing
 
-Indexes contribute to the [storage costs](https://cloud.google.com/firestore/pricing#database-storage-size) of your application. For more information about how to calculate storage size for indexes, see [Index entry size](https://docs.cloud.google.com/firestore/native/docs/storage-size#index-entry-size) .
+Indexes contribute to the [storage costs](https://docs.cloud.google.com/firestore/pricing#database-storage-size) of your application. For more information about how to calculate storage size for indexes, see [Index entry size](https://docs.cloud.google.com/firestore/native/docs/storage-size#index-entry-size) .
 
 ### Use index merging
 
@@ -577,4 +577,4 @@ For most apps, you can rely on automatic indexing and the error message links to
 
 If you are using queries with range and inequality operators on multiple fields, see the [indexing considerations](https://docs.cloud.google.com/firestore/native/docs/query-data/multiple-range-fields#best-practices) that you should consider to optimize the performance and cost of Firestore Standard edition queries.
 
-For more information about how to resolve indexing issues (index fanout, `INVALID_ARGUMENT` errors) see the [troubleshooting page](https://cloud.google.com/firestore/docs/troubleshooting) .
+For more information about how to resolve indexing issues (index fanout, `INVALID_ARGUMENT` errors) see the [troubleshooting page](https://docs.cloud.google.com/firestore/native/docs/resolve-latency) .

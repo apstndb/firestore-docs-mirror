@@ -68,7 +68,7 @@ Operations that cause discrepancies between the usage dashboard and billed usage
 
 - Read operations from [index entries read](https://docs.cloud.google.com/firestore/pricing#index-reads) . This usage is billed but does not appear in the usage dashboard. For example, aggregation queries bill for index entries read but this usage does not appear in the usage dashboard.
 
-- Requests to list collection IDs. The usage dashboard reports one read operation per collection ID which differs from [billing](https://cloud.google.com/firestore/pricing#:~:text=Queries%20other%20than,once%20per%20request) .
+- Requests to list collection IDs. The usage dashboard reports one read operation per collection ID which differs from [billing](https://docs.cloud.google.com/firestore/pricing#:~:text=Queries%20other%20than,once%20per%20request) .
 
 The usage dashboard for deletes does not capture automatic expiration operations performed by Time-to-live (TTL) policies. Please refer to the TTL metrics from [Cloud Monitoring](https://docs.cloud.google.com/firestore/native/docs/monitor-usage#monitoring-metrics) .
 
@@ -112,9 +112,9 @@ For example, a graph of [p50 latency](https://console.cloud.google.com/monitorin
 
 ### Set up a Cloud Monitoring dashboard
 
-To view a pre-defined dashboard or to set up a dashboard, see [Use the monitoring dashboard](https://cloud.google.com/firestore/docs/use-monitoring-dashboard) .
+To view a pre-defined dashboard or to set up a dashboard, see [Use the monitoring dashboard](https://docs.cloud.google.com/firestore/native/docs/use-monitoring-dashboard) .
 
 ## What's next
 
 - [Learn more about Cloud Monitoring.](https://cloud.google.com/monitoring/docs/)
-- Learn about [best practices for monitoring Firestore performance](https://cloud.google.com/firestore/docs/understand-performance-monitoring) .
+- Learn about [best practices for monitoring Firestore performance](https://docs.cloud.google.com/firestore/native/docs/understand-performance-monitoring) .

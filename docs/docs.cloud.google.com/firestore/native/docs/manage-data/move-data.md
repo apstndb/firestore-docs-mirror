@@ -89,7 +89,7 @@ If your app continues to write to your database while you perform an export oper
 
 2.  Halt writes from Admin SDKs
 
-    Security rules do not stop writes coming from privileged server environments created using a [Firebase Admin SDK](https://firebase.google.com/docs/admin/setup) or a [Google Cloud Server Client Library](https://cloud.google.com/firestore/docs/quickstart-servers) . Make sure to halt write operations from your admin servers by shutting down or updating your servers.
+    Security rules do not stop writes coming from privileged server environments created using a [Firebase Admin SDK](https://firebase.google.com/docs/admin/setup) or a [Google Cloud Server Client Library](https://docs.cloud.google.com/firestore/native/docs/create-database-server-client-library) . Make sure to halt write operations from your admin servers by shutting down or updating your servers.
 
 ### Begin an export operation
 

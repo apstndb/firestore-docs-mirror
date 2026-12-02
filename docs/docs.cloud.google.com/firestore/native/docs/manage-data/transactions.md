@@ -1461,4 +1461,4 @@ batch.delete(removedAdminRef);
 batch.commit();
 ```
 
-For more information on how to resolve latency issues caused by large writes and batched writes, errors due to contention from overlapping transactions, and other issues consider checking out the [troubleshooting page](https://cloud.google.com/firestore/docs/troubleshooting) .
+For more information on how to resolve latency issues caused by large writes and batched writes, errors due to contention from overlapping transactions, and other issues consider checking out the [troubleshooting page](https://docs.cloud.google.com/firestore/native/docs/resolve-latency) .

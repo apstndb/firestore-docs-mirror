@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 
 This page describes the storage size of documents, fields, and index entries in Firestore with MongoDB compatibility.
 
-You can learn about the costs of this storage at the [Pricing](https://cloud.google.com/firestore/enterprise/pricing) page.
+You can learn about the costs of this storage at the [Pricing](https://docs.cloud.google.com/firestore/enterprise/pricing) page.
 
 ## String size
 
@@ -221,4 +221,4 @@ The total size of a geospatial index entry on `location` is 192 bytes based on:
 
 ## What's next
 
-Learn about [pricing](https://cloud.google.com/firestore/enterprise/pricing) .
+Learn about [pricing](https://docs.cloud.google.com/firestore/enterprise/pricing) .

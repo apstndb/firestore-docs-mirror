@@ -147,22 +147,22 @@ The following table lists the permissions that the caller must have to perform e
 <td></td>
 </tr>
 <tr class="even">
-<td><a href="https://cloud.google.com/firestore/docs/reference/rest/latest/projects.databases.indexes/create"><code>create</code></a></td>
+<td><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1beta1/projects.databases.indexes/create"><code>create</code></a></td>
 <td><code>datastore.schemas.create</code></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td><a href="https://cloud.google.com/firestore/docs/reference/rest/latest/projects.databases.indexes/delete"><code>delete</code></a></td>
+<td><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1beta1/projects.databases.indexes/delete"><code>delete</code></a></td>
 <td><code>datastore.schemas.delete</code></td>
 <td></td>
 </tr>
 <tr class="even">
-<td><a href="https://cloud.google.com/firestore/docs/reference/rest/latest/projects.databases.indexes/get"><code>get</code></a></td>
+<td><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1beta1/projects.databases.indexes/get"><code>get</code></a></td>
 <td><code>datastore.schemas.get</code></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td><a href="https://cloud.google.com/firestore/docs/reference/rest/latest/projects.databases.indexes/list"><code>list</code></a></td>
+<td><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1beta1/projects.databases.indexes/list"><code>list</code></a></td>
 <td><code>datastore.schemas.list</code></td>
 <td></td>
 </tr>
@@ -172,27 +172,27 @@ The following table lists the permissions that the caller must have to perform e
 <td></td>
 </tr>
 <tr class="odd">
-<td><a href="https://cloud.google.com/firestore/docs/reference/rest/v1/projects.databases/create"><code>create</code></a></td>
+<td><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases/create"><code>create</code></a></td>
 <td><code>datastore.databases.create</code></td>
 <td></td>
 </tr>
 <tr class="even">
-<td><a href="https://cloud.google.com/firestore/docs/reference/rest/v1/projects.databases/delete"><code>delete</code></a></td>
+<td><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases/delete"><code>delete</code></a></td>
 <td><code>datastore.databases.delete</code></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td><a href="https://cloud.google.com/firestore/docs/reference/rest/v1/projects.databases/get"><code>get</code></a></td>
+<td><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases/get"><code>get</code></a></td>
 <td><code>datastore.databases.getMetadata</code></td>
 <td></td>
 </tr>
 <tr class="even">
-<td><a href="https://cloud.google.com/firestore/docs/reference/rest/v1/projects.databases/list"><code>list</code></a></td>
+<td><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases/list"><code>list</code></a></td>
 <td><code>datastore.databases.list</code></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td><a href="https://cloud.google.com/firestore/docs/reference/rest/v1/projects.databases/patch"><code>patch</code></a></td>
+<td><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases/patch"><code>patch</code></a></td>
 <td><code>datastore.databases.update</code></td>
 <td></td>
 </tr>
@@ -202,7 +202,7 @@ The following table lists the permissions that the caller must have to perform e
 <td></td>
 </tr>
 <tr class="odd">
-<td><a href="https://cloud.google.com/firestore/docs/reference/rest/v1/projects.databases/clone"><code>clone</code></a></td>
+<td><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases/clone"><code>clone</code></a></td>
 <td><code>datastore.databases.clone</code></td>
 <td>Clone a database.
 <p>If your <code>clone</code> request contains a <code>tags</code> value, then the following additional permissions are required:</p>
@@ -221,12 +221,12 @@ The following table lists the permissions that the caller must have to perform e
 <td></td>
 </tr>
 <tr class="odd">
-<td><a href="https://cloud.google.com/firestore/docs/reference/rest/v1/projects.locations/get"><code>get</code></a></td>
+<td><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.locations/get"><code>get</code></a></td>
 <td><code>datastore.locations.get</code></td>
 <td></td>
 </tr>
 <tr class="even">
-<td><a href="https://cloud.google.com/firestore/docs/reference/rest/v1/projects.locations/list"><code>list</code></a></td>
+<td><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.locations/list"><code>list</code></a></td>
 <td><code>datastore.locations.list</code></td>
 <td></td>
 </tr>

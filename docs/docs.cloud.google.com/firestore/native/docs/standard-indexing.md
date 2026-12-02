@@ -28,7 +28,7 @@ In the case that a vector index is required, the error message will include a Go
 
 Before you can create an index in Firestore Standard edition, make sure that you are assigned either of the following roles:
 
-> **Note:** The following roles are managed through Identity and Access Management (IAM). For more information about roles and associated permissions, see [Predefined roles](https://cloud.google.com/firestore/docs/security/iam#predefined_roles) .
+> **Note:** The following roles are managed through Identity and Access Management (IAM). For more information about roles and associated permissions, see [Predefined roles](https://docs.cloud.google.com/firestore/native/docs/security/iam#predefined_roles) .
 
 - `roles/datastore.owner`
 - `roles/datastore.indexAdmin`

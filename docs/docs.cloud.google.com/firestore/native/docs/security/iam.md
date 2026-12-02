@@ -459,4 +459,4 @@ Use the Google Cloud CLI instead of the Google Cloud console, because the `fireb
 
 - Learn more about [IAM](https://cloud.google.com/iam/docs/) .
 - [Grant IAM roles](https://cloud.google.com/iam/docs/granting-changing-revoking-access) .
-- Learn about [authentication](https://cloud.google.com/firestore/docs/authentication) .
+- Learn about [authentication](https://docs.cloud.google.com/firestore/native/docs/authentication) .

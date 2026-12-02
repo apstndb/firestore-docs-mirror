@@ -325,7 +325,7 @@ displayName: Firestore with MongoDB compatibility Delete Protection Required
 description: To ensure the data security, Delete Protection is required to be enabled for Firestore databases.</code></pre></td>
 </tr>
 <tr class="odd">
-<td>Databases must use the specified <a href="https://cloud.google.com/firestore/docs/reference/rest/v1/projects.databases#cmekconfig">CMEK (Customer Managed Encryption Key) configuration</a> .</td>
+<td>Databases must use the specified <a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases#cmekconfig">CMEK (Customer Managed Encryption Key) configuration</a> .</td>
 <td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.cmekKeyNotDev
 resourceTypes:
 - firestore.googleapis.com/Database
@@ -338,7 +338,7 @@ displayName: Firestore database CMEK key not dev
 description: Disallow the creation and updating of databases with CMEK KMS keys ending with &quot;dev&quot;.</code></pre></td>
 </tr>
 <tr class="even">
-<td>Databases must use the specified <a href="https://cloud.google.com/firestore/docs/reference/rest/v1/projects.databases#databaseedition">Database Edition</a> .</td>
+<td>Databases must use the specified <a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases#databaseedition">Database Edition</a> .</td>
 <td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.enterpriseEditionRequired
 resourceTypes:
 - firestore.googleapis.com/Database

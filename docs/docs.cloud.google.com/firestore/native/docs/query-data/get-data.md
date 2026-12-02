@@ -2769,4 +2769,4 @@ end
 
 Learn more about different [types of queries](https://docs.cloud.google.com/firestore/native/docs/query-data/queries) .
 
-For more information on error codes and how to resolve latency issues when getting data check out the [troubleshooting page](https://cloud.google.com/firestore/docs/troubleshooting) .
+For more information on error codes and how to resolve latency issues when getting data check out the [troubleshooting page](https://docs.cloud.google.com/firestore/native/docs/resolve-latency) .

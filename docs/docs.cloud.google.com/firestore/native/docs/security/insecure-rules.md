@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 
 Use this guide to understand common vulnerabilities in Firestore Security Rules configurations, review and better secure your own rules, and test your changes before deploying them.
 
-> **Note:** The server client libraries bypass all Firestore Security Rules and instead authenticate through [Google Application Default Credentials](https://cloud.google.com/docs/authentication/production) . If you're using the server client libraries or the REST or RPC APIs, make sure to set up [Identity and Access Management (IAM) for Firestore](https://cloud.google.com/firestore/docs/security/iam) .
+> **Note:** The server client libraries bypass all Firestore Security Rules and instead authenticate through [Google Application Default Credentials](https://cloud.google.com/docs/authentication/production) . If you're using the server client libraries or the REST or RPC APIs, make sure to set up [Identity and Access Management (IAM) for Firestore](https://docs.cloud.google.com/firestore/native/docs/security/iam) .
 
 If you receive an alert that your Firestore in Native Mode database isn't properly secured, you can resolve the vulnerabilities by modifying and testing your Firestore Security Rules.
 

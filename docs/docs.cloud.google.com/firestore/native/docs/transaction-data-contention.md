@@ -77,13 +77,13 @@ where:
 
 ## Data contention in the mobile/web SDKs
 
-Mobile and web SDKs emulate optimistic concurrency transactions using write preconditions on document versions. This emulation occurs regardless of the database's concurrency mode setting. The mobile and web SDKs don't use the [built-in transactions](https://docs.cloud.google.com//firestore/docs/reference/rest/v1/projects.databases.documents/commit) feature, so even if the database concurrency mode is configured for `PESSIMISTIC` , mobile clients still behave optimistically.
+Mobile and web SDKs emulate optimistic concurrency transactions using write preconditions on document versions. This emulation occurs regardless of the database's concurrency mode setting. The mobile and web SDKs don't use the [built-in transactions](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.documents/commit) feature, so even if the database concurrency mode is configured for `PESSIMISTIC` , mobile clients still behave optimistically.
 
 Mobile/web SDKs use optimistic concurrency controls, because they can operate in environments with high latency and an unreliable network connection. Locking documents in a high latency environment would cause too many data contention failures.
 
 ## Data contention in the server client libraries
 
-Server client libraries (C#, Go, Java, Node.js, PHP, Python, Ruby) use the [built-in transactions](https://cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.documents/commit) feature. These transactions use the database-level concurrency mode setting and the default depends on the edition:
+Server client libraries (C#, Go, Java, Node.js, PHP, Python, Ruby) use the [built-in transactions](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.documents/commit) feature. These transactions use the database-level concurrency mode setting and the default depends on the edition:
 
 - Enterprise edition uses optimistic concurrency controls by default to support operations that scan over entire collections. Optimistic concurrency controls help avoid scan operations that lock on a large number of documents.
 
@@ -128,4 +128,4 @@ Transaction isolation also applies to write operations within a transaction. Que
 
 ### Issues with data contention
 
-For more information on data contention and how to resolve them check out the [troubleshooting page](https://cloud.google.com/firestore/docs/troubleshooting) .
+For more information on data contention and how to resolve them check out the [troubleshooting page](https://docs.cloud.google.com/firestore/native/docs/resolve-latency) .

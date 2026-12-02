@@ -20,7 +20,7 @@ The free tier applies to only one Firestore database per project. The first data
 
 You must complete the following before creating a database:
 
-1.  [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) .
+1.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 2.  Assign appropriate Identity and Access Management roles as described in the next section.
 

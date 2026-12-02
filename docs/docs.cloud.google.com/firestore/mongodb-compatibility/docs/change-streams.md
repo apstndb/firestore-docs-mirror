@@ -234,8 +234,8 @@ Neither the change stream configuration nor the change stream data is available 
 
 ## Billing
 
-- Change Streams incur read units and storage costs. See [change stream pricing](https://cloud.google.com/firestore/enterprise/pricing#change-streams) .
-- To [include pre and post images older than 1hr at the read request time](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/change-streams#include-images) , you must enable PITR which incurs [PITR costs](https://cloud.google.com/firestore/enterprise/pricing#pitr-data) .
+- Change Streams incur read units and storage costs. See [change stream pricing](https://docs.cloud.google.com/firestore/enterprise/pricing#change-streams) .
+- To [include pre and post images older than 1hr at the read request time](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/change-streams#include-images) , you must enable PITR which incurs [PITR costs](https://docs.cloud.google.com/firestore/enterprise/pricing#pitr-data) .
 
 ## Behaviour differences
 

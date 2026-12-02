@@ -94,7 +94,7 @@ Operations that cause discrepancies between the usage dashboard and billed usage
 
 - Read operations from [index entries read](https://docs.cloud.google.com/firestore/pricing#index-reads) . This usage is billed but does not appear in the usage dashboard. For example, aggregation queries bill for index entries read but this usage does not appear in the usage dashboard.
 
-- Requests to list collection IDs. The usage dashboard reports one read operation per collection ID which differs from [billing](https://cloud.google.com/firestore/pricing#:~:text=Queries%20other%20than,once%20per%20request) .
+- Requests to list collection IDs. The usage dashboard reports one read operation per collection ID which differs from [billing](https://docs.cloud.google.com/firestore/pricing#:~:text=Queries%20other%20than,once%20per%20request) .
 
 ## What's next
 

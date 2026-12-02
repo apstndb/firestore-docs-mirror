@@ -46,7 +46,7 @@ To unlink your database, Go to the **Datastore Admin** page and click **Unlink d
 
 If you previously managed Datastore mode databases via the `google_app_engine_application` Terraform resource, you can use the `google_firestore_database` Terraform resource instead.
 
-For general instructions on managing Datastore mode databases via Terraform, see [Automating database creation](https://cloud.google.com/firestore/docs/solutions/automate-database-create#create_a_database_with_terraform) .
+For general instructions on managing Datastore mode databases via Terraform, see [Automating database creation](https://docs.cloud.google.com/datastore/docs/manage-databases#create_a_database) .
 
 ### Create a google_firestore_database resource
 

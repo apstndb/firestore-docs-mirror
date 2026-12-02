@@ -170,7 +170,7 @@ Firestore supports the following regional resource locations:
 
 ## Location SLA
 
-Your Firestore location type determines the [Service Level Agreement (SLA)](https://cloud.google.com/firestore/sla) uptime percentage:
+Your Firestore location type determines the [Service Level Agreement (SLA)](https://docs.cloud.google.com/firestore/sla) uptime percentage:
 
 | Covered service        | Monthly uptime percentage |
 |------------------------|---------------------------|
@@ -183,8 +183,8 @@ Your Firestore location determines the cost of database operations.
 
 For a comprehensive explanation of pricing per region and per region type, see:
 
-- [Firestore Standard edition pricing](https://cloud.google.com/firestore/pricing)
-- [Firestore Enterprise edition pricing](https://cloud.google.com/firestore/enterprise/pricing)
+- [Firestore Standard edition pricing](https://docs.cloud.google.com/firestore/pricing)
+- [Firestore Enterprise edition pricing](https://docs.cloud.google.com/firestore/enterprise/pricing)
 
 ## View the location of your databases
 

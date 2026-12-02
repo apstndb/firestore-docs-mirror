@@ -39,7 +39,7 @@ When you use Query Explain with the analyze option, index and read operations ar
 
 You can use the client libraries to submit a default option request.
 
-Note that requests are authenticated with IAM, using the same permissions for regular query operations. Other authentication techniques, like Firebase Authentication, are ignored. For more information, see the guide on [IAM for server client libraries](https://cloud.google.com/firestore/docs/security/iam) .
+Note that requests are authenticated with IAM, using the same permissions for regular query operations. Other authentication techniques, like Firebase Authentication, are ignored. For more information, see the guide on [IAM for server client libraries](https://docs.cloud.google.com/firestore/native/docs/security/iam) .
 
 ##### Java (Admin)
 
@@ -81,7 +81,7 @@ For more information, see the [Query Explain report reference](https://docs.clou
 
 You can use the client libraries to submit an analyze option request.
 
-Note that requests are authenticated with IAM, using the same permissions for regular query operations. Other authentication techniques, like Firebase Authentication, are ignored. For more information, see the guide on [IAM for server client libraries](https://cloud.google.com/firestore/docs/security/iam) .
+Note that requests are authenticated with IAM, using the same permissions for regular query operations. Other authentication techniques, like Firebase Authentication, are ignored. For more information, see the guide on [IAM for server client libraries](https://docs.cloud.google.com/firestore/native/docs/security/iam) .
 
 > **Note:** One query execution is analyzed at a time; therefore, query timing results may vary from request to request. The tool can help you spot significant structural inefficiencies, but is not intended to provide aggregate statistics on query performance.
 

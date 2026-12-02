@@ -35,7 +35,7 @@ The [`serviceruntime`](https://cloud.google.com/monitoring/api/metrics_gcp_p_z#g
 
 An important resource label for the `serviceruntime` metrics is `method` . This label represents the underlying RPC method called. The SDK method that you call may not necessarily be named the same as the underlying RPC method. The reason is that the SDK provides high-level API abstraction. However, when trying to understand how your application interacts with Firestore, it is important to understand the metrics based on the name of the RPC method.
 
-If you need to know what the underlying RPC method is for a given SDK method, see the [API documentation](https://cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1) .
+If you need to know what the underlying RPC method is for a given SDK method, see the [API documentation](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1) .
 
 #### api/request_latencies
 

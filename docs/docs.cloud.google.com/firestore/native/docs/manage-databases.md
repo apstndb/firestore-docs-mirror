@@ -89,7 +89,7 @@ Use the [`gcloud firestore databases create`](https://cloud.google.com/sdk/gclou
 
 `--delete-protection` is an optional flag to enable deletion protection. You cannot delete a database with deletion protection enabled until you disable this setting. This setting is disabled by default.
 
-To add [tags](https://cloud.google.com/firestore/docs/tags) to the database, use the [`--tags`](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/create#--tags) flag. For example:
+To add [tags](https://docs.cloud.google.com/firestore/native/docs/tags) to the database, use the [`--tags`](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/create#--tags) flag. For example:
 
 - `--tags=123/environment=production,123/costCenter=marketing`
 - `--tags=tagKeys/333=tagValues/444`
@@ -422,7 +422,7 @@ You can inspect aggregate metrics at the database level by looking at `firestore
 - You cannot delete your `(default)` database if it contains any [blob entities](https://cloud.google.com/appengine/docs/legacy/standard/python/blobstore) . Use the [Blobstore delete api](https://cloud.google.com/appengine/docs/legacy/standard/python/refdocs/google.appengine.ext.blobstore.blobstore#google.appengine.ext.blobstore.blobstore.delete) to delete Blobstore data. You can check if your `(default)` database has Blobstore data by running the following GQL query in the Google Cloud console: `SELECT * FROM __BlobInfo__` .
 - You cannot reuse a database ID until 5 minutes after the delete happens.
 - Cloud Function v1 does not support Firestore Named databases. Use [Cloud Firestore Triggers (2nd Gen)](https://cloud.google.com/functions/docs/calling/cloud-firestore) to configure events for named databases.
-- [Firestore function triggers v1](https://cloud.google.com/firestore/docs/extend-with-functions) and [Firestore event triggers](https://cloud.google.com/firestore/docs/eventarc) may stop working after the database is deleted, even if a new database is created with the same name.
+- [Firestore function triggers v1](https://docs.cloud.google.com/firestore/native/docs/extend-with-functions) and [Firestore event triggers](https://docs.cloud.google.com/firestore/native/docs/eventarc) may stop working after the database is deleted, even if a new database is created with the same name.
 
 ## What's next
 

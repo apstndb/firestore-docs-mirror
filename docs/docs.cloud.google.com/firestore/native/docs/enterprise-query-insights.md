@@ -57,7 +57,7 @@ The maximum data retention for query insights is 30 days. 1-minute data is store
 
 ### Limitations
 
-- [Real-time listeners](https://docs.cloud.google.com/firestore/docs/query-data/listen) are not included in query insights statistics.
+- [Real-time listeners](https://docs.cloud.google.com/firestore/native/docs/query-data/listen) are not included in query insights statistics.
 - Query insights data is available within minutes of query execution.
 
 ## Pricing

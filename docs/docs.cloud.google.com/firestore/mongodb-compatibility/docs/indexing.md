@@ -572,7 +572,7 @@ gcloud firestore operations describe operation-name
 
 ### Estimating the completion time
 
-As your operation runs, see the value of the [`state` field](https://cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#state) for the overall status of the operation.
+As your operation runs, see the value of the [`state` field](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#state) for the overall status of the operation.
 
 A request for the status of a long-running operation also returns the metrics `workEstimated` and `workCompleted` . `workEstimated` shows the estimated total number of documents an operation will process. `workCompleted` shows the number of documents processed so far. After the operation completes, `workCompleted` reflects the total number of documents that were actually processed, which might be different than the value of `workEstimated` .
 
@@ -603,4 +603,4 @@ The following is an example of the progress of creating an index:
     ...
 ```
 
-When an operation completes, the operation description will contain [`"done": true`](https://cloud.google.com/firestore/docs/reference/rpc/google.longrunning#operation) . See the value of the [`state` field](https://cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#state) for the result of the operation. If the `done` field is not set in the response, then the operation has not completed.
+When an operation completes, the operation description will contain [`"done": true`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.longrunning#operation) . See the value of the [`state` field](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#state) for the result of the operation. If the `done` field is not set in the response, then the operation has not completed.

@@ -233,7 +233,7 @@ Note that by following the practices outlined above, Firestore can scale to serv
 
 ### Troubleshooting
 
-Firestore provides the [Key Visualizer](https://cloud.google.com/firestore/docs/key-visualizer) as a diagnostic tool designed to analyze usage patterns and troubleshoot hotspotting issues.
+Firestore provides the [Key Visualizer](https://docs.cloud.google.com/firestore/native/docs/key-visualizer) as a diagnostic tool designed to analyze usage patterns and troubleshoot hotspotting issues.
 
 ## What's Next
 

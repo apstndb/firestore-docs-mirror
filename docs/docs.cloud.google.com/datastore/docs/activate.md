@@ -67,7 +67,7 @@ To access your database from a Compute Engine instance, complete the following s
 
 1.  Enable the Google Compute Engine API for your project.  
 
-2.  [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) .
+2.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 3.  Create a Compute Engine instance.
 

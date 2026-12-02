@@ -24,7 +24,7 @@ Before you can use the managed bulk delete service, you must complete the follow
 
 2.  Make sure your account has the necessary permissions for Firestore. **If you are the project owner, your account has the required permissions.** Otherwise, the following roles grant the necessary permissions for bulk delete operations:
 
-    - [Firestore roles:](https://cloud.google.com/firestore/docs/security/iam#predefined_roles) `Owner` , `Cloud Datastore Owner` , or `Cloud Datastore Bulk Admin`
+    - [Firestore roles:](https://docs.cloud.google.com/firestore/native/docs/security/iam#predefined_roles) `Owner` , `Cloud Datastore Owner` , or `Cloud Datastore Bulk Admin`
 
       > **Note:** These Datastore roles also grant permissions in Firestore.
 

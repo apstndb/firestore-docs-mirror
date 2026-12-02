@@ -428,7 +428,7 @@ In the request body configure CMEK in the `cmek_config.kms_key_name` field. Set 
 
 This value should be the Cloud KMS key resource ID in the format of `projects/{KMS_PROJECT}/locations/{KMS_LOCATION}/keyRings/{KMS_KEYRING_ID}/cryptoKeys/{KMS_KEY_ID}` .
 
-For more details for other fields, see the [`database create` page](https://cloud.google.com/firestore/docs/reference/rest/v1/projects.databases/create) .
+For more details for other fields, see the [`database create` page](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases/create) .
 
 Example request:
 

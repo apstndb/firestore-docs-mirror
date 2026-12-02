@@ -32,7 +32,7 @@ For more information about setting up a custom dashboard, see [Manage custom das
 
 #### Monitor error rates
 
-You can create a monitoring dashboard to monitor error rates and ensure availability of your database. Availability refers to the rate at which your database responds within an expected timeframe with a successful status code. The [Firestore SLA](https://cloud.google.com/firestore/sla) defines the specific details of what is classified as a valid request.
+You can create a monitoring dashboard to monitor error rates and ensure availability of your database. Availability refers to the rate at which your database responds within an expected timeframe with a successful status code. The [Firestore SLA](https://docs.cloud.google.com/firestore/sla) defines the specific details of what is classified as a valid request.
 
 The error rate is determined by dividing the number of requests that resulted in an error response by the total number of requests sent.
 

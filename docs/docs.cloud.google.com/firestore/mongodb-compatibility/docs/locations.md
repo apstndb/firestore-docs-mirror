@@ -108,7 +108,7 @@ Your Firestore with MongoDB compatibility location type determines the [Service 
 
 Your Firestore with MongoDB compatibility location determines the cost of database operations.
 
-For a comprehensive explanation of pricing per region and per region type, see [Understand Firestore with MongoDB compatibility billing](https://cloud.google.com/firestore/enterprise/pricing) .
+For a comprehensive explanation of pricing per region and per region type, see [Understand Firestore with MongoDB compatibility billing](https://docs.cloud.google.com/firestore/enterprise/pricing) .
 
 ## View the location of your databases
 

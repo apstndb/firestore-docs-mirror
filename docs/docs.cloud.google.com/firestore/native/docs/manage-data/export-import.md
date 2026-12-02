@@ -26,7 +26,7 @@ Before you can use the managed export and import service, you must complete the 
 
 3.  Make sure your account has the necessary permissions for Firestore and Cloud Storage. **If you are the project owner, your account has the required permissions.** Otherwise, the following roles grant the necessary permissions for export and import operations and for access to Cloud Storage:
 
-    - [Firestore roles:](https://cloud.google.com/firestore/docs/security/iam#roles) `Owner` , `Cloud Datastore Owner` , or `Cloud Datastore Import Export Admin`
+    - [Firestore roles:](https://docs.cloud.google.com/firestore/native/docs/security/iam#roles) `Owner` , `Cloud Datastore Owner` , or `Cloud Datastore Import Export Admin`
 
       > **Note:** These Datastore roles also grant permissions in Firestore.
 

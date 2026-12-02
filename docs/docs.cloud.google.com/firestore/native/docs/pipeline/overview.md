@@ -146,7 +146,7 @@ Firestore db = FirestoreOptions.newBuilder().build().getService();
 
 There are a few terms that are important to understand when creating Pipeline operations: stages, expressions, and functions and subquery wrappers.
 
-![Example demonstrating stages and expressions in a query](https://docs.cloud.google.com//firestore/native/docs/images/pipeline-queries/pipeline_query_stage_expression.jpg)
+![Example demonstrating stages and expressions in a query](https://docs.cloud.google.com/static/firestore/native/docs/images/pipeline-queries/pipeline_query_stage_expression.jpg)
 
 **Stages:** A pipeline may consist of one or more stages. Logically, these represent the series of steps (or stages) taken to execute the query.
 
@@ -757,7 +757,7 @@ snapshot := client.Pipeline().
 
 Functions are a building block for creating expressions and complex queries. For a complete list of functions with examples, refer to the [Functions reference](https://docs.cloud.google.com/firestore/native/docs/pipeline/functions/all_functions) . As a quick reminder, consider the structure of a typical query:
 
-![Example demonstrating stages and functions in a query](https://docs.cloud.google.com/firestore/native/docs/images/pipeline-queries/pipeline_query_stage_expression.jpg)
+![Example demonstrating stages and functions in a query](https://docs.cloud.google.com/static/firestore/native/docs/images/pipeline-queries/pipeline_query_stage_expression.jpg)
 
 Many stages accept expressions which contain one or more functions. The most common function usage will be found in the [`where(...)`](https://docs.cloud.google.com/firestore/native/docs/pipeline/stages/transformation/where) and [`select(...)`](https://docs.cloud.google.com/firestore/native/docs/pipeline/stages/transformation/select) stages. There are two main types of functions that you should be familiar with:
 

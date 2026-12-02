@@ -52,7 +52,7 @@ When you unlink your database, you can disable App Engine without affecting acce
 
 If you previously managed Firestore databases via the `google_app_engine_application` Terraform resource, you can use the `google_firestore_database` Terraform resource instead.
 
-For general instructions on managing Firestore databases via Terraform, see [Automating database creation](https://cloud.google.com/firestore/docs/solutions/automate-database-create#create_a_database_with_terraform) .
+For general instructions on managing Firestore databases via Terraform, see [Automating database creation](https://docs.cloud.google.com/firestore/native/docs/manage-databases#create_a_database) .
 
 ### Create a google_firestore_database resource
 
@@ -75,7 +75,7 @@ resource "google_firestore_database" "database" {
 }
 ```
 
-See [Firestore locations](https://cloud.google.com/firestore/docs/locations) for the list of available locations. Choose the location corresponding to that of your existing database.
+See [Firestore locations](https://docs.cloud.google.com/firestore/native/docs/locations) for the list of available locations. Choose the location corresponding to that of your existing database.
 
 ### Import the existing Firestore database
 

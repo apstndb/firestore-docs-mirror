@@ -16,7 +16,7 @@ Use TTL indexes to automatically remove stale data from your databases. A TTL in
 
 ### Pricing
 
-TTL delete operations use managed delete units. For pricing, see [Firestore Enterprise edition pricing](https://cloud.google.com/firestore/enterprise/pricing) .
+TTL delete operations use managed delete units. For pricing, see [Firestore Enterprise edition pricing](https://docs.cloud.google.com/firestore/enterprise/pricing) .
 
 ### Limits and constraints
 
