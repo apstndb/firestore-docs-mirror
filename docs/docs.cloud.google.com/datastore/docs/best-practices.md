@@ -55,6 +55,15 @@ You can use the best practices listed here as a quick reference of what to keep 
 - Avoid having too many [composite indexes](https://docs.cloud.google.com/datastore/docs/concepts/indexes#composite_indexes) . Excessive use of composite indexes could result in increased write latency and increased [storage costs of index entries](https://docs.cloud.google.com/datastore/docs/concepts/storage-size#index_entry_size) . If you need to execute ad hoc queries on large datasets without previously defined indexes, use [BigQuery](https://docs.cloud.google.com/bigquery) .
 - Do not index properties with monotonically increasing values (such as a `NOW()` timestamp). Maintaining such an index could lead to hotspots that impact Datastore mode latency for applications with high read and write rates. For further guidance on dealing with monotonic properties, see [High read/write rates for a narrow key range](https://docs.cloud.google.com/datastore/docs/best-practices#high_readwrite_rates_to_a_narrow_key_range) below.
 
+### Guidelines for secondary indexes during bulk loading
+
+When bulk loading a large amount of data, you must choose between adding [composite indexes](https://docs.cloud.google.com/datastore/docs/concepts/indexes#composite_indexes) before or after loading the entities:
+
+- Adding a composite index before loading the data completes within a few minutes because there's no existing data to backfill. Wait for the index build to finish before starting the load. Each write that affects the index takes longer because it also updates the index. When the data load is complete, the database is immediately usable with all indexes in place.
+- Adding a composite index after loading the data makes each write more efficient during the load. However, the [index backfill](https://docs.cloud.google.com/datastore/docs/tools/indexconfig#Datastore_Updating_indexes) for each composite index is a long-running operation that can take a long time. Queries can't use a composite index until its build is complete, and queries that require it fail until the build finishes. While indexes build, the database continues to serve writes and other queries, though heavy backfill activity can reduce throughput.
+
+Add composite indexes that are critical to your application before you load the data, and add non-critical composite indexes after the data is loaded. Don't [exclude a property from indexes](https://docs.cloud.google.com/datastore/docs/concepts/indexes#unindexed_properties) when writing entities if you plan to index that property later, because excluding a property on an entity omits that entity from both built-in and composite indexes until you rewrite the entity.
+
 ## Properties
 
 - Always use UTF-8 characters for properties of type [string](https://docs.cloud.google.com/datastore/docs/concepts/entities#text_string) . A non-UTF-8 character in a property of type string could interfere with queries. If you need to save data with non-UTF-8 characters, use a [byte string](https://docs.cloud.google.com/datastore/docs/concepts/entities#byte_string) .

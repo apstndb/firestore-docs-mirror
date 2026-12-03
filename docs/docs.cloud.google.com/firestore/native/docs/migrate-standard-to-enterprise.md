@@ -52,6 +52,8 @@ For more information about granting IAM roles, see [Manage access to projects, f
 
 To migrate data from a Standard edition database to an Enterprise edition database, you must first create the Enterprise edition destination database. See [Create a database](https://docs.cloud.google.com/firestore/native/docs/manage-databases#create_a_database) .
 
+Before you start the data migration, add any indexes that are critical to your application on the new database and wait for them to finish building. Wait until after the migration to add non-critical indexes. For details, see [Guidelines for secondary indexes](https://docs.cloud.google.com/firestore/native/docs/migrate-standard-to-enterprise#secondary-indexes) .
+
 ### 2. Run the Dataflow `firestore-to-firestore` template
 
 Configure and run your Dataflow job with the `firestore-to-firestore` template. The templates supports migrating the entire database or only specified collection groups.
@@ -181,6 +183,15 @@ The `firestore-to-firestore` job migrates only data. **Indexes and other databas
 - **PITR** : [Enable PITR](https://docs.cloud.google.com/firestore/native/docs/pitr) .
 
 After configuring your database, you can continue testing your app with the new database. For a complete migration, update your applications to use the new database.
+
+#### Guidelines for secondary indexes
+
+If your destination database uses secondary indexes, you must choose between adding the indexes before or after migrating the data:
+
+- Adding an index before migrating the data completes within a few minutes because there's no existing data to backfill. Wait for the index build to finish before starting the migration. Each write that affects the index takes longer because it also updates the index. When the data migration is complete, the database is immediately usable with all indexes in place.
+- Adding an index after migrating the data makes each write more efficient during the migration. However, the [index backfill](https://docs.cloud.google.com/firestore/native/docs/enterprise-indexing#index-build-time) for each index is a long-running operation that can take a long time. Queries can't use an index until its build is complete. Queries that require the index fail, while other unindexed queries scan the collection at a slower rate. While indexes build, the database continues to serve writes and other queries, though heavy backfill activity can reduce throughput.
+
+Add indexes that are critical to your application before you migrate the data, and add non-critical indexes after the data is migrated.
 
 ### Troubleshooting
 

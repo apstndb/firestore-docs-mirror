@@ -46,3 +46,12 @@ When working with a large distributed system like Firestore, you might encounter
 When bulk loading large amounts of information, it's important to maintain a retry strategy for failed writes without failing the larger bulk load operation.
 
 > **Note:** Firestore with MongoDB compatibility does not support `retryWrites` . We recommend using transactions to ensure your application guarantees idempotency.
+
+## Guidelines for secondary indexes
+
+If your database uses [secondary indexes](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/index-overview) , you must choose between adding the indexes before or after loading the data:
+
+- Adding an index before loading the data completes within a few minutes because there's no existing data to backfill. Wait for the index build to finish before starting the load. Each write that affects the index takes longer because it also updates the index. When the data load is complete, the database is immediately usable with all indexes in place.
+- Adding an index after loading the data makes each write more efficient during the load. However, the [index backfill](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/indexing#index-build-time) for each index is a long-running operation that can take a long time. Queries can't use an index until its build is complete. Queries that require the index fail, while other unindexed queries scan the collection at a slower rate. While indexes build, the database continues to serve writes and other queries, though heavy backfill activity can reduce throughput.
+
+Add indexes that are critical to your application before you load the data, and add non-critical indexes after the data is loaded.

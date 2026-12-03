@@ -63,6 +63,15 @@ For most apps, you can rely on automatic indexing as well as any error message l
 | Large array or map fields                                                    | Large array or map fields can approach the limit of 40,000 index entries per document. If you are not querying based on a large array or map field, you should exempt it from indexing.                                                                                                                                                                                                                                                                                                |
 |                                                                              |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
+### Guidelines for secondary indexes during bulk loading
+
+When bulk loading a large amount of data, you must choose between configuring secondary indexes, or [single-field exemptions](https://docs.cloud.google.com/firestore/docs/concepts/index-overview#single-field_index_exemptions) in Firestore Standard edition, before or after loading the data:
+
+- Configuring required indexes and single-field exemptions before loading the data completes within a few minutes because there's no existing data to backfill. Wait for these index changes to finish before starting the load. Each write that affects an enabled index takes longer because it also updates the index. When the data load is complete, the database is immediately usable with all indexes in place.
+- Adding an index after loading the data makes each write more efficient during the load. However, the [index backfill](https://docs.cloud.google.com/firestore/native/docs/standard-indexing#index-build-time) for each index is a long-running operation that can take a long time. Queries can't use an index until its build is complete. Queries that require the index fail until the build finishes, while unindexed queries in Firestore Enterprise edition scan the collection at a slower rate. While indexes build, the database continues to serve writes and other queries, though heavy backfill activity can reduce throughput.
+
+Configure indexes that are critical to your application, along with any single-field exemptions, before you load the data. Add non-critical indexes after the data is loaded.
+
 ## Read and write operations
 
 - The exact maximum rate that an app can update a single document depends highly on the workload. For more information, see [Updates to a single document](https://docs.cloud.google.com/firestore/native/docs/best-practices#updates_to_a_single_document) .

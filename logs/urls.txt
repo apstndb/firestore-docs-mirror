@@ -9,7 +9,7 @@ https://docs.cloud.google.com/datastore/docs/articles/balancing-strong-and-event
 https://docs.cloud.google.com/datastore/docs/articles/fast-and-reliable-ranking-in-datastore	2026-10-02T04:27:20Z
 https://docs.cloud.google.com/datastore/docs/audit-logging	2026-10-27T13:05:39Z
 https://docs.cloud.google.com/datastore/docs/backups	2026-11-11T05:06:25Z
-https://docs.cloud.google.com/datastore/docs/best-practices	2026-11-16T22:33:03Z
+https://docs.cloud.google.com/datastore/docs/best-practices	2026-12-02T19:09:50Z
 https://docs.cloud.google.com/datastore/docs/billing-questions	2026-10-02T04:28:03Z
 https://docs.cloud.google.com/datastore/docs/bulk-delete	2026-10-02T04:28:03Z
 https://docs.cloud.google.com/datastore/docs/client-side-traces	2026-10-02T04:28:03Z
@@ -550,7 +550,7 @@ https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/apis	2026-10-
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/audit-logging	2026-10-02T06:02:44Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/backups	2026-11-11T07:15:06Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/behavior-differences	2026-12-01T06:31:09Z
-https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/bulk-data-loading	2026-10-02T06:02:44Z
+https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/bulk-data-loading	2026-12-02T19:09:50Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/bulk-delete	2026-11-09T18:49:47Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/change-streams	2026-12-01T17:35:22Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/cmek	2026-12-01T17:35:22Z
@@ -618,7 +618,7 @@ https://docs.cloud.google.com/firestore/native/docs/app-engine-requirement	2026-
 https://docs.cloud.google.com/firestore/native/docs/audit-logging	2026-11-17T21:21:51Z
 https://docs.cloud.google.com/firestore/native/docs/authentication	2026-10-02T06:02:28Z
 https://docs.cloud.google.com/firestore/native/docs/backups	2026-11-17T21:21:51Z
-https://docs.cloud.google.com/firestore/native/docs/best-practices	2026-11-17T21:21:51Z
+https://docs.cloud.google.com/firestore/native/docs/best-practices	2026-12-02T19:09:50Z
 https://docs.cloud.google.com/firestore/native/docs/billing-example	2026-10-02T06:02:28Z
 https://docs.cloud.google.com/firestore/native/docs/billing-questions	2026-12-01T17:35:22Z
 https://docs.cloud.google.com/firestore/native/docs/client-side-traces	2026-11-17T21:21:51Z
@@ -662,7 +662,7 @@ https://docs.cloud.google.com/firestore/native/docs/manage-data/export-import	20
 https://docs.cloud.google.com/firestore/native/docs/manage-data/move-data	2026-12-01T17:35:22Z
 https://docs.cloud.google.com/firestore/native/docs/manage-data/transactions	2026-12-01T17:35:22Z
 https://docs.cloud.google.com/firestore/native/docs/manage-databases	2026-12-01T17:35:22Z
-https://docs.cloud.google.com/firestore/native/docs/migrate-standard-to-enterprise	2026-12-01T17:35:22Z
+https://docs.cloud.google.com/firestore/native/docs/migrate-standard-to-enterprise	2026-12-02T19:09:50Z
 https://docs.cloud.google.com/firestore/native/docs/monitor-usage	2026-12-01T17:35:22Z
 https://docs.cloud.google.com/firestore/native/docs/overview	2026-11-17T21:21:51Z
 https://docs.cloud.google.com/firestore/native/docs/pipeline/dml	2026-10-22T16:05:20Z
@@ -807,7 +807,6 @@ https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/clone	202
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/connection-string	2026-05-27T16:46:43Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/create	2026-05-27T16:46:43Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/delete	2026-05-27T16:48:04Z
-https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/describe	2026-05-27T16:47:49Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/list	2026-05-27T16:47:16Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/ping	2026-05-27T16:48:18Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/restore	2026-05-27T16:46:22Z
@@ -838,8 +837,6 @@ https://docs.cloud.google.com/sdk/gcloud/reference/firestore/operations/list	202
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds	2026-05-27T16:47:35Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds/create	2026-05-27T16:46:33Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds/delete	2026-05-27T16:46:23Z
-https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds/describe	2026-05-27T16:47:49Z
-https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds/disable	2026-05-27T16:47:28Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds/enable	2026-05-27T16:48:07Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds/list	2026-05-27T16:48:24Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds/reset-password	2026-05-27T16:47:56Z
