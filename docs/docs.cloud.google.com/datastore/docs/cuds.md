@@ -45,7 +45,7 @@ Make sure that the size and duration of your commitment aligns with both your hi
 
 > **Caution:** After you purchase a commitment, you can't cancel the CUD.
 
-To purchase or manage CUDs for a Cloud Billing account, follow the instructions at [Purchasing spend-based commitments](https://cloud.google.com/docs/cuds-spend-based#purchasing) .
+To purchase or manage CUDs for a Cloud Billing account, follow the instructions at [Purchase spend-based commitments](https://docs.cloud.google.com/docs/cuds-multiprice#steps_to_purchase) .
 
 ## An example Datastore mode CUD scenario
 
@@ -62,7 +62,7 @@ From the [pricing page](https://docs.cloud.google.com/datastore/docs/pricing) , 
 
 If you expect to spend that minimum of \$1.92 per hour continuously for the next year or more, then you can make a commitment for that amount. In other words, when purchasing that CUD, you would enter " `$1.92` " as the hourly commitment amount.
 
-> In the legacy CUDs program, your commitment amount is the on-demand price instead. For more information about the differences between the legacy and new spend-based CUDs program, see [Improvements to the spend-based CUDs program](https://cloud.google.com/docs/cuds-multiprice) .
+> In the legacy CUDs program, your commitment amount is the on-demand price instead. For more information about the differences between the legacy and new spend-based CUDs program, see [Spend-based committed use discounts](https://docs.cloud.google.com/docs/cuds-multiprice) .
 
 If, on the other hand, you expect to scale down the capacity occasionally, you can make a commitment for a lower amount. Any expenditure higher than that limit is charged at the on-demand rate.
 

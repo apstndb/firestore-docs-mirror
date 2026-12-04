@@ -33,7 +33,7 @@ https://docs.cloud.google.com/datastore/docs/concepts/transactions	2026-10-02T04
 https://docs.cloud.google.com/datastore/docs/configure-indexes-rest-api	2026-10-02T04:28:03Z
 https://docs.cloud.google.com/datastore/docs/console/datastore-statistics	2026-10-02T04:27:15Z
 https://docs.cloud.google.com/datastore/docs/console/managing-datastore	2026-10-02T04:27:15Z
-https://docs.cloud.google.com/datastore/docs/cuds	2026-10-02T04:28:03Z
+https://docs.cloud.google.com/datastore/docs/cuds	2026-12-04T04:25:37Z
 https://docs.cloud.google.com/datastore/docs/datastore-api-tutorial	2026-10-02T04:28:03Z
 https://docs.cloud.google.com/datastore/docs/disaster-recovery	2026-10-02T04:28:03Z
 https://docs.cloud.google.com/datastore/docs/editing_entity_console	2026-11-11T05:06:25Z
@@ -248,7 +248,7 @@ https://docs.cloud.google.com/datastore/docs/usage-insights	2026-12-01T04:46:17Z
 https://docs.cloud.google.com/datastore/docs/use-cmek	2026-10-02T04:27:15Z
 https://docs.cloud.google.com/datastore/docs/use-monitoring-dashboard	2026-11-11T05:11:19Z
 https://docs.cloud.google.com/datastore/docs/use-pitr	2026-11-11T05:11:19Z
-https://docs.cloud.google.com/firestore/docs/cuds	2026-10-02T06:02:33Z
+https://docs.cloud.google.com/firestore/docs/cuds	2026-12-04T06:07:48Z
 https://docs.cloud.google.com/firestore/docs/reference/rest	2026-03-20T21:17:05Z
 https://docs.cloud.google.com/firestore/docs/reference/rest/Shared.Types	2026-04-25T02:33:14Z
 https://docs.cloud.google.com/firestore/docs/reference/rest/Shared.Types/ApiScope	2025-10-17T23:18:41Z
@@ -552,7 +552,7 @@ https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/backups	2026-
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/behavior-differences	2026-12-01T06:31:09Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/bulk-data-loading	2026-12-02T19:09:50Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/bulk-delete	2026-11-09T18:49:47Z
-https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/change-streams	2026-12-01T17:35:22Z
+https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/change-streams	2026-12-04T06:08:04Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/cmek	2026-12-01T17:35:22Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/configure-private-google-access	2026-10-02T06:02:44Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/connect	2026-10-02T06:02:44Z
@@ -807,6 +807,7 @@ https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/clone	202
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/connection-string	2026-05-27T16:46:43Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/create	2026-05-27T16:46:43Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/delete	2026-05-27T16:48:04Z
+https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/describe	2026-05-27T16:47:49Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/list	2026-05-27T16:47:16Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/ping	2026-05-27T16:48:18Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/restore	2026-05-27T16:46:22Z
@@ -837,6 +838,8 @@ https://docs.cloud.google.com/sdk/gcloud/reference/firestore/operations/list	202
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds	2026-05-27T16:47:35Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds/create	2026-05-27T16:46:33Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds/delete	2026-05-27T16:46:23Z
+https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds/describe	2026-05-27T16:47:49Z
+https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds/disable	2026-05-27T16:47:28Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds/enable	2026-05-27T16:48:07Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds/list	2026-05-27T16:48:24Z
 https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds/reset-password	2026-05-27T16:47:56Z

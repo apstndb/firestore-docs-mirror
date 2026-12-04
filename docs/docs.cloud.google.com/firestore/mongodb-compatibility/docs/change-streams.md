@@ -230,7 +230,9 @@ let cursor3 = db.my_collection.aggregate([{
 
 ## Change Streams and backups
 
-Neither the change stream configuration nor the change stream data is available in backup restore operations. If you restore a database with Change Streams, you must recreate those changes streams in the destination database to open cursors to that database.
+When you [restore a database from a backup](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/backups) or [clone a database](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/use-pitr#clone) , the destination database inherits the change stream configuration of the source database. Change Streams that were active in the source database at the time of the backup or at the clone timestamp are created in the destination database with the same name, scope, and retention period. You don't need to re-create these Change Streams to open cursors in the destination database.
+
+Change stream data from the source database isn't included in restore or clone operations. The inherited Change Streams capture change events that occur in the destination database after the restore or clone operation.
 
 ## Billing
 
