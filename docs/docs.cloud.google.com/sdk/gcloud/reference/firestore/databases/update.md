@@ -12,7 +12,7 @@ gcloud firestore databases update - update the database configuration of a Cloud
 
 SYNOPSIS
 
-`gcloud firestore databases update` \[ [`--async`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#--async) \] \[ [`--concurrency-mode`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#--concurrency-mode) = `CONCURRENCY_MODE` \] \[ [`--database`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#--database) = `DATABASE` \] \[ [`--delete-protection`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#--delete-protection) \] \[ [`--enable-pitr`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#--enable-pitr) \] \[ [`--type`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#--type) = `TYPE` \] \[ [`GCLOUD_WIDE_FLAG`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#GCLOUD-WIDE-FLAGS)` …` \]
+`gcloud firestore databases update` \[ [`--async`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#--async) \] \[ [`--concurrency-mode`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#--concurrency-mode) = `CONCURRENCY_MODE` \] \[ [`--database`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#--database) = `DATABASE` \] \[ [`--delete-protection`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#--delete-protection) \] \[ [`--enable-firestore-data-access`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#--enable-firestore-data-access) \] \[ [`--enable-mongodb-compatible-data-access`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#--enable-mongodb-compatible-data-access) \] \[ [`--enable-pitr`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#--enable-pitr) \] \[ [`--enable-realtime-updates`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#--enable-realtime-updates) \] \[ [`--type`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#--type) = `TYPE` \] \[ [`GCLOUD_WIDE_FLAG`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update#GCLOUD-WIDE-FLAGS)` …` \]
 
 DESCRIPTION
 
@@ -58,9 +58,21 @@ To set the `database` attribute:
 
 If set to true, the Firestore database will be updated to have database delete protection enabled. A database with delete protection enabled cannot be deleted. You can disable the delete protection via --no-delete-protection.
 
+`--enable-firestore-data-access`
+
+If set to true, the Firestore database will be updated to enable Firestore API Data Access. You can disable this feature via --no-enable-firestore-data-access.
+
+`--enable-mongodb-compatible-data-access`
+
+If set to true, the Firestore database will be updated to enable MongoDB Compatible API Data Access. You can disable this feature via --no-enable-mongodb-compatible-data-access.
+
 `--enable-pitr`
 
 If set to true, the Firestore database will be updated to enable Point In Time Recovery. You can disable the this feature via --no-enable-pitr.
+
+`--enable-realtime-updates`
+
+If set to true, the Firestore database will be updated to enable Realtime Updates. You can disable this feature via --no-enable-realtime-updates.
 
 `--type` = `TYPE`
 

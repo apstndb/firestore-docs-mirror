@@ -50,16 +50,22 @@ You might also be able to get the required permissions through [custom roles](ht
 
 The following table lists the Firestore resources that you can reference in custom constraints.
 
-| Resource                                 | Field                               |
-|------------------------------------------|-------------------------------------|
-| firestore.googleapis.com/Database        | `resource.appEngineIntegrationMode` |
-| `resource.cmekConfig.kmsKeyName`         |                                     |
-| `resource.concurrencyMode`               |                                     |
-| `resource.deleteProtectionState`         |                                     |
-| `resource.locationId`                    |                                     |
-| `resource.name`                          |                                     |
-| `resource.pointInTimeRecoveryEnablement` |                                     |
-| `resource.type`                          |                                     |
+| Resource                                   | Field                               |
+|--------------------------------------------|-------------------------------------|
+| firestore.googleapis.com/Database          | `resource.appEngineIntegrationMode` |
+| `resource.cmekConfig.kmsKeyName`           |                                     |
+| `resource.concurrencyMode`                 |                                     |
+| `resource.databaseEdition`                 |                                     |
+| `resource.deleteProtectionState`           |                                     |
+| `resource.enhancedTextSearchQueryMode`     |                                     |
+| `resource.firestoreDataAccessMode`         |                                     |
+| `resource.freeTierLimited`                 |                                     |
+| `resource.locationId`                      |                                     |
+| `resource.mongodbCompatibleDataAccessMode` |                                     |
+| `resource.name`                            |                                     |
+| `resource.pointInTimeRecoveryEnablement`   |                                     |
+| `resource.realtimeUpdatesMode`             |                                     |
+| `resource.type`                            |                                     |
 
 ## Set up a custom constraint
 
