@@ -49,7 +49,7 @@ https://docs.cloud.google.com/datastore/docs/keyvis-exploring-heatmaps	2026-11-1
 https://docs.cloud.google.com/datastore/docs/keyvis-getting-started	2026-10-02T04:27:15Z
 https://docs.cloud.google.com/datastore/docs/keyvis-patterns	2026-10-02T04:27:15Z
 https://docs.cloud.google.com/datastore/docs/keyvis-patterns-index	2026-10-02T04:27:15Z
-https://docs.cloud.google.com/datastore/docs/knowledge-catalog	2026-10-02T04:27:15Z
+https://docs.cloud.google.com/datastore/docs/knowledge-catalog	2026-12-10T00:18:48Z
 https://docs.cloud.google.com/datastore/docs/langchain	2026-10-02T04:27:15Z
 https://docs.cloud.google.com/datastore/docs/locations	2026-10-02T04:27:15Z
 https://docs.cloud.google.com/datastore/docs/manage-databases	2026-12-01T17:35:22Z
@@ -155,7 +155,7 @@ https://docs.cloud.google.com/datastore/docs/reference/data/rpc/google.type	2025
 https://docs.cloud.google.com/datastore/docs/reference/gql_reference	2026-10-02T04:28:18Z
 https://docs.cloud.google.com/datastore/docs/reference/libraries	2026-10-27T04:41:51Z
 https://docs.cloud.google.com/datastore/docs/regional-endpoints	2026-10-02T04:27:15Z
-https://docs.cloud.google.com/datastore/docs/release-notes	2026-10-02T04:27:20Z
+https://docs.cloud.google.com/datastore/docs/release-notes	2026-12-10T01:39:53Z
 https://docs.cloud.google.com/datastore/docs/reliability-recommender	2026-10-02T04:27:15Z
 https://docs.cloud.google.com/datastore/docs/resources	2026-10-02T04:27:15Z
 https://docs.cloud.google.com/datastore/docs/restore-in-place	2026-10-02T04:27:15Z
@@ -413,7 +413,7 @@ https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1be
 https://docs.cloud.google.com/firestore/docs/reference/rpc/google.longrunning	2025-12-05T18:23:35Z
 https://docs.cloud.google.com/firestore/docs/reference/rpc/google.rpc	2025-10-17T23:18:41Z
 https://docs.cloud.google.com/firestore/docs/reference/rpc/google.type	2025-10-17T23:18:34Z
-https://docs.cloud.google.com/firestore/docs/release-notes	2026-10-24T05:41:32Z
+https://docs.cloud.google.com/firestore/docs/release-notes	2026-12-10T04:12:39Z
 https://docs.cloud.google.com/firestore/docs/samples	2026-10-02T06:02:41Z
 https://docs.cloud.google.com/firestore/docs/samples/firestore-data-batch-writes	2026-10-02T06:02:21Z
 https://docs.cloud.google.com/firestore/docs/samples/firestore-data-batch-writes-async	2026-10-02T06:02:21Z
@@ -567,7 +567,7 @@ https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/extend-with-c
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/geo-query	2026-12-01T06:31:32Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/index-overview	2026-10-08T13:54:57Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/indexing	2026-12-01T17:35:22Z
-https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/knowledge-catalog	2026-10-02T06:02:44Z
+https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/knowledge-catalog	2026-12-10T00:18:48Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/locations	2026-12-01T17:35:22Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-configure-env-vars	2026-10-02T06:02:44Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-configure-resources	2026-10-02T06:02:44Z
@@ -584,7 +584,7 @@ https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/query-explain
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/query-explain-reference	2026-10-02T06:02:44Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/query-insights	2026-11-16T08:44:42Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/querydata	2026-12-01T06:31:32Z
-https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/release-notes	2026-11-11T07:15:22Z
+https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/release-notes	2026-12-10T04:12:39Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/reliability-recommender	2026-10-02T06:02:44Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/resolve-latency	2026-10-02T06:02:28Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/resources	2026-10-16T06:18:47Z
@@ -651,7 +651,7 @@ https://docs.cloud.google.com/firestore/native/docs/keyvis-exploring-heatmaps	20
 https://docs.cloud.google.com/firestore/native/docs/keyvis-getting-started	2026-10-02T06:02:45Z
 https://docs.cloud.google.com/firestore/native/docs/keyvis-patterns	2026-10-02T06:02:45Z
 https://docs.cloud.google.com/firestore/native/docs/keyvis-patterns-index	2026-10-02T06:02:45Z
-https://docs.cloud.google.com/firestore/native/docs/knowledge-catalog	2026-10-02T06:02:45Z
+https://docs.cloud.google.com/firestore/native/docs/knowledge-catalog	2026-12-10T00:18:48Z
 https://docs.cloud.google.com/firestore/native/docs/langchain	2026-10-02T06:02:45Z
 https://docs.cloud.google.com/firestore/native/docs/locations	2026-12-01T17:35:22Z
 https://docs.cloud.google.com/firestore/native/docs/manage-data/add-data	2026-10-08T07:13:53Z

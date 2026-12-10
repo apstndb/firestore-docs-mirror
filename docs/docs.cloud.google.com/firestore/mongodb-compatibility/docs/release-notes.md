@@ -12,6 +12,12 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/firestore-with-mongodb-compatibility-release-notes.xml) directly.
 
+## December 09, 2026
+
+Feature
+
+You can search for and manage your Firestore resources by using Knowledge Catalog. This feature is generally available ( [GA](https://cloud.google.com/products#product-launch-stages) ). For more information, see [View Knowledge Catalog insights](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/knowledge-catalog) .
+
 ## November 09, 2026
 
 Feature

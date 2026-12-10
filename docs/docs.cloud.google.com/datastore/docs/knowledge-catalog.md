@@ -6,11 +6,7 @@ description: A highly-scalable NoSQL database for your web and mobile applicatio
 data_source: docs.cloud.google.com
 ---
 
-> **Preview**
->
-> This product or feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA products and features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
-
-You can search for and manage your Firestore resources using Knowledge Catalog, which is a platform for storing, managing, and accessing your metadata. You can use Knowledge Catalog to analyze your Firestore metadata and help with tasks like:
+You can search for and manage your Firestore resources using Knowledge Catalog, which is a platform for storing, managing, and accessing your metadata. You can use Knowledge Catalog to analyze your Firestore metadata and help with tasks such as:
 
 - Analysis, including dependencies and suitability for a use case
 - Change management
@@ -37,7 +33,7 @@ Knowledge Catalog is enabled by default on new and existing Firestore databases,
 <td>Control plane</td>
 <td><ul>
 <li>Edition</li>
-<li>Mode(s)</li>
+<li>Modes</li>
 <li>Location (including multi-regions)</li>
 <li>Project ID</li>
 <li>Database name</li>
@@ -50,7 +46,7 @@ Knowledge Catalog is enabled by default on new and existing Firestore databases,
 <td><ul>
 <li>Name</li>
 <li>Collection</li>
-<li>Field - Data Type(s)</li>
+<li>Field data types</li>
 <li>Schema</li>
 </ul></td>
 </tr>
@@ -71,12 +67,14 @@ To use Knowledge Catalog insights with Firestore, you must first have a Firestor
 
 To search for and view Firestore metadata in Knowledge Catalog, principals must have permissions to view Firestore resources, including the `dataplex.projects.search` permission.
 
-To grant principals - such as users, groups, or service accounts - these permissions, assign them the **Cloud Datastore Viewer** ( [`roles/datastore.viewer`](https://docs.cloud.google.com/iam/docs/roles-permissions/firestore) ) IAM role on the project that contains the Firestore resources.
+To grant principals, such as users, groups, or service accounts, these permissions, assign them the **Cloud Datastore Viewer** ( [`roles/datastore.viewer`](https://docs.cloud.google.com/iam/docs/roles-permissions/firestore) ) IAM role on the project that contains the Firestore resources.
 
-| Knowledge Catalog operation    | Firestore resource      | Roles or permissions required     |
-|--------------------------------|-------------------------|-----------------------------------|
-| Search for Firestore resources | Database                | `datastore.databases.getMetadata` |
-| Database schema                | `datastore.schemas.get` |                                   |
+The following table lists the permissions required to search for Firestore resources:
+
+| Knowledge Catalog operation    | Firestore resource | Roles or permissions required     |
+|--------------------------------|--------------------|-----------------------------------|
+| Search for Firestore resources | Database           | `datastore.databases.getMetadata` |
+| Search for Firestore resources | Database schema    | `datastore.schemas.get`           |
 
 For more information about granting roles, see [Manage access](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) . For more information about Firestore IAM roles, see [Firestore roles and permissions](https://docs.cloud.google.com/iam/docs/roles-permissions/firestore) .
 
@@ -84,32 +82,32 @@ For more information about granting roles, see [Manage access](https://docs.clou
 
 To search for entries, you need at least one of the following [IAM roles](https://docs.cloud.google.com/dataplex/docs/iam-roles#predefined-roles) on the project that is used for search:
 
-- Dataplex Catalog Admin ( [`roles/dataplex.catalogAdmin`](https://docs.cloud.google.com/dataplex/docs/iam-roles#dataplex.catalogAdmin) )
-- Dataplex Catalog Editor ( [`roles/dataplex.catalogEditor`](https://docs.cloud.google.com/dataplex/docs/iam-roles#dataplex.catalogEditor) )
-- Dataplex Catalog Viewer ( [`roles/dataplex.catalogViewer`](https://docs.cloud.google.com/dataplex/docs/iam-roles#dataplex.catalogViewer) )
+- [**Dataplex Catalog Admin**](https://docs.cloud.google.com/dataplex/docs/iam-roles#dataplex.catalogAdmin) ( `roles/dataplex.catalogAdmin` )
+- [**Dataplex Catalog Editor**](https://docs.cloud.google.com/dataplex/docs/iam-roles#dataplex.catalogEditor) ( `roles/dataplex.catalogEditor` )
+- [**Dataplex Catalog Viewer**](https://docs.cloud.google.com/dataplex/docs/iam-roles#dataplex.catalogViewer) ( `roles/dataplex.catalogViewer` )
 
 Permissions on search results are checked independently of the selected project. For more information, see [Search for data assets with Knowledge Catalog](https://docs.cloud.google.com/dataplex/docs/search-assets#required-roles) .
 
 ## Types of metadata discovery
 
-Knowledge Catalog metadata discovery is an automated process that scans connected data sources - like Firestore - to identify data assets (like collections and databases) and extract their technical metadata like schemas, descriptions, and locations into the Knowledge Catalog catalog. This process runs periodically to keep the catalog synchronized with source systems.
+Knowledge Catalog metadata discovery is an automated process that scans connected data sources, such as Firestore, to identify data assets (such as collections and databases) and extract their technical metadata (such as schemas, descriptions, and locations) into the Knowledge Catalog catalog. This process runs periodically to keep the catalog synchronized with source systems.
 
-> **Important:** Database and collection group IDs must follow the following naming convention in order to appear in Knowledge Catalog: Must contain only letters, numbers, or characters in `""'-._~%%!$&'()*+,;=@/'` , and cannot be in UUID format or empty. IDs cannot start with a slash ( `/` ) or contain two slashes in a row ( `//` ).
+> **Important:** To appear in Knowledge Catalog, database and collection group IDs must contain only letters, numbers, or characters in `""'-._~%%!$&'()*+,;=@/'` , and can't be in UUID format or empty. IDs can't start with a slash ( `/` ) or contain two slashes in a row ( `//` ).
 
 ### Keyword and natural language search
 
 Knowledge Catalog supports keyword and natural language searches.
 
 - Keyword search lets you find resources using specific keywords, filters, and a defined syntax. For example, you might enter `system=Firestore AND type=Database` to view all Firestore databases.
-- Natural language search (Preview) uses AI to understand semantic queries. It lets you find resources using everyday language, eliminating the need for complex syntax. For example, you can enter queries like `List all Firestore databases related to sales` .
+- Natural language search uses AI to understand semantic queries. It lets you find resources using everyday language, eliminating the need for complex syntax. For example, you can enter queries such as `List all Firestore databases related to sales` .
 
 For more information, see [Search syntax for Knowledge Catalog](https://docs.cloud.google.com/dataplex/docs/search-syntax) .
 
-### Example: Discover a Firestore collection group schema
+### Example: Discover a collection group schema
 
 To understand the metadata discovery process, consider a Firestore database named `user-firestore-database` . In this database, you have a collection group schema named `user-schema` .
 
-After discovery is complete, you can search for these assets - `user-firestore-database` and `user-schema` - in the Knowledge Catalog page of the Google Cloud console or by using the Knowledge Catalog API. You can then view details about the assets and enrich them with additional business or operational metadata.
+After discovery is complete, you can search for these assets ( `user-firestore-database` and `user-schema` ) in the Knowledge Catalog page of the Google Cloud console or by using the Knowledge Catalog API. You can then view details about the assets and enrich them with additional business or operational metadata.
 
 ## Enrich metadata using aspects
 
@@ -124,13 +122,13 @@ To learn more about creating aspect types and attaching aspects to Firestore, se
 
 ## Search for Firestore assets
 
-Use the Knowledge Catalog search page in the Google Cloud console to search for Firestore assets.
+Use the Knowledge Catalog **Search** page in the Google Cloud console to search for Firestore assets:
 
 1.  Go to the Knowledge Catalog **Search** page.
 
 2.  In the **Filters** panel, click **Systems** , and then select **Firestore** .
 
-3.  Optional. In **Type aliases** , you can filter the search results to a specific type of Firestore asset by the selecting one or more of the following type alias:
+3.  Optional: In **Type aliases** , you can filter the search results to a specific type of Firestore asset by selecting one or more of the following type aliases:
 
     - Database
     - Database schema
@@ -176,20 +174,20 @@ Knowledge Catalog includes a few built-in aspect types that you can use to perfo
 To search by aspect type, follow these steps:
 
 1.  In the **Aspects** panel, click the **Add more aspect types** menu.
-2.  Enter `Firestore` , then select one or more of the following aspect types to limit the search results to that type.
-    - Firestore Database
-    - Firestore Schema
+2.  Enter `Firestore` , and then select one or more of the following aspect types to limit the search results to that type:
+    - **Firestore Database**
+    - **Firestore Schema**
 3.  Click **OK** .
 4.  In the results table, click the name of the asset to view the metadata for that asset.
 5.  Optional: Enhance or view your assets. You can do any of the following:
     - To add a rich text description of the asset, in **Overview** , click **Add** .
     - To attach an aspect to the asset, in **Aspects** , click **Add** .
-    - To view member databases for an instance, click the **Entry List** tab, and then click **Show all children entries in search** .
+    - To view collection groups for a database, click the **Entry list** tab, and then click **Show all children entries in search** .
     - In **Entry details** , view the full details of the asset. Click the entry name to drill down to additional entries.
 
-### Natural Language search in Firestore
+### Natural language search in Firestore
 
-Natural language search (Preview) uses AI to understand semantic queries. It lets you find resources using everyday language, eliminating the need for complex syntax. For example, you can enter queries like `List all Firestore collections related to sales` .
+Natural language search uses AI to understand semantic queries. It lets you find resources using everyday language, eliminating the need for complex syntax. For example, you can enter queries such as `List all Firestore collections related to sales` .
 
 For more information, see [Search syntax for Knowledge Catalog](https://docs.cloud.google.com/dataplex/docs/search-syntax) .
 
@@ -205,23 +203,21 @@ To drill down from a database to a schema, follow these steps:
 
 1.  Go to the Knowledge Catalog **Search** page.
 
-2.  In the **Filters panel** , select **Systems** and then **Firestore** . Alternatively, enter `system=Firestore` in the search field.
+2.  In the **Filters** panel, select **Systems** and then **Firestore** . Alternatively, enter `system=Firestore` in the search field.
 
 3.  Select a database.
 
-4.  On the **Firestore details** page, click the **Entry list** tab, and then click **Show all children entries in search** .
+4.  On the **Firestore database details** page, click the **Entry list** tab, and then click **Show all children entries in search** . Knowledge Catalog displays the collection groups in the database.
 
-    > **Note:** If there is no **Entry list** tab, then return to the **Search** page and choose a different database.
+    > **Note:** If there's no **Entry list** tab, then return to the **Search** page and choose a different database.
 
-5.  On the **Firestore database details** page, click the **Entry list** tab, and then click **Show all children entries in search** . Knowledge Catalog displays the collection groups in the database.
+5.  Select a collection group name, and then on the **Collection group details** page, click **Schema** to view the schema.
 
-6.  Select a collection group name, and then on the **Collection group details** page, click **Schema** to view the schema.
-
-7.  Optional: To add an aspect type to a database, click the **Add aspect** button.
+6.  Optional: To add an aspect type to a database, click **Add aspect** .
 
 ## Pricing
 
-There is no charge for storing Firestore technical metadata in Knowledge Catalog. Standard Knowledge Catalog pricing applies for API calls and additional business metadata enrichment. For more information, see the [Knowledge Catalog pricing page](https://docs.cloud.google.com/dataplex/pricing) .
+There's no charge for storing Firestore technical metadata in Knowledge Catalog. Standard Knowledge Catalog pricing applies for API calls and additional business metadata enrichment. For more information, see the [Knowledge Catalog pricing page](https://docs.cloud.google.com/dataplex/pricing) .
 
 ## Limitations
 
@@ -229,8 +225,8 @@ There is no charge for storing Firestore technical metadata in Knowledge Catalog
 - During batch ingestion, it can take up to 48 hours for updates to your database to be reflected in Knowledge Catalog.
 - During live ingestion, it can take up to 5 minutes for updates to your database to be reflected in Knowledge Catalog.
 - Collection groups aren't updated during live ingestion.
-- Collection group schemas are updated during live ingestion, however, this update covers only the first 100 top-level primitive fields in alphabetical order. The remaining schema information is updated 24 to 48 hours following live ingestion.
-- The extraction process may take several minutes.
+- Collection group schemas are updated during live ingestion for Firestore Enterprise edition only. However, this update covers only the first 100 top-level primitive fields in alphabetical order. The remaining schema information is updated 24 to 48 hours following live ingestion.
+- The extraction process might take several minutes.
 
 ## What's next
 
