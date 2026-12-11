@@ -321,6 +321,8 @@ where:
 
 You can perform a similarity search to find the nearest neighbors of a vector embedding. Similarity searches require [vector indexes](https://docs.cloud.google.com/firestore/native/docs/vector-search#create_and_manage_vector_indexes) . If an index doesn't exist, Firestore suggests an index to create using the gcloud CLI.
 
+Nearest-neighbor queries return documents sorted in order from most similar (nearest) to least similar.
+
 The following example finds 10 nearest neighbors of the query vector.
 
 ##### Python
