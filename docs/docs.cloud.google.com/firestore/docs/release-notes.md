@@ -18,6 +18,16 @@ Feature
 
 You can search for and manage your Firestore resources by using Knowledge Catalog. This feature is generally available ( [GA](https://cloud.google.com/products#product-launch-stages) ). For more information, see [View Knowledge Catalog insights](https://docs.cloud.google.com/firestore/native/docs/knowledge-catalog) .
 
+## December 01, 2026
+
+Feature
+
+Firestore [Query insights](https://docs.cloud.google.com/firestore/native/docs/query-insights) provides near real-time metrics at one-minute granularity for intervals within the past six hours to help you monitor active queries and identify high-latency queries.
+
+Feature
+
+Query insights for Firestore Enterprise edition provides [index recommendations](https://docs.cloud.google.com/firestore/native/docs/query-insights#index_recommendations) that periodically analyze historical query patterns to suggest composite indexes for improving query performance.
+
 ## October 22, 2026
 
 Feature
