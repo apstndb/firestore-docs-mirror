@@ -24,11 +24,11 @@ EXAMPLES
 
 The following command describes the composite index with ID `3421ef` :
 
-```
+```bash
 gcloud firestore indexes composite describe 3421ef
 ```
 
-```
+```bash
 gcloud firestore indexes composite describe 3421ef --database=(default)
 ```
 
@@ -79,10 +79,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore indexes composite describe
 ```
 
-```
+```bash
 gcloud beta firestore indexes composite describe
 ```

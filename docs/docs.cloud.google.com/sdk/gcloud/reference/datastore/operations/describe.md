@@ -22,13 +22,13 @@ EXAMPLES
 
 To see information on the operation with id `exampleId` , run:
 
-```
+```bash
 gcloud datastore operations describe exampleId
 ```
 
 or
 
-```
+```bash
 gcloud datastore operations describe projects/your-project-id/operations/exampleId
 ```
 
@@ -37,13 +37,13 @@ POSITIONAL ARGUMENTS
 `NAME`  
 The unique name of the Operation to retrieve, formatted as either the full or relative resource path:
 
-```
+```bash
 projects/my-app-id/operations/foo
 ```
 
 or:
 
-```
+```bash
 foo
 ```
 
@@ -57,10 +57,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha datastore operations describe
 ```
 
-```
+```bash
 gcloud beta datastore operations describe
 ```

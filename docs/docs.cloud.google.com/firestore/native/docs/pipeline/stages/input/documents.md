@@ -20,7 +20,7 @@ This stage behaves similar to Firestore's `batchGet` and allows filtering on the
 
 ### Web
 
-```
+```javascript
 const results = await execute(db.pipeline()
   .documents([
     doc(db, "cities", "SF"),
@@ -32,7 +32,7 @@ const results = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let results = try await db.pipeline()
   .documents([
     db.collection("cities").document("SF"),
@@ -43,7 +43,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val results = db.pipeline()
     .documents(
         db.collection("cities").document("SF"),
@@ -54,7 +54,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results = db.pipeline()
     .documents(
         db.collection("cities").document("SF"),
@@ -65,7 +65,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 results = (
     client.pipeline()
     .documents(
@@ -79,7 +79,7 @@ results = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot results =
     firestore
         .pipeline()
@@ -93,7 +93,7 @@ Pipeline.Snapshot results =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Documents([]*firestore.DocumentRef{
         client.Collection("cities").Doc("SF"),
@@ -113,7 +113,7 @@ For example, for the following documents:
 
 ### Node.js
 
-```
+```javascript
 await db.collection("cities").doc("SF").set({name: "San Francsico", state: "California"});
 await db.collection("cities").doc("NYC").set({name: "New York City", state: "New York"});
 await db.collection("cities").doc("CHI").set({name: "Chicago", state: "Illinois"});
@@ -123,7 +123,7 @@ The `documents(...)` stage can be used to retrieve only the `SF` and `NYC` docum
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .documents(
     db.collection("cities").doc("SF"),
@@ -134,7 +134,7 @@ const results = await db.pipeline()
 
 This query produces the following documents:
 
-```
+```javascript
   { name: "New York City", state: "New York" }
   { name: "San Francsico", state: "California" }
 ```

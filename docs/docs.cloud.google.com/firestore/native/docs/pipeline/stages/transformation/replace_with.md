@@ -26,7 +26,7 @@ Create a ` cities ` collection with the following documents:
 
 ### Node.js
 
-```
+```javascript
 await db.collection("cities").doc("SF").set({name: "San Francisco", population: 800000, location: {country: "USA", state: "California"}});
 await db.collection("cities").doc("TO").set({name: "Toronto", population:  3000000, province: "ON", location: {country: "Canada", province: "Ontario"}});
 await db.collection("cities").doc("NY").set({name: "New York", location: {country: "USA", state: "New York"}});
@@ -39,7 +39,7 @@ Extract the nested ` location ` field, discarding all other data:
 
 ##### Node.js
 
-```
+```javascript
 const names = await db.pipeline()
     .collection("/cities")
     .replace_with(Field.of("location"), "full_replace")
@@ -48,14 +48,14 @@ const names = await db.pipeline()
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot names =
     firestore.pipeline().collection("cities").replaceWith(field("location")).execute().get();
 ```
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("cities").
     ReplaceWith(firestore.FieldOf("location")).
@@ -64,7 +64,7 @@ snapshot := client.Pipeline().
 
 Which produces the following documents:
 
-```
+```javascript
 { country: "USA", state: "California" },
 { country: "Canada", province: "Ontario" },
 { country: "USA", state: "New York" },
@@ -77,7 +77,7 @@ Set the ` population ` field of all documents to 0, overwriting existing values:
 
 ##### Node.js
 
-```
+```javascript
 const censoredResults = await db.pipeline()
     .collection("/cities")
     .replace_with(map("population", 0), "merge_overwrite_existing")
@@ -86,7 +86,7 @@ const censoredResults = await db.pipeline()
 
 Which produces the following documents:
 
-```
+```javascript
 {name: "San Francisco", population: 0, location: {country: "USA", state: "California"}},
 {name: "Toronto", population: 0, province: "ON", location: {country: "Canada", province: "Ontario"}},
 {name: "New York", population: 0, location: {country: "USA", state: "New York"}},
@@ -99,7 +99,7 @@ Setting a default value for ` location ` when it doesn't appear in a document:
 
 ##### Node.js
 
-```
+```javascript
 const defaultedResults = await db.pipeline()
     .collection("/cities")
     .replace_with(map("location", "unknown"), "merge_keep_existing")
@@ -108,7 +108,7 @@ const defaultedResults = await db.pipeline()
 
 Which produces the following documents:
 
-```
+```javascript
 { name: "San Francisco", population: 800000, location: { country: "USA", state: "California" } },
 { name: "Toronto", province: "ON", population: 3000000, location: { country: "Canada", province: "Ontario" } },
 { name: "New York", location: { country: "USA", state: "New York" } },

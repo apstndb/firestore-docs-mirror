@@ -49,7 +49,7 @@ Returns the value in a map given a specified key. Returns an `ABSENT` value if t
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("books")
   .select(
@@ -60,7 +60,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .select(
@@ -71,7 +71,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("books")
   .select([
@@ -82,7 +82,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .select(
@@ -93,7 +93,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .select(
@@ -104,7 +104,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -117,7 +117,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -129,7 +129,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Select(firestore.Fields(

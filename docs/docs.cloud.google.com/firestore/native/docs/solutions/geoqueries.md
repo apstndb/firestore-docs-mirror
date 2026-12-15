@@ -50,14 +50,14 @@ npm install --save geofire-common
 
 ### Kotlin Android
 
-```
+```kotlin
 // Add this to your app/build.gradle
 implementation 'com.firebase:geofire-android-common:3.2.0'
 ```
 
 ### Java Android
 
-```
+```java
 // Add this to your app/build.gradle
 implementation 'com.firebase:geofire-android-common:3.1.0'
 ```
@@ -68,7 +68,7 @@ For each document you want to index by location, you will need to store a Geohas
 
 ### Web version 9
 
-```
+```javascript
 import { doc, updateDoc } from 'firebase/firestore';
 
 // Compute the GeoHash for a lat/lng point
@@ -88,7 +88,7 @@ await updateDoc(londonRef, {
 
 ### Web version 8
 
-```
+```javascript
 // Compute the GeoHash for a lat/lng point
 const lat = 51.5074;
 const lng = 0.1278;
@@ -110,7 +110,7 @@ londonRef.update({
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Compute the GeoHash for a lat/lng point
 let latitude = 51.5074
 let longitude = 0.12780
@@ -134,7 +134,7 @@ londonRef.updateData(documentData) { error in
 
 ### Kotlin Android
 
-```
+```kotlin
 // Compute the GeoHash for a lat/lng point
 val lat = 51.5074
 val lng = 0.1278
@@ -156,7 +156,7 @@ londonRef.update(updates)
 
 ### Java Android
 
-```
+```java
 // Compute the GeoHash for a lat/lng point
 double lat = 51.5074;
 double lng = 0.1278;
@@ -185,7 +185,7 @@ Geohashes allow us to approximate area queries by joining a set of queries on th
 
 ### Web version 9
 
-```
+```javascript
 import { collection, query, orderBy, startAt, endAt, getDocs } from 'firebase/firestore';
 
 // Find cities within 50km of London
@@ -231,7 +231,7 @@ for (const snap of snapshots) {
 
 ### Web version 8
 
-```
+```javascript
 // Find cities within 50km of London
 const center = [51.5074, 0.1278];
 const radiusInM = 50 * 1000;
@@ -282,7 +282,7 @@ Promise.all(promises).then((snapshots) => {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Find cities within 50km of London
 let center = CLLocationCoordinate2D(latitude: 51.5074, longitude: 0.1278)
 let radiusInM: Double = 50 * 1000
@@ -341,7 +341,7 @@ do {
 
 ### Kotlin Android
 
-```
+```kotlin
 // Find cities within 50km of London
 val center = GeoLocation(51.5074, 0.1278)
 val radiusInM = 50.0 * 1000.0
@@ -386,7 +386,7 @@ Tasks.whenAllComplete(tasks)
 
 ### Java Android
 
-```
+```java
 // Find cities within 50km of London
 final GeoLocation center = new GeoLocation(51.5074, 0.1278);
 final double radiusInM = 50 * 1000;

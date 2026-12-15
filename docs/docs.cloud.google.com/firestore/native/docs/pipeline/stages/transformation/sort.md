@@ -16,7 +16,7 @@ Sorts the input documents based on one or more specified sort orderings.
 
 ### Web
 
-```
+```javascript
 const results = await execute(db.pipeline()
   .collection("books")
   .sort(
@@ -27,7 +27,7 @@ const results = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let results = try await db.pipeline()
   .collection("books")
   .sort([
@@ -38,7 +38,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val results = db.pipeline()
     .collection("books")
     .sort(
@@ -50,7 +50,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results = db.pipeline()
     .collection("books")
     .sort(
@@ -62,7 +62,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 results = (
@@ -75,7 +75,7 @@ results = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot results =
     firestore
         .pipeline()
@@ -87,7 +87,7 @@ Pipeline.Snapshot results =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Sort(firestore.Orders(
@@ -109,7 +109,7 @@ If there is no `sort` stage in the query, the ordering of the returned results i
 
 For example, sorting cities by the ` country ` of the cities, in ascending order against the following dataset:
 
-```
+```javascript
 { name: "Los Angeles", state: "CA", country: "USA", population: 3970000 },
 { name: "New York", state: "NY", country: "USA", population: 8530000 }
 { name: "San Francisco", state: "CA", country: "USA", population: 870000 },
@@ -119,7 +119,7 @@ can produce any permutation of the 3 documents in the dataset because they all h
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection("/cities")
   .sort(field("country").ascending(), fieldd("__name__").ascending())
@@ -132,7 +132,7 @@ This will use the unique document name as the tiebreaker when multiple documents
 
 Equivalent values are sorted together but the order of results within the equivalent class are not deterministic according to the [Deterministic Order of Results discussion](https://docs.cloud.google.com/firestore/native/docs/pipeline/stages/transformation/sort#deterministic-order-of-results) . For example, sorting cities by ` size ` , in ascending order against the following dataset:
 
-```
+```javascript
 { name: "Los Angeles", state: "CA", country: "USA", size: 3970000 },
 { name: "Mexico City", state: null, country: "Mexico", size: 3970000.0 },
 ```
@@ -151,7 +151,7 @@ When a [`limit(...)`](https://docs.cloud.google.com/firestore/native/docs/pipeli
 
 If a field specified in an ordering does not exist in a document, its value is sorted as if the value is `null` . For example, sorting cities by the ` state ` of the cities, in ascending order against the following dataset:
 
-```
+```javascript
 { name: "Los Angeles", state: "CA", country: "USA", population: 3970000 },
 { name: "Mexico City", state: null, country: "Mexico", population: 9200000 },
 { name: "New York", state: "NY", country: "USA", population: 8530000 }
@@ -161,7 +161,7 @@ If a field specified in an ordering does not exist in a document, its value is s
 
 produces the following results where the "Toronto" document and the "Mexico City" document are sorted as `null` and before other documents.
 
-```
+```javascript
 { name: "Toronto", country: "Canada", population: 2930000 },
 { name: "Mexico City", state: null, country: "Mexico", population: 9200000 },
 { name: "Los Angeles", state: "CA", country: "USA", population: 3970000 },

@@ -20,7 +20,7 @@ For example, the following query deletes all `users` documents with `address.use
 
 ##### Node.js
 
-```
+```javascript
 const pipeline = db.pipeline()
   .collectionGroup("users")
   .where(field("address.country").equal("USA"))
@@ -31,7 +31,7 @@ await pipeline.execute();
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import CurrentTimestamp, Field
 
 snapshot = (
@@ -50,7 +50,7 @@ snapshot = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot deleteResults = firestore.pipeline()
   .collectionGroup("users")
   .where(field("address.country").equal("USA"))
@@ -61,7 +61,7 @@ Pipeline.Snapshot deleteResults = firestore.pipeline()
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     CollectionGroup("users").
     Where(firestore.FieldOf("address.country").Equal("USA")).
@@ -114,7 +114,7 @@ Most Input stages, such as [`collection(...)`](https://docs.cloud.google.com/fir
 
 The response includes a summary of the number of documents modified. For example, the following response confirms that the pipeline modified three documents:
 
-```
+```javascript
 {documents_modified: 3L}
 ```
 

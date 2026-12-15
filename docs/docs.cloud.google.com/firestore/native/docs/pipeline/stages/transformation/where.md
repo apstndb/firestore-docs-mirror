@@ -16,7 +16,7 @@ Filters the documents from the previous stage, returning only the documents wher
 
 ### Web
 
-```
+```javascript
 let results;
 
 results = await execute(db.pipeline().collection("books")
@@ -31,7 +31,7 @@ results = await execute(db.pipeline().collection("books")
 
 ##### Swift
 
-```
+```swift
 var results: Pipeline.Snapshot
 
 results = try await db.pipeline().collection("books")
@@ -46,7 +46,7 @@ results = try await db.pipeline().collection("books")
 
 ##### Kotlin Android
 
-```
+```kotlin
 var results: Task<Pipeline.Snapshot>
 
 results = db.pipeline().collection("books")
@@ -62,7 +62,7 @@ results = db.pipeline().collection("books")
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results;
 
 results = db.pipeline().collection("books")
@@ -80,7 +80,7 @@ results = db.pipeline().collection("books")
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import And, Field
 
 results = (
@@ -101,7 +101,7 @@ results = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot results1 =
     firestore
         .pipeline()
@@ -122,7 +122,7 @@ Pipeline.Snapshot results2 =
 
 ##### Go
 
-```
+```go
 results1, err := client.Pipeline().
     Collection("books").
     Where(firestore.FieldOf("rating").Equal(5)).
@@ -156,7 +156,7 @@ For example, chaining multiple `where(...)` stages:
 
 ### Node.js
 
-```
+```javascript
 const cities = await db.pipeline()
   .collection("/cities")
   .where(field("location.country").equals("USA"))
@@ -168,7 +168,7 @@ is equivalent to using a single `where(...)` stage with a compound `and(...)` :
 
 ### Node.js
 
-```
+```javascript
 const cities = await db.pipeline()
   .collection("/cities")
   .where(
@@ -181,7 +181,7 @@ However, filtering based on a logical `or(...)` of conditions cannot be split ac
 
 ### Node.js
 
-```
+```javascript
 const cities = await db.pipeline()
   .collection("/cities")
   .where(
@@ -196,7 +196,7 @@ The filter condition can contain complex filter conditions containing deeply nes
 
 ### Node.js
 
-```
+```javascript
 const cities = await db.pipeline()
   .collection("/cities")
   .where(
@@ -214,7 +214,7 @@ The order of stages is important as it can change the query evaluation order. Fo
 
 ### Node.js
 
-```
+```javascript
 const cities = await db.pipeline()
   .collection("/cities")
   .limit(10)
@@ -230,7 +230,7 @@ The `where(...)` stage can come after any stage that changes the schema of the d
 
 ### Node.js
 
-```
+```javascript
 const cities = await db.pipeline()
   .collection("/cities")
   .aggregate({

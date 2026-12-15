@@ -26,7 +26,7 @@ Not supported:
 
 - `inputFilePattern=gs://bucket-name/**/*`
 
-```
+```bash
 DATAFLOW_START_TIME="$(date +'%Y%m%d%H%M%S')"
 
 gcloud dataflow flex-template run "dataflow-mongodb-to-firestore-$DATAFLOW_START_TIME" \

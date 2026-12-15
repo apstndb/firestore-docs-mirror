@@ -34,7 +34,7 @@ For example, to get a list of documents grouped by a field:
 
 ### Node.js
 
-```
+```javascript
 const cities = await db.pipeline()
   .collection("/restaurants")
   .aggregate({
@@ -69,37 +69,37 @@ Concatenates two or more values of same type.
 
 ##### Node.js
 
-```
+```javascript
 concat(constant("Author ID: "), field("authorId"));
 ```
 
 ### Web
 
-```
+```javascript
 concat(constant("Author ID: "), field("authorId"));
 ```
 
 ##### Swift
 
-```
+```swift
 let displayString = Constant("Author ID: ").concat([Field("authorId")])
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 val displayString = constant("Author ID: ").concat(field("authorId"))
 ```
 
 ##### Java Android
 
-```
+```java
 Expression displayString = constant("Author ID: ").concat(field("authorId"));
 ```
 
 ##### Python
 
-```
+```python
 Constant.of("Author ID: ").concat(Field.of("authorId"))
 ```
 

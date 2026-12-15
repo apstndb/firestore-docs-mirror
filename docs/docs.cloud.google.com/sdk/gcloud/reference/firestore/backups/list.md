@@ -18,13 +18,13 @@ EXAMPLES
 
 To list all backups in location us-east1.
 
-```
+```bash
 gcloud firestore backups list --location=us-east1 --format="table(name, database, state)"
 ```
 
 To list all backups in all location.
 
-```
+```bash
 gcloud firestore backups list --format="table(name, database, state)"
 ```
 
@@ -35,7 +35,7 @@ The location to operate on. Available locations are listed at <https://cloud.goo
 
 For example, to operate on location `us-east1` :
 
-```
+```bash
 gcloud firestore backups list --location='us-east1'
 ```
 
@@ -66,10 +66,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore backups list
 ```
 
-```
+```bash
 gcloud beta firestore backups list
 ```

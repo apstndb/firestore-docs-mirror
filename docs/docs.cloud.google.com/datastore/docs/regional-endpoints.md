@@ -74,7 +74,7 @@ Use the following format to define regional endpoints:
 
 ### Java
 
-```
+```java
     datastore.REGION_NAME.rep.googleapis.com:443
 ```
 
@@ -82,13 +82,13 @@ Make sure that the port number is defined along with the endpoint.
 
 ### Python
 
-```
+```python
     datastore.REGION_NAME.rep.googleapis.com
 ```
 
 ### Go
 
-```
+```go
     datastore.REGION_NAME.rep.googleapis.com:443
 ```
 
@@ -107,7 +107,7 @@ For multi-regional endpoints, use `us` for locations `nam5` and `nam7` , and `eu
 
 ### Java
 
-```
+```java
     datastore.us.rep.googleapis.com:443
     datastore.eu.rep.googleapis.com:443
 ```
@@ -116,14 +116,14 @@ Make sure that the port number is defined along with the endpoint.
 
 ### Python
 
-```
+```python
     datastore.us.rep.googleapis.com
     datastore.eu.rep.googleapis.com
 ```
 
 ### Go
 
-```
+```go
     datastore.us.rep.googleapis.com:443
     datastore.eu.rep.googleapis.com:443
 ```
@@ -138,7 +138,7 @@ Firestore in Datastore mode previously supported locational endpoints with the f
 
 ### Java
 
-```
+```java
   https://REGION_NAME-datastore.googleapis.com:443
 ```
 
@@ -146,7 +146,7 @@ Make sure that the complete `https` URL is used and that the port number is defi
 
 ### Python
 
-```
+```python
   https://REGION_NAME-datastore.googleapis.com
 ```
 
@@ -154,7 +154,7 @@ Make sure that the complete `https` URL is set as the locational endpoint.
 
 ### Go
 
-```
+```go
   REGION_NAME-datastore.googleapis.com:443
 ```
 

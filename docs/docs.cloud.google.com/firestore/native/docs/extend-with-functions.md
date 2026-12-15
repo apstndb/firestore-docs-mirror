@@ -43,7 +43,7 @@ To define a Firestore trigger, specify a document path and an event type:
 
 ### Node.js
 
-```
+```javascript
 const functions = require('firebase-functions');
 
 exports.myFunction = functions.firestore
@@ -61,7 +61,7 @@ If you want to trigger an event for *any* change to a specific document then you
 
 ### Node.js
 
-```
+```javascript
 // Listen for any change on document `marie` in collection `users`
 exports.myFunctionName = functions.firestore
     .document('users/marie').onWrite((change, context) => {
@@ -75,7 +75,7 @@ If you want to attach a trigger to a group of documents, such as any document in
 
 ### Node.js
 
-```
+```javascript
 // Listen for changes in all documents in the 'users' collection
 exports.useWildcard = functions.firestore
     .document('users/{userId}')
@@ -95,7 +95,7 @@ Wildcard matches are extracted from the document path and stored into `context.p
 
 ### Node.js
 
-```
+```javascript
 // Listen for changes in all documents in the 'users' collection and all subcollections
 exports.useMultipleWildcards = functions.firestore
     .document('users/{userId}/{messageCollectionId}/{messageId}')
@@ -119,7 +119,7 @@ You can trigger a function to fire any time a new document is created in a colle
 
 ### Node.js
 
-```
+```javascript
 exports.createUser = functions.firestore
     .document('users/{userId}')
     .onCreate((snap, context) => {
@@ -140,7 +140,7 @@ You can also trigger a function to fire when a document is updated using the `on
 
 ### Node.js
 
-```
+```javascript
 exports.updateUser = functions.firestore
     .document('users/{userId}')
     .onUpdate((change, context) => {
@@ -164,7 +164,7 @@ You can also trigger a function when a document is deleted using the `onDelete()
 
 ### Node.js
 
-```
+```javascript
 exports.deleteUser = functions.firestore
     .document('users/{userID}')
     .onDelete((snap, context) => {
@@ -182,7 +182,7 @@ If you don't care about the type of event being fired, you can listen for all ch
 
 ### Node.js
 
-```
+```javascript
 exports.modifyUser = functions.firestore
     .document('users/{userID}')
     .onWrite((change, context) => {
@@ -209,7 +209,7 @@ When a function is triggered, you might want to get data from a document that wa
 
 ### Node.js
 
-```
+```javascript
 exports.updateUser2 = functions.firestore
     .document('users/{userId}')
     .onUpdate((change, context) => {
@@ -225,7 +225,7 @@ You can access properties as you would in any other object. Alternatively, you c
 
 ### Node.js
 
-```
+```javascript
 // Fetch data using standard accessors
 const age = snap.data().age;
 const name = snap.data()['name'];
@@ -242,7 +242,7 @@ This `DocumentReference` comes from the [Firestore Node.js SDK](https://docs.clo
 
 ### Node.js
 
-```
+```javascript
 // Listen for updates to any `user` document.
 exports.countNameChanges = functions.firestore
     .document('users/{userId}')
@@ -278,7 +278,7 @@ Cloud Functions execute in a trusted environment, which means they are authorize
 
 ### Node.js
 
-```
+```javascript
 const admin = require('firebase-admin');
 admin.initializeApp();
 

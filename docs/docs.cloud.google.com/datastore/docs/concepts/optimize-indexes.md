@@ -91,7 +91,7 @@ The built-in indexes for `Photo` entities support single-filter queries like:
 
 ### Python
 
-```
+```python
 from google.cloud import datastore
 
 # For help authenticating your client, visit
@@ -109,7 +109,7 @@ The `Photo` filter feature also requires queries that combine multiple equality 
 
 ### Python
 
-```
+```python
 from google.cloud import datastore
 
 # For help authenticating your client, visit
@@ -145,7 +145,7 @@ By merging built-in indexes, Firestore in Datastore mode supports queries with e
 
 ### Python
 
-```
+```python
 from google.cloud import datastore
 
 # For help authenticating your client, visit
@@ -167,7 +167,7 @@ Firestore in Datastore mode can also merge index results from multiple sections 
 
 ### Python
 
-```
+```python
 from google.cloud import datastore
 
 # For help authenticating your client, visit
@@ -335,7 +335,7 @@ Consider this query:
 
 ### Python
 
-```
+```python
 from google.cloud import datastore
 
 # For help authenticating your client, visit
@@ -372,7 +372,7 @@ Consider a scenario with many large images, many black-and-white images, but few
 
 ### Python
 
-```
+```python
 from google.cloud import datastore
 
 # For help authenticating your client, visit
@@ -513,18 +513,18 @@ You can select optimal indexes for your Datastore mode database by using two app
 
 - Use index merging to support additional queries
 
-  - Requires less composite indexes
-  - Reduces storage cost per entity
-  - Improves write latency
-  - Avoids exploding indexes
-  - Performance depends on the shape of the data
+  - 👍 Requires less composite indexes
+  - 👍 Reduces storage cost per entity
+  - 👍 Improves write latency
+  - 👍 Avoids exploding indexes
+  - 👎 Performance depends on the shape of the data
 
 - Define a composite index that matches multiple filters in a query
 
-  - Improves query performance
-  - Consistent query performance that's not dependent on shape of data
-  - Must stay under the [limit of composite indexes](https://docs.cloud.google.com/datastore/docs/concepts/limits#limits)
-  - Increased storage cost per entity
-  - Increased write latency
+  - 👍 Improves query performance
+  - 👍 Consistent query performance that's not dependent on shape of data
+  - 👎 Must stay under the [limit of composite indexes](https://docs.cloud.google.com/datastore/docs/concepts/limits#limits)
+  - 👎 Increased storage cost per entity
+  - 👎 Increased write latency
 
 When figuring out the optimal indexes for your app, the answer can change as the shape of your data changes. Sampling query performance gives you a good idea of your app's common queries and its slow queries. With this information, you can add indexes to improve the performance of queries that are both common and slow.

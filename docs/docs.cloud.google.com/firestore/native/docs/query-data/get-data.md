@@ -87,7 +87,7 @@ import FirebaseCore
 import FirebaseFirestore
 ```
 
-```
+```swift
 FirebaseApp.configure()
 
 let db = Firestore.firestore()
@@ -105,39 +105,39 @@ let db = Firestore.firestore()
 [FIRApp configure];
 ```
 
-```
+```objective-c
 FIRFirestore *defaultFirestore = [FIRFirestore firestore];
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Access a Firestore instance from your Activity
 ```
 
-```
+```kotlin
 val db = Firebase.firestore
 ```
 
 ##### Java Android
 
-```
+```java
 // Access a Firestore instance from your Activity
 ```
 
-```
+```java
 FirebaseFirestore db = FirebaseFirestore.getInstance();
 ```
 
 ### Dart
 
-```
+```dart
 db = FirebaseFirestore.instance;
 ```
 
 ##### C++
 
-```
+```c++
 // Make sure the call to `Create()` happens some time before you call Firestore::GetInstance().
 App::Create();
 Firestore* db = Firestore::GetInstance();
@@ -145,12 +145,12 @@ Firestore* db = Firestore::GetInstance();
 
 ##### Unity
 
-```
+```c#
 using Firebase.Firestore;
 using Firebase.Extensions;
 ```
 
-```
+```c#
 FirebaseFirestore db = FirebaseFirestore.DefaultInstance;
 ```
 
@@ -158,12 +158,12 @@ FirebaseFirestore db = FirebaseFirestore.DefaultInstance;
 
 ##### Java
 
-```
+```java
 import com.google.cloud.firestore.Firestore;
 import com.google.cloud.firestore.FirestoreOptions;
 ```
 
-```
+```java
 FirestoreOptions firestoreOptions =
     FirestoreOptions.getDefaultInstance().toBuilder()
         .setProjectId(projectId)
@@ -174,7 +174,7 @@ Firestore db = firestoreOptions.getService();
 
 ##### Python
 
-```
+```python
 from google.cloud import firestore
 
 # The `project` parameter is optional and represents which project the client
@@ -185,7 +185,7 @@ db = firestore.Client(project="my-project-id")
 
 ##### Python (Async)
 
-```
+```python
 from google.cloud import firestore
 
 # The `project` parameter is optional and represents which project the client
@@ -196,7 +196,7 @@ db = firestore.AsyncClient(project="my-project-id")
 
 ##### Node.js
 
-```
+```javascript
 const Firestore = require('@google-cloud/firestore');
 
 const db = new Firestore({
@@ -207,7 +207,7 @@ const db = new Firestore({
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "flag"
@@ -276,7 +276,7 @@ Console.WriteLine("Created Cloud Firestore client with project ID: {0}", project
 
 ##### Ruby
 
-```
+```ruby
 require "google/cloud/firestore"
 
 # The `project_id` parameter is optional and represents which project the
@@ -293,7 +293,7 @@ To get started, write some data about cities so we can look at different ways to
 
 ### Web version 9
 
-```
+```javascript
 import { collection, doc, setDoc } from "firebase/firestore"; 
 
 const citiesRef = collection(db, "cities");
@@ -324,7 +324,7 @@ await setDoc(doc(citiesRef, "BJ"), {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var citiesRef = db.collection("cities");
 
 citiesRef.doc("SF").set({
@@ -353,7 +353,7 @@ citiesRef.doc("BJ").set({
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let citiesRef = db.collection("cities")
 
 citiesRef.document("SF").setData([
@@ -399,7 +399,7 @@ citiesRef.document("BJ").setData([
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRCollectionReference *citiesRef = [self.db collectionWithPath:@"cities"];
 [[citiesRef documentWithPath:@"SF"] setData:@{
   @"name": @"San Francisco",
@@ -442,7 +442,7 @@ FIRCollectionReference *citiesRef = [self.db collectionWithPath:@"cities"];
 
 ##### Kotlin Android
 
-```
+```kotlin
 val cities = db.collection("cities")
 
 val data1 = hashMapOf(
@@ -498,7 +498,7 @@ cities.document("BJ").set(data5)
 
 ##### Java Android
 
-```
+```java
 CollectionReference cities = db.collection("cities");
 
 Map<String, Object> data1 = new HashMap<>();
@@ -549,7 +549,7 @@ cities.document("BJ").set(data5);
 
 ### Dart
 
-```
+```dart
 final cities = db.collection("cities");
 final data1 = <String, dynamic>{
   "name": "San Francisco",
@@ -604,7 +604,7 @@ cities.doc("BJ").set(data5);
 
 ##### Java
 
-```
+```java
 CollectionReference cities = db.collection("cities");
 List<ApiFuture<WriteResult>> futures = new ArrayList<>();
 futures.add(
@@ -658,7 +658,7 @@ ApiFutures.allAsList(futures).get();
 
 ##### Python
 
-```
+```python
 class City:
     def __init__(self, name, state, country, capital=False, population=0, regions=[]):
         self.name = name
@@ -685,7 +685,7 @@ class City:
             )"
 ```
 
-```
+```python
 cities_ref = db.collection("cities")
 cities_ref.document("BJ").set(
     City("Beijing", None, "China", True, 21500000, ["hebei"]).to_dict()
@@ -710,7 +710,7 @@ cities_ref.document("TOK").set(
 
 ##### Python (Async)
 
-```
+```python
 cities_ref = db.collection("cities")
 await cities_ref.document("BJ").set(
     City("Beijing", None, "China", True, 21500000, ["hebei"]).to_dict()
@@ -735,7 +735,7 @@ await cities_ref.document("TOK").set(
 
 ##### C++
 
-```
+```c++
 CollectionReference cities = db->Collection("cities");
 
 cities.Document("SF").Set({
@@ -791,7 +791,7 @@ cities.Document("BJ").Set({
 
 ##### Node.js
 
-```
+```javascript
 const citiesRef = db.collection('cities');
 
 await citiesRef.doc('SF').set({
@@ -818,7 +818,7 @@ await citiesRef.doc('BJ').set({
 
 ##### Go
 
-```
+```go
 import (
     "context"
 
@@ -900,7 +900,7 @@ printf('Added example cities data to the cities collection.' . PHP_EOL);
 
 ##### Unity
 
-```
+```c#
 CollectionReference citiesRef = db.Collection("cities");
 citiesRef.Document("SF").SetAsync(new Dictionary<string, object>(){
         { "Name", "San Francisco" },
@@ -987,7 +987,7 @@ Console.WriteLine("Added example cities data to the cities collection.");
 
 ##### Ruby
 
-```
+```ruby
 cities_ref = firestore.col collection_path
 cities_ref.doc("SF").set(
   {
@@ -1042,7 +1042,7 @@ The following example shows how to retrieve the contents of a single document us
 
 ### Web version 9
 
-```
+```javascript
 import { doc, getDoc } from "firebase/firestore";
 
 const docRef = doc(db, "cities", "SF");
@@ -1060,7 +1060,7 @@ if (docSnap.exists()) {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var docRef = db.collection("cities").doc("SF");
 
 docRef.get().then((doc) => {
@@ -1079,7 +1079,7 @@ docRef.get().then((doc) => {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let docRef = db.collection("cities").document("SF")
 
 do {
@@ -1099,7 +1099,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRDocumentReference *docRef =
     [[self.db collectionWithPath:@"cities"] documentWithPath:@"SF"];
 [docRef getDocumentWithCompletion:^(FIRDocumentSnapshot *snapshot, NSError *error) {
@@ -1114,7 +1114,7 @@ FIRDocumentReference *docRef =
 
 ##### Kotlin Android
 
-```
+```kotlin
 val docRef = db.collection("cities").document("SF")
 docRef.get()
     .addOnSuccessListener { document ->
@@ -1131,7 +1131,7 @@ docRef.get()
 
 ##### Java Android
 
-```
+```java
 DocumentReference docRef = db.collection("cities").document("SF");
 docRef.get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
     @Override
@@ -1152,7 +1152,7 @@ docRef.get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
 
 ### Dart
 
-```
+```dart
 final docRef = db.collection("cities").doc("SF");
 docRef.get().then(
   (DocumentSnapshot doc) {
@@ -1165,7 +1165,7 @@ docRef.get().then(
 
 ##### Java
 
-```
+```java
 DocumentReference docRef = db.collection("cities").document("SF");
 // asynchronously retrieve the document
 ApiFuture<DocumentSnapshot> future = docRef.get();
@@ -1181,7 +1181,7 @@ if (document.exists()) {
 
 ##### Python
 
-```
+```python
 doc_ref = db.collection("cities").document("SF")
 
 doc = doc_ref.get()
@@ -1193,7 +1193,7 @@ else:
 
 ##### Python (Async)
 
-```
+```python
 doc_ref = db.collection("cities").document("SF")
 
 doc = await doc_ref.get()
@@ -1205,7 +1205,7 @@ else:
 
 ##### C++
 
-```
+```c++
 DocumentReference doc_ref = db->Collection("cities").Document("SF");
 doc_ref.Get().OnCompletion([](const Future<DocumentSnapshot>& future) {
   if (future.error() == Error::kErrorOk) {
@@ -1223,7 +1223,7 @@ doc_ref.Get().OnCompletion([](const Future<DocumentSnapshot>& future) {
 
 ##### Node.js
 
-```
+```javascript
 const cityRef = db.collection('cities').doc('SF');
 const doc = await cityRef.get();
 if (!doc.exists) {
@@ -1235,7 +1235,7 @@ if (!doc.exists) {
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1274,7 +1274,7 @@ if ($snapshot->exists()) {
 
 ##### Unity
 
-```
+```c#
 DocumentReference docRef = db.Collection("cities").Document("SF");
 docRef.GetSnapshotAsync().ContinueWithOnMainThread(task =>
 {
@@ -1313,7 +1313,7 @@ else
 
 ##### Ruby
 
-```
+```ruby
 doc_ref  = firestore.doc "#{collection_path}/SF"
 snapshot = doc_ref.get
 if snapshot.exists?
@@ -1335,7 +1335,7 @@ You can specify the `source` option in a `get()` call to change the default beha
 
 ### Web version 9
 
-```
+```javascript
 import { doc, getDocFromCache } from "firebase/firestore";
 
 const docRef = doc(db, "cities", "SF");
@@ -1356,7 +1356,7 @@ try {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var docRef = db.collection("cities").doc("SF");
 
 // Valid options for source are 'server', 'cache', or
@@ -1380,7 +1380,7 @@ docRef.get(getOptions).then((doc) => {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let docRef = db.collection("cities").document("SF")
 
 do {
@@ -1402,7 +1402,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRDocumentReference *docRef =
 [[self.db collectionWithPath:@"cities"] documentWithPath:@"SF"];
 
@@ -1422,7 +1422,7 @@ FIRDocumentReference *docRef =
 
 ##### Kotlin Android
 
-```
+```kotlin
 val docRef = db.collection("cities").document("SF")
 
 // Source can be CACHE, SERVER, or DEFAULT.
@@ -1442,7 +1442,7 @@ docRef.get(source).addOnCompleteListener { task ->
 
 ##### Java Android
 
-```
+```java
 DocumentReference docRef = db.collection("cities").document("SF");
 
 // Source can be CACHE, SERVER, or DEFAULT.
@@ -1465,7 +1465,7 @@ docRef.get(source).addOnCompleteListener(new OnCompleteListener<DocumentSnapshot
 
 ### Dart
 
-```
+```dart
 final docRef = db.collection("cities").doc("SF");
 
 // Source can be CACHE, SERVER, or DEFAULT.
@@ -1487,7 +1487,7 @@ Not supported in the Python SDK.
 
 ##### C++
 
-```
+```c++
 DocumentReference doc_ref = db->Collection("cities").Document("SF");
 Source source = Source::kCache;
 doc_ref.Get(source).OnCompletion([](const Future<DocumentSnapshot>& future) {
@@ -1535,7 +1535,7 @@ To use custom objects, you must define a [FirestoreDataConverter](https://fireba
 
 ### Web version 9
 
-```
+```javascript
 class City {
     constructor (name, state, country ) {
         this.name = name;
@@ -1567,7 +1567,7 @@ To use custom objects, you must define a [FirestoreDataConverter](https://fireba
 
 ### Web version 8
 
-```
+```javascript
 class City {
     constructor (name, state, country ) {
         this.name = name;
@@ -1599,7 +1599,7 @@ Call your data converter with your read operations. After conversion, you can ac
 
 ### Web version 9
 
-```
+```javascript
 import { doc, getDoc} from "firebase/firestore"; 
 
 const ref = doc(db, "cities", "LA").withConverter(cityConverter);
@@ -1619,7 +1619,7 @@ Call your data converter with your read operations. After conversion, you can ac
 
 ### Web version 8
 
-```
+```javascript
 db.collection("cities").doc("LA")
   .withConverter(cityConverter)
   .get().then((doc) => {
@@ -1642,7 +1642,7 @@ db.collection("cities").doc("LA")
 
 To support automatic type serialization in Swift, your type must conform to the [Codable protocol](https://developer.apple.com/documentation/swift/codable) .
 
-```
+```swift
 let docRef = db.collection("cities").document("BJ")
 
 do {
@@ -1659,7 +1659,7 @@ do {
 
 In Objective-C you must do this manually.
 
-```
+```objective-c
 FIRDocumentReference *docRef =
 [[self.db collectionWithPath:@"cities"] documentWithPath:@"BJ"];
 [docRef getDocumentWithCompletion:^(FIRDocumentSnapshot *snapshot, NSError *error) {
@@ -1674,7 +1674,7 @@ FIRDocumentReference *docRef =
 
 ##### Kotlin Android
 
-```
+```kotlin
 val docRef = db.collection("cities").document("BJ")
 docRef.get().addOnSuccessListener { documentSnapshot ->
     val city = documentSnapshot.toObject<City>()
@@ -1685,7 +1685,7 @@ docRef.get().addOnSuccessListener { documentSnapshot ->
 
 Important: Each custom class must have a public constructor that takes no arguments. In addition, the class must include a public getter for each property.
 
-```
+```java
 DocumentReference docRef = db.collection("cities").document("BJ");
 docRef.get().addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
     @Override
@@ -1699,7 +1699,7 @@ docRef.get().addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
 
 To use custom objects, you must define Firestore data conversion functions for your class. For example:
 
-```
+```dart
 class City {
   final String? name;
   final String? state;
@@ -1748,7 +1748,7 @@ class City {
 
 Then, create a document reference with your data conversion functions. Any read operations you perform using this reference will return instances of your custom class:
 
-```
+```dart
 final ref = db.collection("cities").doc("LA").withConverter(
       fromFirestore: City.fromFirestore,
       toFirestore: (City city, _) => city.toFirestore(),
@@ -1766,7 +1766,7 @@ if (city != null) {
 
 Each custom class must have a public constructor that takes no arguments. In addition, the class must include a public getter for each property.
 
-```
+```java
 DocumentReference docRef = db.collection("cities").document("BJ");
 // asynchronously retrieve the document
 ApiFuture<DocumentSnapshot> future = docRef.get();
@@ -1784,7 +1784,7 @@ if (document.exists()) {
 
 ##### Python
 
-```
+```python
 doc_ref = db.collection("cities").document("BJ")
 
 doc = doc_ref.get()
@@ -1794,7 +1794,7 @@ print(city)
 
 ##### Python (Async)
 
-```
+```python
 doc_ref = db.collection("cities").document("BJ")
 
 doc = await doc_ref.get()
@@ -1804,7 +1804,7 @@ print(city)
 
 ##### C++
 
-```
+```c++
 // This is not yet supported.
 ```
 
@@ -1814,7 +1814,7 @@ Node.js uses JavaScript objects.
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1855,7 +1855,7 @@ if ($snapshot->exists()) {
 
 ##### Unity
 
-```
+```c#
 DocumentReference docRef = db.Collection("cities").Document("BJ");
 
 docRef.GetSnapshotAsync().ContinueWith((task) =>
@@ -1909,7 +1909,7 @@ You can also retrieve multiple documents with one request by querying documents 
 
 ### Web version 9
 
-```
+```javascript
 import { collection, query, where, getDocs } from "firebase/firestore";
 
 const q = query(collection(db, "cities"), where("capital", "==", true));
@@ -1925,7 +1925,7 @@ querySnapshot.forEach((doc) => {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 db.collection("cities").where("capital", "==", true)
     .get()
     .then((querySnapshot) => {
@@ -1943,7 +1943,7 @@ db.collection("cities").where("capital", "==", true)
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 do {
   let querySnapshot = try await db.collection("cities").whereField("capital", isEqualTo: true)
     .getDocuments()
@@ -1959,7 +1959,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[[self.db collectionWithPath:@"cities"] queryWhereField:@"capital" isEqualTo:@(YES)]
     getDocumentsWithCompletion:^(FIRQuerySnapshot *snapshot, NSError *error) {
       if (error != nil) {
@@ -1974,7 +1974,7 @@ do {
 
 ##### Kotlin Android
 
-```
+```kotlin
 db.collection("cities")
     .whereEqualTo("capital", true)
     .get()
@@ -1990,7 +1990,7 @@ db.collection("cities")
 
 ##### Java Android
 
-```
+```java
 db.collection("cities")
         .whereEqualTo("capital", true)
         .get()
@@ -2010,7 +2010,7 @@ db.collection("cities")
 
 ### Dart
 
-```
+```dart
 db.collection("cities").where("capital", isEqualTo: true).get().then(
   (querySnapshot) {
     print("Successfully completed");
@@ -2024,7 +2024,7 @@ db.collection("cities").where("capital", isEqualTo: true).get().then(
 
 ##### Java
 
-```
+```java
 // asynchronously retrieve multiple documents
 ApiFuture<QuerySnapshot> future = db.collection("cities").whereEqualTo("capital", true).get();
 // future.get() blocks on response
@@ -2036,7 +2036,7 @@ for (DocumentSnapshot document : documents) {
 
 ##### Python
 
-```
+```python
 # Note: Use of CollectionRef stream() is prefered to get()
 docs = (
     db.collection("cities")
@@ -2050,7 +2050,7 @@ for doc in docs:
 
 ##### Python (Async)
 
-```
+```python
 # Note: Use of CollectionRef stream() is prefered to get()
 docs = (
     db.collection("cities")
@@ -2064,7 +2064,7 @@ async for doc in docs:
 
 ##### C++
 
-```
+```c++
 db->Collection("cities")
     .WhereEqualTo("capital", FieldValue::Boolean(true))
     .Get()
@@ -2083,7 +2083,7 @@ db->Collection("cities")
 
 ##### Node.js
 
-```
+```javascript
 const citiesRef = db.collection('cities');
 const snapshot = await citiesRef.where('capital', '==', true).get();
 if (snapshot.empty) {
@@ -2098,7 +2098,7 @@ snapshot.forEach(doc => {
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -2147,7 +2147,7 @@ foreach ($documents as $document) {
 
 ##### Unity
 
-```
+```c#
 Query capitalQuery = db.Collection("cities").WhereEqualTo("Capital", true);
 capitalQuery.GetSnapshotAsync().ContinueWithOnMainThread(task => {
   QuerySnapshot capitalQuerySnapshot = task.Result;
@@ -2183,7 +2183,7 @@ foreach (DocumentSnapshot documentSnapshot in capitalQuerySnapshot.Documents)
 
 ##### Ruby
 
-```
+```ruby
 cities_ref = firestore.col collection_path
 
 query = cities_ref.where "capital", "=", true
@@ -2201,7 +2201,7 @@ In addition, you can retrieve *all* documents in a collection by omitting the `w
 
 ### Web version 9
 
-```
+```javascript
 import { collection, getDocs } from "firebase/firestore";
 
 const querySnapshot = await getDocs(collection(db, "cities"));
@@ -2215,7 +2215,7 @@ querySnapshot.forEach((doc) => {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 db.collection("cities").get().then((querySnapshot) => {
     querySnapshot.forEach((doc) => {
         // doc.data() is never undefined for query doc snapshots
@@ -2228,7 +2228,7 @@ db.collection("cities").get().then((querySnapshot) => {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 do {
   let querySnapshot = try await db.collection("cities").getDocuments()
   for document in querySnapshot.documents {
@@ -2243,7 +2243,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[self.db collectionWithPath:@"cities"]
     getDocumentsWithCompletion:^(FIRQuerySnapshot *snapshot, NSError *error) {
       if (error != nil) {
@@ -2258,7 +2258,7 @@ do {
 
 ##### Kotlin Android
 
-```
+```kotlin
 db.collection("cities")
     .get()
     .addOnSuccessListener { result ->
@@ -2273,7 +2273,7 @@ db.collection("cities")
 
 ##### Java Android
 
-```
+```java
 db.collection("cities")
         .get()
         .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
@@ -2292,7 +2292,7 @@ db.collection("cities")
 
 ### Dart
 
-```
+```dart
 db.collection("cities").get().then(
   (querySnapshot) {
     print("Successfully completed");
@@ -2306,7 +2306,7 @@ db.collection("cities").get().then(
 
 ##### Java
 
-```
+```java
 // asynchronously retrieve all documents
 ApiFuture<QuerySnapshot> future = db.collection("cities").get();
 // future.get() blocks on response
@@ -2318,7 +2318,7 @@ for (QueryDocumentSnapshot document : documents) {
 
 ##### Python
 
-```
+```python
 docs = db.collection("cities").stream()
 
 for doc in docs:
@@ -2327,7 +2327,7 @@ for doc in docs:
 
 ##### Python (Async)
 
-```
+```python
 docs = db.collection("cities").stream()
 
 async for doc in docs:
@@ -2336,7 +2336,7 @@ async for doc in docs:
 
 ##### C++
 
-```
+```c++
 db->Collection("cities").Get().OnCompletion(
     [](const Future<QuerySnapshot>& future) {
       if (future.error() == Error::kErrorOk) {
@@ -2353,7 +2353,7 @@ db->Collection("cities").Get().OnCompletion(
 
 ##### Node.js
 
-```
+```javascript
 const citiesRef = db.collection('cities');
 const snapshot = await citiesRef.get();
 snapshot.forEach(doc => {
@@ -2363,7 +2363,7 @@ snapshot.forEach(doc => {
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -2412,7 +2412,7 @@ foreach ($documents as $document) {
 
 ##### Unity
 
-```
+```c#
 Query allCitiesQuery = db.Collection("cities");
 allCitiesQuery.GetSnapshotAsync().ContinueWithOnMainThread(task =>
 {
@@ -2451,7 +2451,7 @@ foreach (DocumentSnapshot documentSnapshot in allCitiesQuerySnapshot.Documents)
 
 ##### Ruby
 
-```
+```ruby
 cities_ref = firestore.col collection_path
 cities_ref.get do |city|
   puts "#{city.document_id} data: #{city.data}."
@@ -2464,7 +2464,7 @@ To retrieve all the documents from a subcollection, create a reference with the 
 
 ### Web version 9
 
-```
+```javascript
 const { collection, getDocs } = require("firebase/firestore");
 // Query a reference to a subcollection
 const querySnapshot = await getDocs(collection(db, "cities", "SF", "landmarks"));
@@ -2482,7 +2482,7 @@ querySnapshot.forEach((doc) => {
 
 ##### Swift
 
-```
+```swift
 do {
   let querySnapshot = try await db.collection("cities/SF/landmarks").getDocuments()
   for document in querySnapshot.documents {
@@ -2495,7 +2495,7 @@ do {
 
 ##### Objective-C
 
-```
+```objective-c
 [[self.db collectionWithPath:@"cities/SF/landmarks"]
     getDocumentsWithCompletion:^(FIRQuerySnapshot *snapshot, NSError *error) {
       if (error != nil) {
@@ -2510,7 +2510,7 @@ do {
 
 ##### Kotlin Android
 
-```
+```kotlin
 db.collection("cities")
     .document("SF")
     .collection("landmarks")
@@ -2527,7 +2527,7 @@ db.collection("cities")
 
 ##### Java Android
 
-```
+```java
 db.collection("cities")
         .document("SF")
         .collection("landmarks")
@@ -2548,7 +2548,7 @@ db.collection("cities")
 
 ### Dart
 
-```
+```java
 db.collection("cities").doc("SF").collection("landmarks").get().then(
   (querySnapshot) {
     print("Successfully completed");
@@ -2656,7 +2656,7 @@ Not available in the Flutter client library.
 
 ##### Java
 
-```
+```java
 Iterable<CollectionReference> collections =
     db.collection("cities").document("SF").listCollections();
 
@@ -2667,7 +2667,7 @@ for (CollectionReference collRef : collections) {
 
 ##### Python
 
-```
+```python
 city_ref = db.collection("cities").document("SF")
 collections = city_ref.collections()
 for collection in collections:
@@ -2677,7 +2677,7 @@ for collection in collections:
 
 ##### Python (Async)
 
-```
+```python
 collections = db.collection("cities").document("SF").collections()
 async for collection in collections:
     async for doc in collection.stream():
@@ -2690,7 +2690,7 @@ Not available in the C++ client library.
 
 ##### Node.js
 
-```
+```javascript
 const sfRef = db.collection('cities').doc('SF');
 const collections = await sfRef.listCollections();
 collections.forEach(collection => {
@@ -2700,7 +2700,7 @@ collections.forEach(collection => {
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -2741,7 +2741,7 @@ foreach ($collections as $collection) {
 
 ##### Unity
 
-```
+```c#
 // This is not yet supported in the Unity SDK.
 ```
 
@@ -2760,7 +2760,7 @@ while (await subcollectionsEnumerator.MoveNextAsync())
 
 ##### Ruby
 
-```
+```ruby
 city_ref = firestore.doc "#{collection_path}/SF"
 city_ref.cols do |col|
   puts col.collection_id

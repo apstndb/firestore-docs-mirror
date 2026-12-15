@@ -18,7 +18,7 @@ To delete a document, use the following language-specific `delete()` methods:
 
 Use the `deleteDoc()` method:
 
-```
+```javascript
 import { doc, deleteDoc } from "firebase/firestore";
 
 await deleteDoc(doc(db, "cities", "DC"));
@@ -28,7 +28,7 @@ await deleteDoc(doc(db, "cities", "DC"));
 
 Use the `delete()` method:
 
-```
+```javascript
 db.collection("cities").doc("DC").delete().then(() => {
     console.log("Document successfully deleted!");
 }).catch((error) => {
@@ -42,7 +42,7 @@ Use the `delete()` method:
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 do {
   try await db.collection("cities").document("DC").delete()
   print("Document successfully removed!")
@@ -57,7 +57,7 @@ Use the `deleteDocumentWithCompletion:` method:
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[[self.db collectionWithPath:@"cities"] documentWithPath:@"DC"]
     deleteDocumentWithCompletion:^(NSError * _Nullable error) {
       if (error != nil) {
@@ -72,7 +72,7 @@ Use the `deleteDocumentWithCompletion:` method:
 
 Use the `delete()` method:
 
-```
+```kotlin
 db.collection("cities").document("DC")
     .delete()
     .addOnSuccessListener { Log.d(TAG, "DocumentSnapshot successfully deleted!") }
@@ -83,7 +83,7 @@ db.collection("cities").document("DC")
 
 Use the `delete()` method:
 
-```
+```java
 db.collection("cities").document("DC")
         .delete()
         .addOnSuccessListener(new OnSuccessListener<Void>() {
@@ -104,7 +104,7 @@ db.collection("cities").document("DC")
 
 Use the `delete()` method:
 
-```
+```dart
 db.collection("cities").doc("DC").delete().then(
       (doc) => print("Document deleted"),
       onError: (e) => print("Error updating document $e"),
@@ -115,7 +115,7 @@ db.collection("cities").doc("DC").delete().then(
 
 Use the `delete()` method:
 
-```
+```java
 // asynchronously delete a document
 ApiFuture<WriteResult> writeResult = db.collection("cities").document("DC").delete();
 // ...
@@ -126,7 +126,7 @@ System.out.println("Update time : " + writeResult.get().getUpdateTime());
 
 Use the `delete()` method:
 
-```
+```python
 db.collection("cities").document("DC").delete()
 ```
 
@@ -134,7 +134,7 @@ db.collection("cities").document("DC").delete()
 
 Use the `delete()` method:
 
-```
+```python
 await db.collection("cities").document("DC").delete()
 ```
 
@@ -142,7 +142,7 @@ await db.collection("cities").document("DC").delete()
 
 Use the `Delete()` method:
 
-```
+```c++
 db->Collection("cities").Document("DC").Delete().OnCompletion(
     [](const Future<void>& future) {
       if (future.error() == Error::kErrorOk) {
@@ -158,7 +158,7 @@ db->Collection("cities").Document("DC").Delete().OnCompletion(
 
 Use the `delete()` method:
 
-```
+```javascript
 const res = await db.collection('cities').doc('DC').delete();
 ```
 
@@ -166,7 +166,7 @@ const res = await db.collection('cities').doc('DC').delete();
 
 Use the `Delete()` method:
 
-```
+```go
 import (
     "context"
     "log"
@@ -197,7 +197,7 @@ $db->collection('samples/php/cities')->document('DC')->delete();
 
 Use the `DeleteAsync()` method:
 
-```
+```c#
 DocumentReference cityRef = db.Collection("cities").Document("DC");
 cityRef.DeleteAsync();
 ```
@@ -215,7 +215,7 @@ await cityRef.DeleteAsync();
 
 Use the `delete()` method:
 
-```
+```ruby
 city_ref = firestore.doc "#{collection_path}/DC"
 city_ref.delete
 ```
@@ -236,7 +236,7 @@ To delete specific fields from a document, use the following language-specific `
 
 Use the `deleteField()` method:
 
-```
+```javascript
 import { doc, updateDoc, deleteField } from "firebase/firestore";
 
 const cityRef = doc(db, 'cities', 'BJ');
@@ -251,7 +251,7 @@ await updateDoc(cityRef, {
 
 Use the `FieldValue.delete()` method:
 
-```
+```javascript
 var cityRef = db.collection('cities').doc('BJ');
 
 // Remove the 'capital' field from the document
@@ -266,7 +266,7 @@ Use the `FieldValue.delete()` method:
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 do {
 
   try await db.collection("cities").document("BJ").updateData([
@@ -284,7 +284,7 @@ Use the `fieldValueForDelete:` method:
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[[self.db collectionWithPath:@"cities"] documentWithPath:@"BJ"] updateData:@{
   @"capital": [FIRFieldValue fieldValueForDelete]
 } completion:^(NSError * _Nullable error) {
@@ -300,7 +300,7 @@ Use the `fieldValueForDelete:` method:
 
 Use the `FieldValue.delete()` method:
 
-```
+```kotlin
 val docRef = db.collection("cities").document("BJ")
 
 // Remove the 'capital' field from the document
@@ -315,7 +315,7 @@ docRef.update(updates).addOnCompleteListener { }
 
 Use the `FieldValue.delete()` method:
 
-```
+```java
 DocumentReference docRef = db.collection("cities").document("BJ");
 
 // Remove the 'capital' field from the document
@@ -331,7 +331,7 @@ docRef.update(updates).addOnCompleteListener(new OnCompleteListener<Void>() {
 
 Use the `FieldValue.delete()` method:
 
-```
+```dart
 final docRef = db.collection("cities").doc("BJ");
 
 // Remove the 'capital' field from the document
@@ -346,7 +346,7 @@ docRef.update(updates);
 
 Use the `FieldValue.delete()` method:
 
-```
+```java
 DocumentReference docRef = db.collection("cities").document("BJ");
 Map<String, Object> updates = new HashMap<>();
 updates.put("capital", FieldValue.delete());
@@ -359,7 +359,7 @@ System.out.println("Update time : " + writeResult.get());
 
 Use the `firestore.DELETE_FIELD` method:
 
-```
+```python
 city_ref = db.collection("cities").document("BJ")
 city_ref.update({"capital": firestore.DELETE_FIELD})
 ```
@@ -368,7 +368,7 @@ city_ref.update({"capital": firestore.DELETE_FIELD})
 
 Use the `firestore.DELETE_FIELD` method:
 
-```
+```python
 city_ref = db.collection("cities").document("BJ")
 await city_ref.update({"capital": firestore.DELETE_FIELD})
 ```
@@ -377,7 +377,7 @@ await city_ref.update({"capital": firestore.DELETE_FIELD})
 
 Use the `FieldValue::Delete()` method:
 
-```
+```c++
 DocumentReference doc_ref = db->Collection("cities").Document("BJ");
 doc_ref.Update({{"capital", FieldValue::Delete()}})
     .OnCompletion([](const Future<void>& future) { /*...*/ });
@@ -387,7 +387,7 @@ doc_ref.Update({{"capital", FieldValue::Delete()}})
 
 Use the `FieldValue.delete()` method:
 
-```
+```javascript
 // Create a document reference
 const cityRef = db.collection('cities').doc('BJ');
 
@@ -401,7 +401,7 @@ const res = await cityRef.update({
 
 Use the `firestore.Delete` method:
 
-```
+```go
 import (
     "context"
     "log"
@@ -441,7 +441,7 @@ $cityRef->update([
 
 Use the `FieldValue.Delete` method:
 
-```
+```c#
 DocumentReference cityRef = db.Collection("cities").Document("BJ");
 Dictionary<string, object> updates = new Dictionary<string, object>
 {
@@ -466,7 +466,7 @@ await cityRef.UpdateAsync(updates);
 
 Use the `firestore.field_delete` method:
 
-```
+```ruby
 city_ref = firestore.doc "#{collection_path}/BJ"
 city_ref.update({ capital: firestore.field_delete })
 ```
@@ -489,7 +489,7 @@ The following snippets are simplified for clarity and don't include error handli
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Deleting collections from an Apple client is not recommended.
 ```
 
@@ -497,19 +497,19 @@ The following snippets are simplified for clarity and don't include error handli
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Deleting collections from an Apple client is not recommended.
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Deleting collections from an Android client is not recommended.
 ```
 
 ##### Java Android
 
-```
+```java
 // Deleting collections from an Android client is not recommended.
 ```
 
@@ -519,7 +519,7 @@ Deleting collections from the client is not recommended.
 
 ##### Java
 
-```
+```java
 import com.google.api.core.ApiFuture;
 import com.google.cloud.firestore.CollectionReference;
 import com.google.cloud.firestore.Firestore;
@@ -557,7 +557,7 @@ public class DeleteCollection {
 
 ##### Python
 
-```
+```python
 def delete_collection(coll_ref):
 
     print(f"Recursively deleting collection: {coll_ref}")
@@ -566,7 +566,7 @@ def delete_collection(coll_ref):
 
 ##### Python (Async)
 
-```
+```python
 async def delete_collection(coll_ref):
 
     await db.recursive_delete(coll_ref)
@@ -574,13 +574,13 @@ async def delete_collection(coll_ref):
 
 ##### C++
 
-```
+```c++
 // This is not supported. Delete data using CLI as discussed below.
 ```
 
 ##### Node.js
 
-```
+```javascript
 async function deleteCollection(db, collectionPath) {
   const collectionRef = db.collection(collectionPath);
   return await db.recursiveDelete(collectionRef);
@@ -589,7 +589,7 @@ async function deleteCollection(db, collectionPath) {
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -669,7 +669,7 @@ function data_delete_collection(string $projectId, string $collectionName, int $
 
 ##### Unity
 
-```
+```c#
 // This is not supported. Delete data using CLI as discussed below.
 ```
 
@@ -696,7 +696,7 @@ private static async Task DeleteCollection(CollectionReference collectionReferen
 
 ##### Ruby
 
-```
+```ruby
 cities_ref = firestore.col collection_path
 query      = cities_ref
 

@@ -22,14 +22,14 @@ EXAMPLES
 
 To bulk delete a specific set of collections groups asynchronously, run:
 
-```
+```bash
 gcloud firestore bulk-delete --collection-ids='specific collection group1','specific
  collection group2' --async
 ```
 
 To bulk delete all collection groups from certain namespace, run:
 
-```
+```bash
 gcloud firestore bulk-delete --namespace-ids='specific namespace id'
 ```
 
@@ -43,7 +43,7 @@ List specifying which collection groups will be included in the operation. When 
 
 For example, to operate on only the `customers` and `orders` collections groups:
 
-```
+```bash
 gcloud firestore bulk-delete --collection-ids='customers','orders'
 ```
 
@@ -52,7 +52,7 @@ The database to operate on. The default value is `(default)` .
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore bulk-delete --database='foo'
 ```
 
@@ -63,7 +63,7 @@ This is only supported for Datastore Mode databases.
 
 For example, to operate on only the `customers` and `orders` namespaces:
 
-```
+```bash
 gcloud firestore bulk-delete --namespaces-ids='customers','orders'
 ```
 
@@ -77,10 +77,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore bulk-delete
 ```
 
-```
+```bash
 gcloud beta firestore bulk-delete
 ```

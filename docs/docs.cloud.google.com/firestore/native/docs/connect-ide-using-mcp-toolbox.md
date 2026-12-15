@@ -151,13 +151,13 @@ We recommend to configure Gemini Code Assist to use the Gemini CLI, this approac
 
 2.  Make the binary executable.
 
-    ```
+    ```bash
     chmod +x toolbox
     ```
 
 3.  Verify the installation.
 
-    ```
+    ```bash
     ./toolbox --version
     ```
 
@@ -226,13 +226,13 @@ We recommend to configure Gemini Code Assist to use the Gemini CLI, this approac
 
 2.  Make the binary executable.
 
-    ```
+    ```bash
     chmod +x toolbox
     ```
 
 3.  Verify the installation.
 
-    ```
+    ```bash
     ./toolbox --version
     ```
 
@@ -302,13 +302,13 @@ We recommend to configure Gemini Code Assist to use the Gemini CLI, this approac
 
 2.  Make the binary executable.
 
-    ```
+    ```bash
     chmod +x toolbox
     ```
 
 3.  Verify the installation.
 
-    ```
+    ```bash
     ./toolbox --version
     ```
 
@@ -379,13 +379,13 @@ A green active status appears after the server connects successfully.
 
 2.  Make the binary executable.
 
-    ```
+    ```bash
     chmod +x toolbox
     ```
 
 3.  Verify the installation.
 
-    ```
+    ```bash
     ./toolbox --version
     ```
 
@@ -452,13 +452,13 @@ A green active status appears after the server connects successfully.
 
 2.  Make the binary executable.
 
-    ```
+    ```bash
     chmod +x toolbox
     ```
 
 3.  Verify the installation.
 
-    ```
+    ```bash
     ./toolbox --version
     ```
 
@@ -523,13 +523,13 @@ A green active status appears after the server connects successfully.
 
 2.  Make the binary executable.
 
-    ```
+    ```bash
     chmod +x toolbox
     ```
 
 3.  Verify the installation.
 
-    ```
+    ```bash
     ./toolbox --version
     ```
 

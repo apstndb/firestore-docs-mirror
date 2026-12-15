@@ -18,7 +18,7 @@ EXAMPLES
 
 To describe a change stream named `my-stream` in database `my-db` :
 
-```
+```bash
 gcloud firestore change-streams describe my-stream --database=my-db
 ```
 
@@ -34,7 +34,7 @@ The database to operate on.
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore change-streams describe --database='foo'
 ```
 
@@ -48,10 +48,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore change-streams describe
 ```
 
-```
+```bash
 gcloud beta firestore change-streams describe
 ```

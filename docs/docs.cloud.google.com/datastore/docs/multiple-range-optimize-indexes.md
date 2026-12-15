@@ -16,7 +16,7 @@ To determine if the query and indexes used are optimal, you can create a query u
 
 ### Java
 
-```
+```java
 ...
 // Build the query
 Query<Entity> query =
@@ -62,7 +62,7 @@ With the [earlier example](https://docs.cloud.google.com/datastore/docs/multiple
 
 ### GQL
 
-```
+```sql
 SELECT *
 FROM /employees
 WHERE salary > 100000 AND experience > 0
@@ -71,7 +71,7 @@ ORDER BY experience, salary;
 
 ### Java
 
-```
+```java
 Query<Entity> query =
    Query.newEntityQueryBuilder()
     .setKind("employees")
@@ -116,7 +116,7 @@ As per the earlier example, we can infer that the `salary` constraint is more se
 
 ### GQL
 
-```
+```sql
 SELECT *
 FROM /employees
 WHERE salary > 100000 AND experience > 0
@@ -125,7 +125,7 @@ ORDER BY salary, experience;
 
 ### Java
 
-```
+```java
 Query<Entity> query =
    Query.newEntityQueryBuilder()
     .setKind("employees")

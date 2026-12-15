@@ -92,7 +92,7 @@ Returns the value of `x + y` .
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("books")
   .select(field("soldBooks").add(field("unsoldBooks")).as("totalBooks"))
@@ -101,7 +101,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .select(field("soldBooks").add(field("unsoldBooks")).as("totalBooks"))
@@ -110,7 +110,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("books")
   .select([Field("soldBooks").add(Field("unsoldBooks")).as("totalBooks")])
@@ -119,7 +119,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .select(Expression.add(field("soldBooks"), field("unsoldBooks")).alias("totalBooks"))
@@ -128,7 +128,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .select(Expression.add(field("soldBooks"), field("unsoldBooks")).alias("totalBooks"))
@@ -137,7 +137,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -150,7 +150,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -162,7 +162,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Select(firestore.Fields(
@@ -195,7 +195,7 @@ Returns the value of `x - y` .
 
 ##### Node.js
 
-```
+```javascript
 const storeCredit = 7;
 const result = await db.pipeline()
   .collection("books")
@@ -205,7 +205,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const storeCredit = 7;
 const result = await execute(db.pipeline()
   .collection("books")
@@ -215,7 +215,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let storeCredit = 7
 let result = try await db.pipeline()
   .collection("books")
@@ -225,7 +225,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val storeCredit = 7
 val result = db.pipeline()
     .collection("books")
@@ -235,7 +235,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 int storeCredit = 7;
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
@@ -245,7 +245,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 store_credit = 7
@@ -259,7 +259,7 @@ result = (
 
 ##### Java
 
-```
+```java
 int storeCredit = 7;
 Pipeline.Snapshot result =
     firestore
@@ -272,7 +272,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 storeCredit := 7
 snapshot := client.Pipeline().
     Collection("books").
@@ -307,7 +307,7 @@ Returns the value of `x * y` .
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("books")
   .select(field("price").multiply(field("soldBooks")).as("revenue"))
@@ -316,7 +316,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .select(field("price").multiply(field("soldBooks")).as("revenue"))
@@ -325,7 +325,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("books")
   .select([Field("price").multiply(Field("soldBooks")).as("revenue")])
@@ -334,7 +334,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .select(Expression.multiply(field("price"), field("soldBooks")).alias("revenue"))
@@ -343,7 +343,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .select(Expression.multiply(field("price"), field("soldBooks")).alias("revenue"))
@@ -352,7 +352,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -365,7 +365,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -377,7 +377,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Select(firestore.Fields(
@@ -413,7 +413,7 @@ Returns the value of `x / y` . Integer division is truncated.
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("books")
   .select(field("ratings").divide(field("soldBooks")).as("reviewRate"))
@@ -422,7 +422,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .select(field("ratings").divide(field("soldBooks")).as("reviewRate"))
@@ -431,7 +431,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("books")
   .select([Field("ratings").divide(Field("soldBooks")).as("reviewRate")])
@@ -440,7 +440,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .select(Expression.divide(field("ratings"), field("soldBooks")).alias("reviewRate"))
@@ -449,7 +449,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .select(Expression.divide(field("ratings"), field("soldBooks")).alias("reviewRate"))
@@ -458,7 +458,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -471,7 +471,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -483,7 +483,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Select(firestore.Fields(
@@ -522,7 +522,7 @@ Returns the remainder of `x / y` .
 
 ##### Node.js
 
-```
+```javascript
 const displayCapacity = 1000;
 const result = await db.pipeline()
   .collection("books")
@@ -532,7 +532,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const displayCapacity = 1000;
 const result = await execute(db.pipeline()
   .collection("books")
@@ -542,7 +542,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let displayCapacity = 1000
 let result = try await db.pipeline()
   .collection("books")
@@ -552,7 +552,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val displayCapacity = 1000
 val result = db.pipeline()
     .collection("books")
@@ -562,7 +562,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 int displayCapacity = 1000;
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
@@ -572,7 +572,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 display_capacity = 1000
@@ -586,7 +586,7 @@ result = (
 
 ##### Java
 
-```
+```java
 int displayCapacity = 1000;
 Pipeline.Snapshot result =
     firestore
@@ -599,7 +599,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 displayCapacity := 1000
 snapshot := client.Pipeline().
     Collection("books").
@@ -638,7 +638,7 @@ Returns the smallest integer value that isn't less than `number` .
 
 ##### Node.js
 
-```
+```javascript
 const booksPerShelf = 100;
 const result = await db.pipeline()
   .collection("books")
@@ -650,7 +650,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const booksPerShelf = 100;
 const result = await execute(db.pipeline()
   .collection("books")
@@ -662,7 +662,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let booksPerShelf = 100
 let result = try await db.pipeline()
   .collection("books")
@@ -674,7 +674,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val booksPerShelf = 100
 val result = db.pipeline()
     .collection("books")
@@ -686,7 +686,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 int booksPerShelf = 100;
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
@@ -698,7 +698,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 books_per_shelf = 100
@@ -717,7 +717,7 @@ result = (
 
 ##### Java
 
-```
+```java
 int booksPerShelf = 100;
 Pipeline.Snapshot result =
     firestore
@@ -730,7 +730,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 booksPerShelf := 100
 snapshot := client.Pipeline().
     Collection("books").
@@ -769,7 +769,7 @@ Returns the largest integer value that isn't greater than `number` .
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("books")
   .addFields(
@@ -780,7 +780,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .addFields(
@@ -791,7 +791,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("books")
   .addFields([
@@ -802,7 +802,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .addFields(
@@ -813,7 +813,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .addFields(
@@ -824,7 +824,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -839,7 +839,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -851,7 +851,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     AddFields(firestore.Selectables(
@@ -893,7 +893,7 @@ Rounds `places` digits off a `number` . Rounds digits from the right of the deci
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("books")
   .select(field("soldBooks").multiply(field("price")).round().as("partialRevenue"))
@@ -903,7 +903,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .select(field("soldBooks").multiply(field("price")).round().as("partialRevenue"))
@@ -913,7 +913,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("books")
   .select([Field("soldBooks").multiply(Field("price")).round().as("partialRevenue")])
@@ -923,7 +923,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .select(Expression.multiply(field("soldBooks"), field("price")).round().alias("partialRevenue"))
@@ -933,7 +933,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .select(Expression.multiply(field("soldBooks"), field("price")).round().alias("partialRevenue"))
@@ -943,7 +943,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -962,7 +962,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -975,7 +975,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Select(firestore.Fields(
@@ -1051,7 +1051,7 @@ Returns the value `base` raised to the power of `exponent` .
 
 ##### Node.js
 
-```
+```javascript
 const googleplex = { latitude: 37.4221, longitude: 122.0853 };
 const result = await db.pipeline()
   .collection("cities")
@@ -1075,7 +1075,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const googleplex = { latitude: 37.4221, longitude: 122.0853 };
 const result = await execute(db.pipeline()
   .collection("cities")
@@ -1099,7 +1099,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let googleplex = CLLocation(latitude: 37.4221, longitude: 122.0853)
 let result = try await db.pipeline()
   .collection("cities")
@@ -1123,7 +1123,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val googleplex = GeoPoint(37.4221, -122.0853)
 val result = db.pipeline()
     .collection("cities")
@@ -1147,7 +1147,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 GeoPoint googleplex = new GeoPoint(37.4221, -122.0853);
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("cities")
@@ -1171,7 +1171,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 googleplexLat = 37.4221
@@ -1204,7 +1204,7 @@ result = (
 
 ##### Java
 
-```
+```java
 double googleplexLat = 37.4221;
 double googleplexLng = -122.0853;
 Pipeline.Snapshot result =
@@ -1226,7 +1226,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 googleplexLat := 37.4221
 googleplexLng := -122.0853
 snapshot := client.Pipeline().
@@ -1271,7 +1271,7 @@ Returns the square root of a `number` .
 
 ##### Node.js
 
-```
+```javascript
 const googleplex = { latitude: 37.4221, longitude: 122.0853 };
 const result = await db.pipeline()
   .collection("cities")
@@ -1295,7 +1295,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const googleplex = { latitude: 37.4221, longitude: 122.0853 };
 const result = await execute(db.pipeline()
   .collection("cities")
@@ -1319,7 +1319,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let googleplex = CLLocation(latitude: 37.4221, longitude: 122.0853)
 let result = try await db.pipeline()
   .collection("cities")
@@ -1343,7 +1343,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val googleplex = GeoPoint(37.4221, -122.0853)
 val result = db.pipeline()
     .collection("cities")
@@ -1367,7 +1367,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 GeoPoint googleplex = new GeoPoint(37.4221, -122.0853);
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("cities")
@@ -1391,7 +1391,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 googleplexLat = 37.4221
@@ -1424,7 +1424,7 @@ result = (
 
 ##### Java
 
-```
+```java
 double googleplexLat = 37.4221;
 double googleplexLng = -122.0853;
 Pipeline.Snapshot result =
@@ -1446,7 +1446,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 googleplexLat := 37.4221
 googleplexLng := -122.0853
 snapshot := client.Pipeline().
@@ -1487,7 +1487,7 @@ Returns the value of Euler's number raised to the power of `exponent` , also cal
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("books")
   .select(field("rating").exp().as("expRating"))
@@ -1496,7 +1496,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .select(field("rating").exp().as("expRating"))
@@ -1505,7 +1505,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("books")
   .select([Field("rating").exp().as("expRating")])
@@ -1514,7 +1514,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .select(field("rating").exp().alias("expRating"))
@@ -1523,7 +1523,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .select(field("rating").exp().alias("expRating"))
@@ -1532,7 +1532,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -1545,7 +1545,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -1557,7 +1557,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Select(firestore.Fields(
@@ -1593,7 +1593,7 @@ Returns the natural logarithm of `number` . This function is equivalent to `log(
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("books")
   .select(field("rating").ln().as("lnRating"))
@@ -1602,7 +1602,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .select(field("rating").ln().as("lnRating"))
@@ -1611,7 +1611,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("books")
   .select([Field("rating").ln().as("lnRating")])
@@ -1620,7 +1620,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .select(field("rating").ln().alias("lnRating"))
@@ -1629,7 +1629,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .select(field("rating").ln().alias("lnRating"))
@@ -1638,7 +1638,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -1651,7 +1651,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -1663,7 +1663,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Select(firestore.Fields(
@@ -1726,7 +1726,7 @@ Returns the logarithm of a `number` to base `10` .
 
 **Syntax:**
 
-```
+```javascript
 rand() -> FLOAT64
 ```
 

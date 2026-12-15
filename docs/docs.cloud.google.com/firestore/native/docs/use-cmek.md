@@ -246,7 +246,7 @@ The following CMEK information appears in the response message:
 
 To create a CMEK-enabled database, use the `google_firestore_database` resource. For more information and examples, see [`google_firestore_database`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/firestore_database) .
 
-```
+```terraform
 resource "google_firestore_database" "database" {
   project     = "FIRESTORE_PROJECT"
   name        = "DATABASE_ID"
@@ -291,7 +291,7 @@ Before you restore CMEK-protected database from a backup:
 
 To restore to CMEK encryption, run the [gcloud firestore databases restore](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/restore) command with the optional `encryption-type` and `kms-key-name` flags to configure the encryption type for the restored database. If you don't specify the encryption type, the restored database will use the same encryption configuration as the backup.
 
-```
+```bash
   gcloud firestore databases restore
   --encryption-type=customer-managed-encryption
   --kms-key-name=KMS_KEY_NAME
@@ -305,7 +305,7 @@ Replace `KMS_KEY_NAME` with the name that you assigned to the key. Use the full 
 
 To restore to [Google's default encryption](https://cloud.google.com/security/encryption/default-encryption#googles_default_encryption) (non-CMEK), set the `encryption-type` flag in the following way:
 
-```
+```bash
   gcloud firestore databases restore
   --encryption-type=google-default-encryption
 ```
@@ -314,7 +314,7 @@ To restore to [Google's default encryption](https://cloud.google.com/security/en
 
 To restore to the same encryption type as the backup, set the `encryption-type` flag in the following way:
 
-```
+```bash
   gcloud firestore databases restore --encryption-type=use-source-encryption
 ```
 
@@ -400,7 +400,7 @@ Before you clone a CMEK-protected database:
 
 To clone to CMEK encryption, run the [gcloud firestore databases clone](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/clone) command with the optional `encryption-type` and `kms-key-name` flags to configure the encryption type for the cloned database. If you don't specify the encryption type, the cloned database will use the same encryption configuration as the source database.
 
-```
+```bash
 gcloud firestore databases clone \
 --encryption-type=customer-managed-encryption \
 --kms-key-name=KMS_KEY_NAME
@@ -416,7 +416,7 @@ projects/KMS_PROJECT/locations/KMS_LOCATION/keyRings/KMS_KEYRING_ID/cryptoKeys/K
 
 To clone to [Google's default encryption](https://cloud.google.com/security/encryption/default-encryption#googles_default_encryption) (non-CMEK), set the `encryption-type` flag in the following way:
 
-```
+```bash
 gcloud firestore databases clone \
 --encryption-type=google-default-encryption
 ```
@@ -425,7 +425,7 @@ gcloud firestore databases clone \
 
 To clone to the same encryption type as the source database, set the `encryption-type` flag in the following way:
 
-```
+```bash
 gcloud firestore databases clone \
 --encryption-type=use-source-encryption
 ```
@@ -438,7 +438,7 @@ This is also the default behavior if `--encryption-type` is unspecified.
 
 To clone to CMEK encryption, run the `firebase firestore:databases:clone` command with the optional `encryption-type` and `kms-key-name` flags to configure the encryption type for the cloned database. If you don't specify the encryption type, the cloned database will use the same encryption configuration as the source database.
 
-```
+```bash
 firebase firestore:databases:clone \
 SOURCE_DATABASE \
 DESTINATION_DATABASE \
@@ -456,7 +456,7 @@ projects/KMS_PROJECT/locations/KMS_LOCATION/keyRings/KMS_KEYRING_ID/cryptoKeys/K
 
 To clone to [Google's default encryption](https://cloud.google.com/security/encryption/default-encryption#googles_default_encryption) (non-CMEK), set the `encryption-type` flag in the following way:
 
-```
+```bash
 firebase firestore:databases:clone \
 SOURCE_DATABASE \
 DESTINATION_DATABASE \
@@ -467,7 +467,7 @@ DESTINATION_DATABASE \
 
 To clone to the same encryption type as the source database, set the `encryption-type` flag in the following way:
 
-```
+```bash
 firebase firestore:databases:clone \
 SOURCE_DATABASE \
 DESTINATION_DATABASE \
@@ -482,7 +482,7 @@ This is also the default behavior if `--encryption-type` is unspecified.
 
 You can use the [databases describe](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/describe) gcloud CLI command to confirm database CMEK configuration:
 
-```
+```bash
 gcloud firestore databases describe --database=DATABASE_ID --project=FIRESTORE_PROJECT
 ```
 

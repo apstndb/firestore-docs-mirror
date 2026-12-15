@@ -42,7 +42,7 @@ Returns the count of documents from the previous stage where `expression` evalua
 
 ##### Node.js
 
-```
+```javascript
 // Total number of books in the collection
 const countOfAll = await db.pipeline()
   .collection("books")
@@ -58,7 +58,7 @@ const countField = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 // Total number of books in the collection
 const countOfAll = await execute(db.pipeline()
   .collection("books")
@@ -74,7 +74,7 @@ const countField = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 // Total number of books in the collection
 let countAll = try await db.pipeline()
   .collection("books")
@@ -90,7 +90,7 @@ let countField = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Total number of books in the collection
 val countAll = db.pipeline()
     .collection("books")
@@ -106,7 +106,7 @@ val countField = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 // Total number of books in the collection
 Task<Pipeline.Snapshot> countAll = db.pipeline()
     .collection("books")
@@ -122,7 +122,7 @@ Task<Pipeline.Snapshot> countField = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Count
 
 # Total number of books in the collection
@@ -141,7 +141,7 @@ count_field = (
 
 ##### Java
 
-```
+```java
 // Total number of books in the collection
 Pipeline.Snapshot countAll =
     firestore.pipeline().collection("books").aggregate(countAll().as("count")).execute().get();
@@ -158,7 +158,7 @@ Pipeline.Snapshot countField =
 
 ##### Go
 
-```
+```go
 // Total number of books in the collection
 countAll, err := client.Pipeline().Collection("books").
     Aggregate(firestore.Accumulators(firestore.CountAll().As("count"))).
@@ -193,7 +193,7 @@ Returns the number of documents from the previous stage where `expression` evalu
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("books")
   .aggregate(
@@ -204,7 +204,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .aggregate(
@@ -215,7 +215,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
       .collection("books")
 <<<<<<< HEAD
@@ -231,7 +231,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .aggregate(
@@ -242,7 +242,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .aggregate(
@@ -253,7 +253,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -266,7 +266,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -278,7 +278,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Aggregate(firestore.Accumulators(
@@ -301,7 +301,7 @@ Returns the number of unique non- `NULL` , non- `ABSENT` values of `expression` 
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("books")
   .aggregate(field("author").countDistinct().as("unique_authors"))
@@ -310,7 +310,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .aggregate(field("author").countDistinct().as("unique_authors"))
@@ -319,7 +319,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
       .collection("books")
 <<<<<<< HEAD
@@ -333,7 +333,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .aggregate(AggregateFunction.countDistinct("author").alias("unique_authors"))
@@ -342,7 +342,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .aggregate(AggregateFunction.countDistinct("author").alias("unique_authors"))
@@ -351,7 +351,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -364,7 +364,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -376,7 +376,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Aggregate(firestore.Accumulators(
@@ -403,7 +403,7 @@ The output will have the same type as the widest input type except in these case
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("cities")
   .aggregate(field("population").sum().as("totalPopulation"))
@@ -412,7 +412,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("cities")
   .aggregate(field("population").sum().as("totalPopulation"))
@@ -421,7 +421,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("cities")
   .aggregate([Field("population").sum().as("totalPopulation")])
@@ -430,7 +430,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("cities")
     .aggregate(AggregateFunction.sum("population").alias("totalPopulation"))
@@ -439,7 +439,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("cities")
     .aggregate(AggregateFunction.sum("population").alias("totalPopulation"))
@@ -448,7 +448,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -461,7 +461,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -473,7 +473,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("cities").
     Aggregate(firestore.Accumulators(
@@ -500,7 +500,7 @@ The output will have the same type as the input type except in these cases:
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("cities")
   .aggregate(field("population").average().as("averagePopulation"))
@@ -509,7 +509,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("cities")
   .aggregate(field("population").average().as("averagePopulation"))
@@ -518,7 +518,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("cities")
   .aggregate([Field("population").average().as("averagePopulation")])
@@ -527,7 +527,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("cities")
     .aggregate(AggregateFunction.average("population").alias("averagePopulation"))
@@ -536,7 +536,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("cities")
     .aggregate(AggregateFunction.average("population").alias("averagePopulation"))
@@ -545,7 +545,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -558,7 +558,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -570,7 +570,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("cities").
     Aggregate(firestore.Accumulators(
@@ -597,7 +597,7 @@ If there are multiple minimum equivalent values, any one of those values can be 
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("books")
   .aggregate(field("price").minimum().as("minimumPrice"))
@@ -606,7 +606,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .aggregate(field("price").minimum().as("minimumPrice"))
@@ -615,7 +615,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("books")
   .aggregate([Field("price").minimum().as("minimumPrice")])
@@ -624,7 +624,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .aggregate(AggregateFunction.minimum("price").alias("minimumPrice"))
@@ -633,7 +633,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .aggregate(AggregateFunction.minimum("price").alias("minimumPrice"))
@@ -642,7 +642,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -655,7 +655,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -667,7 +667,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Aggregate(firestore.Accumulators(
@@ -694,7 +694,7 @@ If there are multiple maximum equivalent values, any one of those values can be 
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("books")
   .aggregate(field("price").maximum().as("maximumPrice"))
@@ -703,7 +703,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .aggregate(field("price").maximum().as("maximumPrice"))
@@ -712,7 +712,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("books")
   .aggregate([Field("price").maximum().as("maximumPrice")])
@@ -721,7 +721,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .aggregate(AggregateFunction.maximum("price").alias("maximumPrice"))
@@ -730,7 +730,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .aggregate(AggregateFunction.maximum("price").alias("maximumPrice"))
@@ -739,7 +739,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -752,7 +752,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -764,7 +764,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Aggregate(firestore.Accumulators(

@@ -42,7 +42,7 @@ To create a database, use one of the following methods:
 
 6.  If you select Firestore in Native mode:
     - Configure your initial security rules. Select **Restrictive** if you don't plan to use the Firebase mobile and web SDKs.
-    - If you selected Enterprise edition, enable or disable real-time updates for your database.
+    - Enable or disable [real-time updates](https://docs.cloud.google.com/firestore/native/docs/manage-databases#realtime-updates) for your database. Real-time updates are enabled by default for Standard edition in Native mode and disabled by default for Enterprise edition.
 
 7.  Select a location.
 
@@ -71,13 +71,25 @@ Use the [`gcloud firestore databases create`](https://cloud.google.com/sdk/gclou
   - ` DATABASE_ID ` : a [valid database ID](https://docs.cloud.google.com/firestore/native/docs/manage-databases#database_id) .
   - ` LOCATION ` : the name of a [Firestore multi-region or region](https://docs.cloud.google.com/firestore/native/docs/locations#types) .
 
+  To enable both the Native mode and MongoDB compatible mode APIs, set `--enable-firestore-data-access` and `--enable-mongodb-compatible-data-access` :
+
+  ```
+  gcloud firestore databases create \
+  --database=DATABASE_ID \
+  --location=LOCATION \
+  --edition=enterprise \
+  --enable-firestore-data-access \
+  --enable-mongodb-compatible-data-access \
+  --enable-realtime-updates
+  ```
+
 - To create a Firestore Standard edition database:
 
   ```
   gcloud firestore databases create \
   --database=DATABASE_ID \
   --location=LOCATION \
-  --edition=standard
+  --edition=standard \
   --type=DATABASE_TYPE
   ```
 
@@ -86,6 +98,8 @@ Use the [`gcloud firestore databases create`](https://cloud.google.com/sdk/gclou
   - ` DATABASE_ID ` : a [valid database ID](https://docs.cloud.google.com/firestore/native/docs/manage-databases#database_id) .
   - ` LOCATION ` : the name of a [Firestore multi-region or region](https://docs.cloud.google.com/firestore/native/docs/locations#types) .
   - ` DATABASE_TYPE ` : either `firestore-native` for Native mode or `datastore-mode` for Datastore mode.
+
+For databases in Native mode, you can optionally specify `--enable-realtime-updates` or `--no-enable-realtime-updates` to configure [real-time updates](https://docs.cloud.google.com/firestore/native/docs/manage-databases#realtime-updates) . Real-time updates are enabled by default for Standard edition in Native mode and disabled by default for Enterprise edition.
 
 `--delete-protection` is an optional flag to enable deletion protection. You cannot delete a database with deletion protection enabled until you disable this setting. This setting is disabled by default.
 
@@ -96,7 +110,7 @@ To add [tags](https://docs.cloud.google.com/firestore/native/docs/tags) to the d
 
 ##### Terraform
 
-```
+```terraform
 resource "google_firestore_database" "database" {
   project     = "project-id"
   name        = DATABASE_ID
@@ -116,6 +130,21 @@ Replace the following:
 - ` DELETE_PROTECTION_ENABLEMENT ` : Either `DELETE_PROTECTION_ENABLED` or `DELETE_PROTECTION_DISABLED` .
 
 `delete_protection_state` is an optional argument to enable deletion protection. You cannot delete a database with deletion protection enabled until you disable this setting. This setting is disabled by default.
+
+### Real-time updates
+
+When you create or update a database in Native mode, you can enable or disable real-time updates. For Enterprise edition databases, Firestore data access mode ( `--enable-firestore-data-access` ) must be enabled to enable real-time updates.
+
+Real-time updates let client applications listen for changes to documents and query results in real time using snapshot listeners ( `onSnapshot()` ) and mobile or web client SDKs. However, routing changes to real-time listeners adds coordination overhead to write operations.
+
+The following table compares the effects of enabling or disabling real-time updates:
+
+| Setting      | Client SDK support                                                                                                                                                                                                                                                                                                  | Write performance                                                                                                                                                        | Default editions                                                  |
+|--------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------|
+| **Enabled**  | Supports real-time snapshot listeners ( `onSnapshot()` ) and mobile or web client SDKs (iOS, Android, Web, Flutter, C++, Unity). Also supports server client libraries.                                                                                                                                             | Write operations coordinate with the real-time notification system, which adds transaction overhead. High write rates or hotspots can affect real-time listener latency. | Enabled by default for Standard edition databases in Native mode. |
+| **Disabled** | Rejects all real-time snapshot listeners (including from server client libraries) and all read operations from mobile or web client SDKs. Supports non-real-time read and write operations from server client libraries (Java, Python, Go, Node.js, PHP, Ruby, C#), REST/gRPC APIs, and MongoDB-compatible drivers. | Eliminates real-time notification overhead, improving write throughput and reducing tail latency for backend workloads.                                                  | Disabled by default for Enterprise edition databases.             |
+
+You can also [enable or disable real-time updates](https://docs.cloud.google.com/firestore/native/docs/manage-databases#update-realtime-updates) on an existing database. For more information about how real-time listeners interact with write operations, see [Understand real-time queries at scale](https://docs.cloud.google.com/firestore/native/docs/real-time_queries_at_scale#understand_how_writes_and_reads_interact) .
 
 ### Database ID
 
@@ -181,17 +210,42 @@ Replace ` DATABASE_ID ` with a database ID.
 
 ## Update database configuration
 
-To update the configurations settings of a database, use the [`gcloud firestore databases update`](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/update) command. Use this command to change the database type or to toggle delete protection.
+To update the configuration settings of a database, such as data access mode or delete protection, use the [`gcloud firestore databases update`](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/update) command. Use this command to change the database type, toggle delete protection, or enable or disable real-time updates.
 
-### Change the database type
+### Update data access mode
 
-To update the type of a database, use the `gcloud firestore databases update` command with the `--type=` flag. You can change the type only if the database is empty.
+### Enterprise edition
 
-##### gcloud
+To update the data access mode of an Enterprise edition database, use the `gcloud firestore databases update` command with the data access mode flags. Your database must have at least one data access mode enabled.
+
+```bash
+gcloud firestore databases update --database=DATABASE_ID \
+        DATA_ACCESS_MODE_FLAGS
+```
+
+Replace the following:
+
+- ` DATABASE_ID ` : a database ID.
+- ` DATA_ACCESS_MODE_FLAGS ` : enable one or more APIs using the following data access mode flags:
+  - For the Firestore API:
+    - `--enable-firestore-data-access`
+
+      You must enable the Firestore API before you can [enable real-time updates](https://docs.cloud.google.com/firestore/native/docs/manage-databases#update-realtime-updates) . This can be done in the same command by adding the `--enable-realtime-updates` flag.
+
+    - `--no-enable-firestore-data-access`
+
+      You must [disable real-time updates](https://docs.cloud.google.com/firestore/native/docs/manage-databases#update-realtime-updates) before you can disable the Firestore API. This can be done in the same command by adding the `--no-enable-realtime-updates` flag.
+  - For the MongoDB compatibility API:
+    - `--enable-mongodb-compatible-data-access`
+    - `--no-enable-mongodb-compatible-data-access`
+
+### Standard edition
+
+To update the data access mode of a Standard edition database, use the `gcloud firestore databases update` command with the `--type=` flag. In Standard edition, you can change the type only if the database is empty.
 
 ```
 gcloud firestore databases update --database=DATABASE_ID \
---type=DATABASE_TYPE
+        --type=DATABASE_TYPE
 ```
 
 Replace the following:
@@ -220,6 +274,36 @@ gcloud firestore databases update --database=DATABASE_ID --no-delete-protection
 ```
 
 Replace ` DATABASE_ID ` with a database ID.
+
+### Enable or disable real-time updates
+
+To enable or disable [real-time updates](https://docs.cloud.google.com/firestore/native/docs/manage-databases#realtime-updates) on an existing database in Native mode, use the `gcloud firestore databases update` command. For Enterprise edition databases, Firestore data access mode ( `--enable-firestore-data-access` ) must be enabled either beforehand or in the same `gcloud firestore databases update` command to enable real-time updates. You cannot disable Firestore data access mode ( `--no-enable-firestore-data-access` ) while real-time updates remain enabled.
+
+To enable real-time updates:
+
+##### gcloud
+
+```
+gcloud firestore databases update --database=DATABASE_ID \
+    --enable-realtime-updates
+```
+
+To disable real-time updates:
+
+##### gcloud
+
+```
+gcloud firestore databases update --database=DATABASE_ID \
+    --no-enable-realtime-updates
+```
+
+Replace ` DATABASE_ID ` with your database ID.
+
+Updating the real-time updates setting starts a long-running operation (LRO):
+
+- **Operation duration** : Enabling real-time updates typically takes about 40 minutes, while disabling real-time updates typically takes 5 to 10 minutes. Actual duration might vary.
+- **Monitor progress** : You can monitor the status of the operation using the [`gcloud firestore operations describe`](https://cloud.google.com/sdk/gcloud/reference/firestore/operations/describe) or [`gcloud firestore operations list`](https://cloud.google.com/sdk/gcloud/reference/firestore/operations/list) commands.
+- **Override an in-progress update** : You cannot directly cancel an in-flight update operation. However, if you issue a new update command with the opposite setting while an operation is still in progress (for example, running `--no-enable-realtime-updates` while an enable operation is running), Firestore aborts the previous operation and transitions to the newly requested state.
 
 ## Delete a database
 
@@ -293,7 +377,7 @@ You can clone an existing database at a selected timestamp into a new database:
 
 Use the [`gcloud firestore databases clone`](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/clone) command to clone a database:
 
-```
+```bash
 gcloud firestore databases clone \
 --source-database='SOURCE_DATABASE' \
 --snapshot-time='PITR_TIMESTAMP' \
@@ -310,7 +394,7 @@ Replace the following:
 
 Example:
 
-```
+```bash
 gcloud firestore databases clone \
 --source-database='projects/example-project/databases/(default)' \
 --snapshot-time='2025-06-01T10:20:00.00Z' \
@@ -321,7 +405,7 @@ If you want to bind to some tags while cloning a database, use the previous comm
 
 Example:
 
-```
+```bash
 gcloud firestore databases clone \
 --source-database='projects/example-project/databases/(default)' \
 --snapshot-time='2025-06-01T10:20:00.00Z' \
@@ -336,7 +420,7 @@ By default, the cloned database will have the same encryption configuration as t
 
 The following example shows how to configure CMEK encryption for the cloned database:
 
-```
+```bash
 gcloud firestore databases clone \
 --source-database='projects/example-project/databases/(default)' \
 --snapshot-time='2025-06-01T10:20:00.00Z' \
@@ -353,7 +437,7 @@ You can use [Identity and Access Management Conditions](https://cloud.google.com
 
 ### View existing IAM policies
 
-```
+```bash
 gcloud projects get-iam-policy PROJECT_ID
 ```
 
@@ -361,7 +445,7 @@ Set `PROJECT_ID` to your project ID.
 
 ### Grant access to a database
 
-```
+```bash
 gcloud projects add-iam-policy-binding PROJECT_ID \
 --member='user:EMAIL' \
 --role='roles/datastore.user' \
@@ -378,7 +462,7 @@ Set the following:
 
 ### Grant access to all except one database
 
-```
+```bash
 gcloud projects add-iam-policy-binding PROJECT_ID \
 --member='user:EMAIL' \
 --role='roles/datastore.user' \
@@ -395,7 +479,7 @@ Set the following:
 
 ### Remove policies for a given member and role
 
-```
+```bash
 gcloud projects remove-iam-policy-binding PROJECT_ID \
 --member='user:EMAIL' \
 --role='roles/datastore.user' --all

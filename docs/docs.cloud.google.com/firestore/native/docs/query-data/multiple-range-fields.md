@@ -16,7 +16,7 @@ The following query uses range filters on population and density to return all c
 
 ### Web version 9 modular
 
-```
+```javascript
 const q = query(
     collection(db, "cities"),
     where('population', '>', 1000000),
@@ -26,7 +26,7 @@ const q = query(
 
 ### Swift
 
-```
+```swift
 let query = db.collection("cities")
   .whereField("population", isGreaterThan: 1000000)
   .whereField("density", isLessThan: 10000)
@@ -34,7 +34,7 @@ let query = db.collection("cities")
 
 ### Objective-C
 
-```
+```objective-c
 FIRQuery *query =
  [[[[self.db collectionWithPath:@"cities"]
 queryWhereField:@"population" isGreaterThan:@1000000]
@@ -43,7 +43,7 @@ queryWhereField:@"population" isGreaterThan:@1000000]
 
 ### Java Android
 
-```
+```java
 Query query = db.collection("cities")
  .whereGreaterThan("population", 1000000)
  .whereLessThan("density", 10000);
@@ -51,7 +51,7 @@ Query query = db.collection("cities")
 
 ### Kotlin+KTX Android
 
-```
+```java
 val query = db.collection("cities")
  .whereGreaterThan("population", 1000000)
  .whereLessThan("density", 10000)
@@ -59,7 +59,7 @@ val query = db.collection("cities")
 
 ### Go
 
-```
+```go
    query := client.Collection("cities").
       Where("population", ">", 1000000).
       Where("density", "<", 10000)
@@ -67,7 +67,7 @@ val query = db.collection("cities")
 
 ### Java
 
-```
+```java
 db.collection("cities")
   .whereGreaterThan("population", 1000000)
   .whereLessThan("density", 10000);
@@ -75,7 +75,7 @@ db.collection("cities")
 
 ### Node.js
 
-```
+```javascript
 db.collection("cities")
   .where('population', '>', 1000000),
   .where('density', '<', 10000)
@@ -83,7 +83,7 @@ db.collection("cities")
 
 ### Python
 
-```
+```python
 from google.cloud import firestore
 
 db = firestore.Client()
@@ -120,14 +120,14 @@ foreach (DocumentSnapshot documentSnapshot in querySnapshot)
 
 ### Ruby
 
-```
+```ruby
 query = cities_ref.where("population", ">", "1000000")
                   .where("density", "<", 10000)
 ```
 
 ### C++
 
-```
+```c++
 CollectionReference cities_ref = db->Collection("cities");
 Query query = cities_ref.WhereGreaterThan("population", FieldValue::Integer(1000000))
                        .WhereLessThan("density", FieldValue::Integer(10000));
@@ -135,7 +135,7 @@ Query query = cities_ref.WhereGreaterThan("population", FieldValue::Integer(1000
 
 ### Unity
 
-```
+```c#
 CollectionReference citiesRef = db.Collection("cities");
 Query query = citiesRef.WhereGreaterThan("population", 1000000)
                       .WhereLessThan("density", 10000);
@@ -143,7 +143,7 @@ Query query = citiesRef.WhereGreaterThan("population", 1000000)
 
 ### Dart
 
-```
+```dart
 final citiesRef = FirebaseFirestore.instance.collection('cities')
 final query = citiesRef.where("population", isGreaterThan: 1000000)
                   .where("density", isLessThan: 10000);
@@ -161,7 +161,7 @@ Suppose you want to search through a collection of employees and find United Sta
 
 ### Java
 
-```
+```java
 db.collection("employees")
   .whereGreaterThan("salary", 100000)
   .whereGreaterThan("experience", 0)
@@ -171,7 +171,7 @@ db.collection("employees")
 
 ### Node.js
 
-```
+```javascript
 db.collection("employees")
   .where("salary", ">", 100000)
   .where("experience", ">", 0)
@@ -181,7 +181,7 @@ db.collection("employees")
 
 ### Python
 
-```
+```python
 db.collection("employees")
   .where("salary", ">", 100000)
   .where("experience", ">", 0)
@@ -209,7 +209,7 @@ For example, suppose you want to search through a collection of employees to fin
 
 ### Java
 
-```
+```java
 db.collection("employees")
   .whereGreaterThan("salary", 100000)
   .orderBy("salary")
@@ -224,7 +224,7 @@ db.collection("employees")
 
 ### Node.js
 
-```
+```javascript
 const querySnapshot = await db.collection('employees')
                               .where("salary", ">", 100000)
                               .orderBy("salary")
@@ -235,7 +235,7 @@ const querySnapshot = await db.collection('employees')
 
 ### Python
 
-```
+```python
 results = db.collection("employees")
             .where("salary", ">", 100000)
             .order_by("salary")

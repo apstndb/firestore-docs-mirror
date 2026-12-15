@@ -72,7 +72,7 @@ The migration is now complete. Your Datastream stream and the Dataflow job can n
 
 Pause the Datastream stream:
 
-```
+```bash
 gcloud datastream streams update "$DATASTREAM_NAME" \
 --location="$LOCATION" \
 --state=PAUSED \
@@ -85,7 +85,7 @@ To shut down the Dataflow pipeline:
 
 1.  Listing all current jobs:
 
-    ```
+    ```bash
     gcloud dataflow jobs list --region="$LOCATION"
     ```
 
@@ -99,7 +99,7 @@ To shut down the Dataflow pipeline:
 
 4.  Run the drain command for this job ID:
 
-    ```
+    ```bash
     gcloud dataflow jobs drain \
     JOB_ID \
     --region="$LOCATION"
@@ -107,7 +107,7 @@ To shut down the Dataflow pipeline:
 
     Example:
 
-    ```
+    ```bash
     gcloud dataflow jobs drain \
     2025-05-14_17_36_39-10772223470853954680 \
     --region="$LOCATION"

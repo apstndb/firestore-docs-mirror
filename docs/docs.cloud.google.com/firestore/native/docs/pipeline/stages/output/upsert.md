@@ -148,7 +148,7 @@ The `upsert()` stage requires a transaction. It must be run within an active rea
 
 The response includes a summary of the number of documents modified. For example, the following response confirms that the pipeline modified three documents:
 
-```
+```javascript
 {documents_modified: 3L}
 ```
 

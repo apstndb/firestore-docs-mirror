@@ -128,7 +128,7 @@ The `insert()` stage will fail with an `ALREADY_EXISTS` error if any document to
 
 The response includes a summary of the number of documents modified. For example, the following response confirms that the pipeline modified three documents:
 
-```
+```javascript
 {documents_modified: 3L}
 ```
 

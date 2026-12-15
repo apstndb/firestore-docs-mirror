@@ -141,7 +141,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task
 WHERE done = FALSE AND priority >= 4
 ORDER BY priority DESC
@@ -355,7 +355,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task WHERE done = FALSE
 ```
 
@@ -482,7 +482,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task WHERE done = FALSE AND priority = 4
 ```
 
@@ -637,7 +637,7 @@ Snippet not available.
 
 ##### Java
 
-```
+```java
 Query<Entity> query =
     Query.newEntityQueryBuilder()
         .setKind("Task")
@@ -659,7 +659,7 @@ Snippet not available.
 
 ##### Python
 
-```
+```python
 and_or_query = client.query(kind="Task")
 
 query_filter = query.Or(
@@ -787,7 +787,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task WHERE __key__ > KEY(Task, 'someTask')
 ```
 
@@ -901,7 +901,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task ORDER BY created ASC
 ```
 
@@ -995,7 +995,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task ORDER BY created DESC
 ```
 
@@ -1098,7 +1098,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task ORDER BY priority DESC, created ASC
 ```
 
@@ -1228,7 +1228,7 @@ Not Applicable
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task WHERE category != 'work'
 ```
 
@@ -1357,7 +1357,7 @@ Not Applicable
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task WHERE tag IN ARRAY('learn', 'study')
 ```
 
@@ -1477,7 +1477,7 @@ Not Applicable
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task WHERE category NOT IN ARRAY('work', 'chores', 'school')
 ```
 
@@ -1597,7 +1597,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task WHERE __key__ HAS ANCESTOR KEY(TaskList, 'default')
 ```
 
@@ -1701,7 +1701,7 @@ query.where "__key__", ">", last_seen_key
 
 ### GQL
 
-```
+```sql
 SELECT * WHERE __key__ > KEY(Task, 'someTask')
 ```
 
@@ -1803,7 +1803,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 SELECT __key__ FROM Task
 ```
 
@@ -1912,7 +1912,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 SELECT priority, percent_complete FROM Task
 ```
 
@@ -2167,7 +2167,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 SELECT DISTINCT ON (category) category, priority FROM Task
 ORDER BY category, priority
 ```
@@ -2298,7 +2298,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task WHERE tag > 'learn' AND tag < 'math'
 ```
 
@@ -2412,7 +2412,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task WHERE tag = 'fun' AND tag = 'programming'
 ```
 
@@ -2668,7 +2668,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task LIMIT 5
 ```
 
@@ -3010,7 +3010,7 @@ Not Applicable
 
 ### GQL
 
-```
+```sql
 # Sort order on an equality filter is ignored
 SELECT * FROM Task WHERE tag = 'learn' ORDER BY tag ASC
 ```
@@ -3082,7 +3082,7 @@ Not Applicable
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task WHERE tag IN ARRAY('learn', 'study') ORDER BY tag ASC
 ```
 
@@ -3198,7 +3198,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 SELECT * FROM Task WHERE priority > 3 ORDER BY priority, created
 ```
 
@@ -3303,7 +3303,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 # Invalid query!
 SELECT * FROM Task WHERE priority > 3 ORDER BY created
 ```
@@ -3414,7 +3414,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 # Invalid query!
 SELECT * FROM Task WHERE priority > 3 ORDER BY created, priority
 ```
@@ -3427,7 +3427,7 @@ For example, the following query wouldn't return any entities where the `priorit
 
 ##### Java
 
-```
+```java
 Query<Entity> query =
     Query.newEntityQueryBuilder().setKind("Task")
                                  .setFilter(PropertyFilter.eq("done", false))
@@ -3439,7 +3439,7 @@ A related effect applies to inequalities. A query with an inequality filter on a
 
 ##### Java
 
-```
+```java
 Query<Entity> query =
     Query.newEntityQueryBuilder()
         .setKind("Task")
@@ -3453,7 +3453,7 @@ The earlier query includes an implied order-by on the inequality such as the fol
 
 ##### Java
 
-```
+```java
 Query<Entity> query =
     Query.newEntityQueryBuilder()
         .setKind("Task")
@@ -3481,19 +3481,19 @@ Projection queries are subject to the following limitations:
 
   For example,
 
-  ```
+  ```sql
   SELECT tag FROM Task WHERE priority = 1
   ```
 
   is valid (projected property not used in the equality filter), as is
 
-  ```
+  ```sql
   SELECT tag FROM Task WHERE tag > 'fun`
   ```
 
   (not an equality filter), but
 
-  ```
+  ```sql
   SELECT tag FROM Task WHERE tag = 'fun`
   ```
 

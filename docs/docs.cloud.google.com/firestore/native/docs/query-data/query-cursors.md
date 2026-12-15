@@ -27,7 +27,7 @@ For example, if you use `startAt(A)` in a query, it returns the entire alphabet.
 
 ### Web version 9
 
-```
+```javascript
 import { query, orderBy, startAt } from "firebase/firestore";  
 
 const q = query(citiesRef, orderBy("population"), startAt(1000000));
@@ -37,7 +37,7 @@ const q = query(citiesRef, orderBy("population"), startAt(1000000));
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 citiesRef.orderBy("population").startAt(1000000);
 ```
 
@@ -45,7 +45,7 @@ citiesRef.orderBy("population").startAt(1000000);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Get all cities with population over one million, ordered by population.
 db.collection("cities")
   .order(by: "population")
@@ -56,7 +56,7 @@ db.collection("cities")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Get all cities with population over one million, ordered by population.
 [[[db collectionWithPath:@"cities"]
     queryOrderedByField:@"population"]
@@ -65,7 +65,7 @@ db.collection("cities")
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Get all cities with a population >= 1,000,000, ordered by population,
 db.collection("cities")
     .orderBy("population")
@@ -74,7 +74,7 @@ db.collection("cities")
 
 ##### Java Android
 
-```
+```java
 // Get all cities with a population >= 1,000,000, ordered by population,
 db.collection("cities")
         .orderBy("population")
@@ -83,33 +83,33 @@ db.collection("cities")
 
 ### Dart
 
-```
+```dart
 db.collection("cities").orderBy("population").startAt([1000000]);
 ```
 
 ##### Java
 
-```
+```java
 Query query = cities.orderBy("population").startAt(4921000L);
 ```
 
 ##### Python
 
-```
+```python
 cities_ref = db.collection("cities")
 query_start_at = cities_ref.order_by("population").start_at({"population": 1000000})
 ```
 
 ##### Python (Async)
 
-```
+```python
 cities_ref = db.collection("cities")
 query_start_at = cities_ref.order_by("population").start_at({"population": 1000000})
 ```
 
 ##### C++
 
-```
+```c++
 // Get all cities with a population >= 1,000,000, ordered by population,
 db->Collection("cities")
     .OrderBy("population")
@@ -118,7 +118,7 @@ db->Collection("cities")
 
 ##### Node.js
 
-```
+```javascript
 const startAtRes = await db.collection('cities')
   .orderBy('population')
   .startAt(1000000)
@@ -127,7 +127,7 @@ const startAtRes = await db.collection('cities')
 
 ##### Go
 
-```
+```go
 query := client.Collection("cities").OrderBy("population", firestore.Asc).StartAt(1000000)
 ```
 
@@ -145,7 +145,7 @@ $query = $citiesRef
 
 ##### Unity
 
-```
+```c#
 Query query = citiesRef.OrderBy("Population").StartAt(1000000);
 ```
 
@@ -157,7 +157,7 @@ Query query = citiesRef.OrderBy("Population").StartAt(1000000);
 
 ##### Ruby
 
-```
+```ruby
 query = cities_ref.order("population").start_at(1_000_000)
 ```
 
@@ -165,7 +165,7 @@ Similarly, use the `endAt()` or `endBefore()` methods to define an end point for
 
 ### Web version 9
 
-```
+```javascript
 import { query, orderBy, endAt } from "firebase/firestore";  
 
 const q = query(citiesRef, orderBy("population"), endAt(1000000));
@@ -175,7 +175,7 @@ const q = query(citiesRef, orderBy("population"), endAt(1000000));
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 citiesRef.orderBy("population").endAt(1000000);
 ```
 
@@ -183,7 +183,7 @@ citiesRef.orderBy("population").endAt(1000000);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Get all cities with population less than one million, ordered by population.
 db.collection("cities")
   .order(by: "population")
@@ -194,7 +194,7 @@ db.collection("cities")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Get all cities with population less than one million, ordered by population.
 [[[db collectionWithPath:@"cities"]
     queryOrderedByField:@"population"]
@@ -203,7 +203,7 @@ db.collection("cities")
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Get all cities with a population <= 1,000,000, ordered by population,
 db.collection("cities")
     .orderBy("population")
@@ -212,7 +212,7 @@ db.collection("cities")
 
 ##### Java Android
 
-```
+```java
 // Get all cities with a population <= 1,000,000, ordered by population,
 db.collection("cities")
         .orderBy("population")
@@ -221,33 +221,33 @@ db.collection("cities")
 
 ### Dart
 
-```
+```dart
 db.collection("cities").orderBy("population").endAt([1000000]);
 ```
 
 ##### Java
 
-```
+```java
 Query query = cities.orderBy("population").endAt(4921000L);
 ```
 
 ##### Python
 
-```
+```python
 cities_ref = db.collection("cities")
 query_end_at = cities_ref.order_by("population").end_at({"population": 1000000})
 ```
 
 ##### Python (Async)
 
-```
+```python
 cities_ref = db.collection("cities")
 query_end_at = cities_ref.order_by("population").end_at({"population": 1000000})
 ```
 
 ##### C++
 
-```
+```c++
 // Get all cities with a population <= 1,000,000, ordered by population,
 db->Collection("cities")
     .OrderBy("population")
@@ -256,7 +256,7 @@ db->Collection("cities")
 
 ##### Node.js
 
-```
+```javascript
 const endAtRes = await db.collection('cities')
   .orderBy('population')
   .endAt(1000000)
@@ -265,7 +265,7 @@ const endAtRes = await db.collection('cities')
 
 ##### Go
 
-```
+```go
 query := client.Collection("cities").OrderBy("population", firestore.Asc).EndAt(1000000)
 ```
 
@@ -283,7 +283,7 @@ $query = $citiesRef
 
 ##### Unity
 
-```
+```c#
 Query query = citiesRef.OrderBy("Population").EndAt(1000000);
 ```
 
@@ -295,7 +295,7 @@ Query query = citiesRef.OrderBy("Population").EndAt(1000000);
 
 ##### Ruby
 
-```
+```ruby
 query = cities_ref.order("population").end_at(1_000_000)
 ```
 
@@ -307,7 +307,7 @@ For example, take a snapshot of a "San Francisco" document in your data set of c
 
 ### Web version 9
 
-```
+```javascript
 import { collection, doc, getDoc, query, orderBy, startAt } from "firebase/firestore";  
 const citiesRef = collection(db, "cities");
 
@@ -322,7 +322,7 @@ const biggerThanSf = query(citiesRef, orderBy("population"), startAt(docSnap));
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var citiesRef = db.collection("cities");
 
 return citiesRef.doc("SF").get().then((doc) => {
@@ -339,7 +339,7 @@ return citiesRef.doc("SF").get().then((doc) => {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 db.collection("cities")
   .document("SF")
   .addSnapshotListener { (document, error) in
@@ -359,7 +359,7 @@ db.collection("cities")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[[db collectionWithPath:@"cities"] documentWithPath:@"SF"]
     addSnapshotListener:^(FIRDocumentSnapshot *snapshot, NSError *error) {
       if (snapshot == nil) {
@@ -375,7 +375,7 @@ db.collection("cities")
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Get the data for "San Francisco"
 db.collection("cities").document("SF")
     .get()
@@ -391,7 +391,7 @@ db.collection("cities").document("SF")
 
 ##### Java Android
 
-```
+```java
 // Get the data for "San Francisco"
 db.collection("cities").document("SF")
         .get()
@@ -410,7 +410,7 @@ db.collection("cities").document("SF")
 
 ### Dart
 
-```
+```dart
 db.collection("cities").doc("SF").get().then(
   (documentSnapshot) {
     final biggerThanSf = db
@@ -424,7 +424,7 @@ db.collection("cities").doc("SF").get().then(
 
 ##### Java
 
-```
+```java
 // Fetch the snapshot with an API call, waiting for a maximum of 30 seconds for a result.
 ApiFuture<DocumentSnapshot> future = db.collection("cities").document("SF").get();
 DocumentSnapshot snapshot = future.get(30, TimeUnit.SECONDS);
@@ -435,7 +435,7 @@ Query query = db.collection("cities").orderBy("population").startAt(snapshot);
 
 ##### Python
 
-```
+```python
 doc_ref = db.collection("cities").document("SF")
 
 snapshot = doc_ref.get()
@@ -446,7 +446,7 @@ start_at_snapshot = (
 
 ##### Python (Async)
 
-```
+```python
 doc_ref = db.collection("cities").document("SF")
 
 snapshot = await doc_ref.get()
@@ -457,7 +457,7 @@ start_at_snapshot = (
 
 ##### C++
 
-```
+```c++
 db->Collection("cities").Document("SF").Get().OnCompletion(
     [db](const Future<DocumentSnapshot>& future) {
       if (future.error() == Error::kErrorOk) {
@@ -472,7 +472,7 @@ db->Collection("cities").Document("SF").Get().OnCompletion(
 
 ##### Node.js
 
-```
+```javascript
 const docRef = db.collection('cities').doc('SF');
 const snapshot = await docRef.get();
 const startAtSnapshot = db.collection('cities')
@@ -484,7 +484,7 @@ await startAtSnapshot.limit(10).get();
 
 ##### Go
 
-```
+```go
 cities := client.Collection("cities")
 dsnap, err := cities.Doc("SF").Get(ctx)
 if err != nil {
@@ -511,7 +511,7 @@ $query = $citiesRef
 
 ##### Unity
 
-```
+```c#
 CollectionReference citiesRef = db.Collection("cities");
 DocumentReference docRef = citiesRef.Document("SF");
 docRef.GetSnapshotAsync().ContinueWith((snapshotTask) =>
@@ -531,7 +531,7 @@ Query query = citiesRef.OrderBy("Population").StartAt(snapshot);
 
 ##### Ruby
 
-```
+```ruby
 doc_ref = firestore.doc "#{collection_path}/SF"
 snapshot = doc_ref.get
 query = cities_ref.order("population").start_at(snapshot)
@@ -543,7 +543,7 @@ Paginate queries by combining query cursors with the `limit()` method. For examp
 
 ### Web version 9
 
-```
+```javascript
 import { collection, query, orderBy, startAfter, limit, getDocs } from "firebase/firestore";  
 
 // Query the first page of docs
@@ -566,7 +566,7 @@ const next = query(collection(db, "cities"),
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var first = db.collection("cities")
         .orderBy("population")
         .limit(25);
@@ -589,7 +589,7 @@ return first.get().then((documentSnapshots) => {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Construct query for first 25 cities, ordered by population
 let first = db.collection("cities")
   .order(by: "population")
@@ -621,7 +621,7 @@ first.addSnapshotListener { (snapshot, error) in
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRQuery *first = [[[db collectionWithPath:@"cities"]
     queryOrderedByField:@"population"]
     queryLimitedTo:25];
@@ -645,7 +645,7 @@ FIRQuery *first = [[[db collectionWithPath:@"cities"]
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Construct query for first 25 cities, ordered by population
 val first = db.collection("cities")
     .orderBy("population")
@@ -672,7 +672,7 @@ first.get()
 
 ##### Java Android
 
-```
+```java
 // Construct query for first 25 cities, ordered by population
 Query first = db.collection("cities")
         .orderBy("population")
@@ -703,7 +703,7 @@ first.get()
 
 ### Dart
 
-```
+```dart
 // Construct query for first 25 cities, ordered by population
 final first = db.collection("cities").orderBy("population").limit(25);
 
@@ -729,7 +729,7 @@ first.get().then(
 
 ##### Java
 
-```
+```java
 // Construct query for first 25 cities, ordered by population.
 CollectionReference cities = db.collection("cities");
 Query firstPage = cities.orderBy("population").limit(25);
@@ -748,7 +748,7 @@ docs = future.get(30, TimeUnit.SECONDS).getDocuments();
 
 ##### Python
 
-```
+```python
 cities_ref = db.collection("cities")
 first_query = cities_ref.order_by("population").limit(3)
 
@@ -770,7 +770,7 @@ next_query = (
 
 ##### Python (Async)
 
-```
+```python
 cities_ref = db.collection("cities")
 first_query = cities_ref.order_by("population").limit(3)
 
@@ -792,7 +792,7 @@ next_query = (
 
 ##### C++
 
-```
+```c++
 // Construct query for first 25 cities, ordered by population
 Query first = db->Collection("cities").OrderBy("population").Limit(25);
 
@@ -821,7 +821,7 @@ first.Get().OnCompletion([db](const Future<QuerySnapshot>& future) {
 
 ##### Node.js
 
-```
+```javascript
 const first = db.collection('cities')
   .orderBy('population')
   .limit(3);
@@ -845,7 +845,7 @@ const next = db.collection('cities')
 
 ##### Go
 
-```
+```go
 cities := client.Collection("cities")
 
 // Get the first 25 cities, ordered by population.
@@ -891,7 +891,7 @@ $snapshot = $nextQuery->documents();
 
 ##### Unity
 
-```
+```c#
 CollectionReference citiesRef = db.Collection("cities");
 Query firstQuery = citiesRef.OrderBy("Population").Limit(3);
 
@@ -932,7 +932,7 @@ QuerySnapshot secondQuerySnapshot = await secondQuery.GetSnapshotAsync();
 
 ##### Ruby
 
-```
+```ruby
 cities_ref  = firestore.col collection_path
 first_query = cities_ref.order("population").limit(3)
 
@@ -967,7 +967,7 @@ To start at a specific Springfield, you could add the state as a secondary condi
 
 ### Web version 9
 
-```
+```javascript
 // Will return all Springfields
 import { collection, query, orderBy, startAt } from "firebase/firestore";  
 const q1 = query(collection(db, "cities"),
@@ -986,7 +986,7 @@ const q2 = query(collection(db, "cities"),
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 // Will return all Springfields
 db.collection("cities")
    .orderBy("name")
@@ -1004,7 +1004,7 @@ db.collection("cities")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Will return all Springfields
 db.collection("cities")
   .order(by: "name")
@@ -1022,7 +1022,7 @@ db.collection("cities")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Will return all Springfields
 [[[[db collectionWithPath:@"cities"]
     queryOrderedByField:@"name"]
@@ -1037,7 +1037,7 @@ db.collection("cities")
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Will return all Springfields
 db.collection("cities")
     .orderBy("name")
@@ -1053,7 +1053,7 @@ db.collection("cities")
 
 ##### Java Android
 
-```
+```java
 // Will return all Springfields
 db.collection("cities")
         .orderBy("name")
@@ -1069,7 +1069,7 @@ db.collection("cities")
 
 ### Dart
 
-```
+```dart
 // Will return all Springfields
 db
     .collection("cities")
@@ -1087,7 +1087,7 @@ db
 
 ##### Java
 
-```
+```java
 // Will return all Springfields
 Query query1 = db.collection("cities").orderBy("name").orderBy("state").startAt("Springfield");
 
@@ -1098,7 +1098,7 @@ Query query2 =
 
 ##### Python
 
-```
+```python
 start_at_name = (
     db.collection("cities").order_by("name").start_at({"name": "Springfield"})
 )
@@ -1113,7 +1113,7 @@ start_at_name_and_state = (
 
 ##### Python (Async)
 
-```
+```python
 start_at_name = (
     db.collection("cities")
     .order_by("name")
@@ -1131,13 +1131,13 @@ start_at_name_and_state = (
 
 ##### C++
 
-```
+```c++
 // This is not yet supported.
 ```
 
 ##### Node.js
 
-```
+```javascript
 // Will return all Springfields
 const startAtNameRes = await db.collection('cities')
   .orderBy('name')
@@ -1155,7 +1155,7 @@ const startAtNameAndStateRes = await db.collection('cities')
 
 ##### Go
 
-```
+```go
 // Will return all Springfields.
 client.Collection("cities").
     OrderBy("name", firestore.Asc).
@@ -1193,7 +1193,7 @@ $query2 = $db
 
 ##### Unity
 
-```
+```c#
 Query query1 = db.Collection("cities").OrderBy("Name").OrderBy("State").StartAt("Springfield");
 Query query2 = db.Collection("cities").OrderBy("Name").OrderBy("State").StartAt("Springfield", "Missouri");
 ```
@@ -1207,7 +1207,7 @@ Query query2 = db.Collection("cities").OrderBy("Name").OrderBy("State").StartAt(
 
 ##### Ruby
 
-```
+```ruby
 # Will return all Springfields
 query1 = firestore.col(collection_path).order("name").order("state").start_at("Springfield")
 

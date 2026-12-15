@@ -41,10 +41,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore indexes fields
 ```
 
-```
+```bash
 gcloud beta firestore indexes fields
 ```

@@ -22,11 +22,11 @@ EXAMPLES
 
 The following command deletes the composite index with ID `3421ef` :
 
-```
+```bash
 gcloud firestore indexes composite delete 3421ef
 ```
 
-```
+```bash
 gcloud firestore indexes composite delete 3421ef --database=(default)
 ```
 
@@ -77,10 +77,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore indexes composite delete
 ```
 
-```
+```bash
 gcloud beta firestore indexes composite delete
 ```

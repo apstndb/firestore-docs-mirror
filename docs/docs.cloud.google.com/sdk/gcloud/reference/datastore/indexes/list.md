@@ -22,7 +22,7 @@ EXAMPLES
 
 To list all composite indexes in the database, run:
 
-```
+```bash
 gcloud datastore indexes list
 ```
 
@@ -57,10 +57,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha datastore indexes list
 ```
 
-```
+```bash
 gcloud beta datastore indexes list
 ```

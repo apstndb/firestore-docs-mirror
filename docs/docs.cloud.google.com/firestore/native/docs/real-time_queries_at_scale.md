@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 
 Read this document for guidance on scaling your serverless app beyond thousands of operations per second or hundreds of thousands of concurrent users. This document includes advanced topics to help you understand the system in depth. If you are just starting out with Firestore, see the [quickstart guide](https://docs.cloud.google.com/firestore/docs/quickstarts) instead.
 
-Firestore and the Firebase mobile/web SDKs provide a powerful model for developing serverless apps where client-side code directly accesses the database. The SDKs let clients listen for updates to the data in real time. You can use real-time updates to build responsive apps that don't require server infrastructure. While it's very easy to get something up and running, it helps to understand the constraints in the systems that make up Firestore so that your serverless app scales and performs well when traffic increases.
+Firestore and the Firebase mobile and web SDKs provide a powerful model for developing serverless apps where client-side code directly accesses the database. The SDKs let clients listen for updates to the data in real time. You can use real-time updates to build responsive apps that don't require server infrastructure. While you can quickly get something up and running, it helps to understand the constraints in the systems that make up Firestore so that your serverless app scales and performs well when traffic increases.
 
 See the following sections for advice on scaling your app.
 
@@ -40,7 +40,7 @@ The Firebase SDKs take care of retrying operations and re-establishing broken co
 
 ### Choose between regional and multi-regional locations
 
-There are several trade-offs when choosing between regional and multi-regional locations. The main difference is how data is replicated. This drives the availability guarantees of your app. A multi-region instance gives stronger serving reliability and increases the durability of your data but the trade-off is cost.
+There are several trade-offs when choosing between regional and multi-regional locations. The main difference is how data is replicated. This drives the availability characteristics of your app. A multi-region instance gives stronger serving reliability and increases the durability of your data but the trade-off is cost.
 
 ## Understand the real-time query system
 
@@ -74,12 +74,12 @@ The following sequence of events takes place when Client B connects a snapshot l
 5.  The database commits the document change to its storage system.
 6.  Transactionally, the system commits the same update to an internal changelog. The changelog establishes a strict ordering of changes as they happen.
 7.  The changelog in turn fans out the updated data to a pool of subscription handlers.
-8.  A **reverse query matcher** executes to see if the updated document matches any currently registered snapshot listeners. In this example, the document matches Client B's snapshot listener. As the name implies, you can think of the reverse query matcher as a normal database query but done in reverse. Instead of searching through documents to find those that match a query, it efficiently searches through queries to find those that match an incoming document. Upon finding a match, the system forwards the document in question to the snapshot listeners. Then the system evaluates the database's [Firebase Security Rules](https://docs.cloud.google.com/firestore/native/docs/security/get-started) to ensure that only authorized users receive the data.
+8.  A **reverse query matcher** executes to see if the updated document matches any registered snapshot listeners. In this example, the document matches Client B's snapshot listener. As the name implies, you can think of the reverse query matcher as a normal database query but done in reverse. Instead of searching through documents to find those that match a query, it efficiently searches through queries to find those that match an incoming document. Upon finding a match, the system forwards the document in question to the snapshot listeners. Then the system evaluates the database's [Firebase Security Rules](https://docs.cloud.google.com/firestore/native/docs/security/get-started) to ensure that only authorized users receive the data.
 9.  The system forwards the document update to the SDK on client B's device, and the `onSnapshot` callback fires. If local persistence is enabled, the SDK applies the update to the local cache as well.
 
 A key part of Firestore's scalability depends on the fan-out from the changelog to the subscription handlers and the frontend servers. The fan-out lets a single data change to propagate efficiently to serve millions of real-time queries and connected users. By running many replicas of all these components across multiple zones (or multiple regions in the case of a multi-region deployment), Firestore achieves high availability and scalability.
 
-It's worth noting that all read operations issued from mobile and web SDKs follow the model above. They perform a polling query followed by listen mode to maintain consistency guarantees. This also applies to real-time listeners, calls to retrieve a document, and [one-shot queries](https://docs.cloud.google.com/firestore/native/docs/query-data/get-data) . You can think of single document retrievals and one-shot queries as short-lived snapshot listeners that come with similar constraints around performance.
+It's worth noting that all read operations issued from mobile and web SDKs follow the preceding model. They perform a polling query followed by listen mode to maintain strong consistency. This also applies to real-time listeners, calls to retrieve a document, and [one-shot queries](https://docs.cloud.google.com/firestore/native/docs/query-data/get-data) . You can think of single document retrievals and one-shot queries as short-lived snapshot listeners that come with similar constraints around performance.
 
 ## Apply best practices for scaling real-time queries
 
@@ -101,9 +101,11 @@ Many apps have predictable organic growth, which Firestore can accommodate witho
 
 ### Understand how writes and reads interact
 
-You can think of the real-time query system as a pipeline connecting write operations with readers. Any time a document is created, updated, or deleted, the change propagates from the storage system to the currently registered listeners. Firestore's changelog structure guarantees strong consistency, which means that your app never receives notifications of updates that are out of order compared to when the database committed the data changes. This simplifies app development by removing edge cases around data consistency.
+You can think of the real-time query system as a pipeline connecting write operations with readers. Any time a document is created, updated, or deleted, the change propagates from the storage system to the registered listeners. Firestore's changelog structure provides strong consistency, which means that your app never receives notifications of updates that are out of order compared to when the database committed the data changes. This simplifies app development by removing edge cases around data consistency.
 
 This connected pipeline means that a write operation causing hotspots or lock contention can negatively affect read operations. When write operations fail or experience throttling, a read might stall waiting for consistent data from the changelog. If this happens in your app, you might see both slow write operations and correlated slow response times for queries. Avoiding hotspots is the key to steering clear of this problem.
+
+If your database only serves backend workloads using server client libraries, REST or gRPC APIs, or MongoDB-compatible drivers—and does not require snapshot listeners or mobile and web client SDK access—you can [disable real-time updates](https://docs.cloud.google.com/firestore/native/docs/manage-databases#update-realtime-updates) on the database. Disabling real-time updates eliminates real-time notification overhead during write commits, which improves write throughput and reduces tail latency.
 
 > **Key Point:** Writes and snapshot listeners are connected. A problem with write operations might cause slower response times.
 
@@ -117,7 +119,7 @@ Likewise, favor short, fast commit and write operations to keep latency low. Lar
 
 ### Use efficient listeners
 
-As the write rates for your database increase, Firestore splits the data processing across many servers. Firestore's sharding algorithm tries to co-locate data from the same collection or collection group onto the same changelog server. The system tries to maximize the possible write throughput while keeping the number of servers involved in the processing of a query as low as possible.
+As the write rates for your database increase, Firestore splits the data processing across many servers. Firestore's sharding algorithm tries to colocate data from the same collection or collection group onto the same changelog server. The system tries to maximize the possible write throughput while keeping the number of servers involved in the processing of a query as low as possible.
 
 However, certain patterns might still lead to suboptimal behavior for snapshot listeners. For example, if your app stores most of its data in one large collection, the listener might need to connect to many server to receive all data it needs. This remains true even if you apply a query filter. Connecting to many servers increases the risk of slower responses.
 

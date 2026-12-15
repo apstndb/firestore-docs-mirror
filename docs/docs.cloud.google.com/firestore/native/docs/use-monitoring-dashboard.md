@@ -82,7 +82,7 @@ Consider the following example where we create a latency alert policy. The alert
 
 You can implement the same latency alert policy using a Monitoring Query Language (MQL) query. For more examples of using MQL, see [Sample MQL queries](https://cloud.google.com/monitoring/mql/examples) .
 
-```
+```mql
       fetch consumed_api
       | metric 'serviceruntime.googleapis.com/api/request_latencies'
       | filter (resource.service == 'firestore.googleapis.com')

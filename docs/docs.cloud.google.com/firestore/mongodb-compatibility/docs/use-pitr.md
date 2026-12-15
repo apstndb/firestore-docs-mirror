@@ -69,7 +69,7 @@ To disable PITR, clear the **Enable point-in-time recovery** checkbox from the D
 
 Enable PITR during database creation with the [`gcloud firestore databases create`](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/create) and the `--enable-ptir` command as follows:
 
-```
+```bash
 gcloud firestore databases create\
   --location=LOCATION\
   --database=DATABASE_ID\
@@ -84,7 +84,7 @@ Replace the values as follows:
 
 You can disable PITR using the [`gcloud firestore databases update`](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/update) command as follows:
 
-```
+```bash
 gcloud firestore databases update\
   --database=DATABASE_ID\
   --no-enable-pitr
@@ -114,7 +114,7 @@ Replace the values as follows:
 
 Run the [gcloud firestore databases describe](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/describe) command as follows:
 
-```
+```bash
 gcloud firestore databases describe --database=DATABASE_ID
 ```
 
@@ -151,7 +151,7 @@ You can read PITR data using the snapshot session in various MongoDB client driv
 
 ### Java
 
-```
+```java
     var session =
         mongoClient.startSession(ClientSessionOptions.builder().snapshot(true).build());
   session.setSnapshotTimestamp(new BsonTimestamp(seconds, nanos));
@@ -210,7 +210,7 @@ You can clone an existing database at a selected timestamp into a new database:
 
 Use the [`gcloud firestore databases clone`](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/clone) command to clone a database:
 
-```
+```bash
 gcloud firestore databases clone \
 --source-database='SOURCE_DATABASE' \
 --snapshot-time='PITR_TIMESTAMP' \
@@ -227,7 +227,7 @@ Replace the following:
 
 Example:
 
-```
+```bash
 gcloud firestore databases clone \
 --source-database='projects/example-project/databases/(default)' \
 --snapshot-time='2025-06-01T10:20:00.00Z' \
@@ -238,7 +238,7 @@ If you want to bind to some tags while cloning a database, use the previous comm
 
 Example:
 
-```
+```bash
 gcloud firestore databases clone \
 --source-database='projects/example-project/databases/(default)' \
 --snapshot-time='2025-06-01T10:20:00.00Z' \
@@ -254,7 +254,7 @@ By default, the cloned database will have the same encryption configuration as t
 
 The following example shows how to configure CMEK encryption for the cloned database:
 
-```
+```bash
 gcloud firestore databases clone \
 --source-database='projects/example-project/databases/(default)' \
 --snapshot-time='2025-06-01T10:20:00.00Z' \
@@ -267,7 +267,7 @@ gcloud firestore databases clone \
 
 Use the `firebase firestore:databases:clone` command to clone a database:
 
-```
+```bash
 firebase firestore:databases:clone \
 'SOURCE_DATABASE' \
 'DESTINATION_DATABASE' \
@@ -290,7 +290,7 @@ By default, the cloned database will have the same encryption configuration as t
 
 The following example shows how to configure CMEK encryption for the cloned database:
 
-```
+```bash
 firebase firestore:databases:clone \
 'projects/example-project/databases/(default)' \
 'projects/example-project/databases/example-dest-db' \
@@ -310,7 +310,7 @@ The PITR export operation supports all filters, including export of all document
 
     Run the following command to export the database to your bucket.
 
-    ```
+    ```bash
     gcloud firestore export gs://BUCKET_NAME_PATH \
         --snapshot-time=PITR_TIMESTAMP \
         --collection-ids=COLLECTION_IDS

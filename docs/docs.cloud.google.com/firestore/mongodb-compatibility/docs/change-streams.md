@@ -105,7 +105,7 @@ Before you create a change stream cursor, you must explicitly [create a change s
 
 To create a new change stream cursor, use the `watch` method in the MongoDB drivers. To listen to all changes on a database, create a database-scoped change stream and call the `watch` method on the `db` object.
 
-```
+```javascript
 let cursor = db.watch()
 ```
 
@@ -113,20 +113,20 @@ To create a cursor scoped to a collection, you must first create a change stream
 
 > **Note:** You can apply a post-filter on `ns.coll` to a database level change stream to only match changes for a given collection. However, explicitly creating and reading Change Streams on the collection can be more cost efficient and performant.
 
-```
+```javascript
 let cursor = db.my_collection.watch()
 ```
 
 Now that you created a change stream cursor, you can begin streaming. For example, if you insert a document and call `tryNext` on the cursor, you see the change appear on the change stream.
 
-```
+```javascript
 let doc = db.my_collection.insertOne({value: "hello world"})
 console.log(cursor.tryNext())
 ```
 
 If you update and delete the document, then you see those changes appear on the change stream:
 
-```
+```javascript
 db.my_collection.updateOne({"_id": doc.insertedId}, {$set: {value: "hello world!"}})
 db.my_collection.deleteOne({"_id": doc.insertedId}})
 
@@ -141,7 +141,7 @@ console.log(cursor.tryNext())
 
 To resume a change stream, use the `resumeAfter` or `startAfter` options. To determine where in the change log to resume from `resumeAfter` and `startAfter` , use a resume token.
 
-```
+```javascript
 // Create a cursor and add one event to the change stream.
 let cursor = db.my_collection.watch();
 db.my_collection.insertOne({value: "hello world"});
@@ -162,7 +162,7 @@ console.log(newCursor.tryNext())
 
 To use `startAfter` :
 
-```
+```javascript
 // Start after the resume token.
 let startAfterCursor = db.my_collection.watch({startAfter: resumeToken})
 ```
@@ -175,7 +175,7 @@ Change Streams take advantage of the PITR window to provide a view of the docume
 
 To include the pre and post images in a change event, you must specify `fullDocumentBeforeChange` and `fullDocument` options in the change stream query.
 
-```
+```javascript
 let cursor = db.my_collection.watch({
   "fullDocument": "required",
   "fullDocumentBeforeChange": "required"
@@ -186,7 +186,7 @@ If the query attempts to read a document outside of the PITR retention window or
 
 As an alternative to throwing an error, you can use the `whenAvailable` value to return a `null` value if the images are no longer available.
 
-```
+```javascript
 let cursor = db.my_collection.watch({
   "fullDocument": "whenAvailable",
   "fullDocumentBeforeChange": "whenAvailable"
@@ -199,7 +199,7 @@ By default, update events contain an `updateDescription` field which is the delt
 
 This feature does not require PITR and performs a lookup for the document.
 
-```
+```javascript
 let cursor = db.my_collection.watch({
   "fullDocument": "updateLookup",
 })
@@ -211,7 +211,7 @@ To increase throughput, you can use the `firestoreWorkerConfig` option to split 
 
 For example, you can distribute a change stream across 3 workers like so:
 
-```
+```javascript
 let cursor1 = db.my_collection.aggregate([{
     "$changeStream": {
         "firestoreWorkerConfig": {numWorkers: 3, workerId: 0 }}
@@ -252,7 +252,7 @@ The following section describes differences in Change Streams between Firestore 
 
 Consider the following initial state of a document:
 
-```
+```javascript
 db.my_collection.insertOne({
   _id: 1,
   root: {
@@ -265,7 +265,7 @@ db.my_collection.insertOne({
 
 In this scenario, Firestore behavior matches MongoDB.
 
-```
+```javascript
 db.my_collection.updateOne(
   {_id: 1},
   {'$set': {"root.array.0.a": 100}}
@@ -283,7 +283,7 @@ In this scenario, the operation updates only the first array field but overwrite
 
 The Firestore update diff does not differentiate between these two scenarios and returns the same `updateDescription.updatedFields` for both:
 
-```
+```javascript
 db.my_collection.updateOne(
   {_id: 1},
   {'$set': {"root.array": [{a: 100}, {b: 2}, {c: 3}]}}

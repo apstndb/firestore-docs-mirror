@@ -112,7 +112,7 @@ To add [tags](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs
 
 Use the [`google_firestore_database`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/firestore_database) resource and set `database_edition` to `ENTERPRISE`
 
-```
+```terraform
 resource "google_firestore_database" "database" {
   name             = "DATABASE_ID"
   location_id      = "LOCATION"
@@ -192,9 +192,34 @@ Replace ` DATABASE_ID ` with a database ID.
 
 ## Update database configuration
 
-To update the configuration settings of a database, use the [`gcloud firestore databases update`](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/update) command.
+To update the configuration settings of a database, such as data access mode or delete protection, use the [`gcloud firestore databases update`](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/update) command.
 
-Use this command to change, enable, or disable delete protection.
+### Update data access mode
+
+### Enterprise edition
+
+To update the data access mode of an Enterprise edition database, use the `gcloud firestore databases update` command with the data access mode flags. Your database must have at least one data access mode enabled.
+
+```bash
+gcloud firestore databases update --database=DATABASE_ID \
+        DATA_ACCESS_MODE_FLAGS
+```
+
+Replace the following:
+
+- ` DATABASE_ID ` : a database ID.
+- ` DATA_ACCESS_MODE_FLAGS ` : enable one or more APIs using the following data access mode flags:
+  - For the Firestore API:
+    - `--enable-firestore-data-access`
+
+      You must enable the Firestore API before you can [enable real-time updates](https://docs.cloud.google.com/firestore/native/docs/manage-databases#update-realtime-updates) . This can be done in the same command by adding the `--enable-realtime-updates` flag.
+
+    - `--no-enable-firestore-data-access`
+
+      You must [disable real-time updates](https://docs.cloud.google.com/firestore/native/docs/manage-databases#update-realtime-updates) before you can disable the Firestore API. This can be done in the same command by adding the `--no-enable-realtime-updates` flag.
+  - For the MongoDB compatibility API:
+    - `--enable-mongodb-compatible-data-access`
+    - `--no-enable-mongodb-compatible-data-access`
 
 ### Update the delete protection setting
 
@@ -282,7 +307,7 @@ You can clone an existing database at a selected timestamp into a new database:
 
 Use the [`gcloud firestore databases clone`](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/clone) command to clone a database:
 
-```
+```bash
 gcloud firestore databases clone \
 --source-database='SOURCE_DATABASE' \
 --snapshot-time='PITR_TIMESTAMP' \
@@ -299,7 +324,7 @@ Replace the following:
 
 Example:
 
-```
+```bash
 gcloud firestore databases clone \
 --source-database='projects/example-project/databases/example-source-db' \
 --snapshot-time='2025-06-01T10:20:00.00Z' \
@@ -310,7 +335,7 @@ If you want to bind to some tags while cloning a database, use the previous comm
 
 Example:
 
-```
+```bash
 gcloud firestore databases clone \
 --source-database='projects/example-project/databases/(default)' \
 --snapshot-time='2025-06-01T10:20:00.00Z' \
@@ -326,7 +351,7 @@ By default, the cloned database will have the same encryption configuration as t
 
 The following example shows how to configure CMEK encryption for the cloned database:
 
-```
+```bash
 gcloud firestore databases clone \
 --source-database='projects/example-project/databases/example-source-db' \
 --snapshot-time='2025-06-01T10:20:00.00Z' \

@@ -97,7 +97,7 @@ The v9 Rules Unit Testing library is always aware of the emulators and never tou
 
 You import the library using v9 modular import statements. For example:
 
-```
+```javascript
 import {
   assertFails,
   assertSucceeds,

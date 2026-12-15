@@ -18,7 +18,7 @@ The generated documents will contain all the fields from the previous stage alon
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .select(field("soldBooks").add(field("unsoldBooks")).as("totalBooks"))
@@ -27,7 +27,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("books")
   .select([Field("soldBooks").add(Field("unsoldBooks")).as("totalBooks")])
@@ -36,7 +36,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .select(Expression.add(field("soldBooks"), field("unsoldBooks")).alias("totalBooks"))
@@ -45,7 +45,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .select(Expression.add(field("soldBooks"), field("unsoldBooks")).alias("totalBooks"))
@@ -54,7 +54,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -67,7 +67,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -79,7 +79,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Select(firestore.Fields(
@@ -96,7 +96,7 @@ Assigning an expression an alias that is already in the documents from the previ
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection("/users")
   .addFields(field('age').abs().as('age'))
@@ -110,7 +110,7 @@ Nested fields (e.g. those with `.` syntax) can be updated as part of this stage.
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection("/users")
   .addFields(field('address.city').toLower().as('address.city'))

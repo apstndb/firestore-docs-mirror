@@ -18,19 +18,19 @@ EXAMPLES
 
 To delete a Firestore database test.
 
-```
+```bash
 gcloud firestore databases delete --database=test
 ```
 
 To delete the Firestore (default) database.
 
-```
+```bash
 gcloud firestore databases delete --database=(default)
 ```
 
 To delete a Firestore database test providing etag.
 
-```
+```bash
 gcloud firestore databases delete --database=test --etag=etag
 ```
 
@@ -54,10 +54,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore databases delete
 ```
 
-```
+```bash
 gcloud beta firestore databases delete
 ```

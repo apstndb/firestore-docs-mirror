@@ -22,13 +22,13 @@ EXAMPLES
 
 To delete the completed operation with id `exampleId` , run:
 
-```
+```bash
 gcloud datastore operations delete exampleId
 ```
 
 or
 
-```
+```bash
 gcloud datastore operations delete projects/your-project-id/operations/exampleId
 ```
 
@@ -37,13 +37,13 @@ POSITIONAL ARGUMENTS
 `NAME`  
 The unique name of the Operation to delete, formatted as either the full or relative resource path:
 
-```
+```bash
 projects/my-app-id/operations/foo
 ```
 
 or:
 
-```
+```bash
 foo
 ```
 
@@ -57,10 +57,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha datastore operations delete
 ```
 
-```
+```bash
 gcloud beta datastore operations delete
 ```

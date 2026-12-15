@@ -26,7 +26,7 @@ You can perform a geospatial query using the `$near` operator, which calculates 
 
 In the following example, the `$near` operator is used to calculate the distance between the geo point `(-122.084, 37.4221)` and the geo points located in the `location` field of all documents in `myCollection.` The documents are returned and ordered by nearest to farthest distance between the two points.
 
-```
+```bash
   db.myCollection.find({
     location: {
       $near: {
@@ -42,7 +42,7 @@ In the following example, the `$near` operator is used to calculate the distance
 
 You can also use the optional `$maxDistance` and `$minDistance` fields to control the distance in meters from the point of your query. The following example shows a query where returned documents must be at least 500 meters and at most 2000 meters from the point `(-122.084, 37.4221)` :
 
-```
+```bash
   db.myCollection.find({
     location: {
       $near: {
@@ -59,7 +59,7 @@ You can also use the optional `$maxDistance` and `$minDistance` fields to contro
 
 If your index is partitioned, then you can filter based on the partition by including the partition in an "and" equality filter within your query. For example, if you had a `region` partition and wanted to filter your query results by the `midwest` region, you could do the following:
 
-```
+```bash
   db.myCollection.find( { $and: [
     { location:
       { $near: {

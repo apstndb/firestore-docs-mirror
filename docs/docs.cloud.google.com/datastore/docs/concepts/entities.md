@@ -1172,7 +1172,7 @@ The following example demonstrate a property transform. This operation increment
 
 ### REST
 
-```
+```restructuredtext
 POST https://datastore.googleapis.com/v1/projects/{projectId}:commit
 {
   "mode": "NON_TRANSACTIONAL",
@@ -1212,7 +1212,7 @@ The following example sets a property value to the time at which the server proc
 
 ### REST
 
-```
+```restructuredtext
 POST https://datastore.googleapis.com/v1/projects/{projectId}:commit
 {
   "mode": "NON_TRANSACTIONAL",
@@ -1244,7 +1244,7 @@ The following example appends array elements if they are missing.
 
 ### REST
 
-```
+```restructuredtext
 POST https://datastore.googleapis.com/v1/projects/{projectId}:commit
 {
   "mode": "NON_TRANSACTIONAL",
@@ -1292,7 +1292,7 @@ For example, starting with the following entity:
 
 ### REST
 
-```
+```restructuredtext
 entity: {
   "key" : {
     "path": [
@@ -1350,7 +1350,7 @@ The result is the following:
 
 ### REST
 
-```
+```restructuredtext
 entity: {
   "key" : {
     "path": [

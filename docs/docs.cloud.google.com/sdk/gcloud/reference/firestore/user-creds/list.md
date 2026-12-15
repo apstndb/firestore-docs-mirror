@@ -18,7 +18,7 @@ EXAMPLES
 
 To list all user creds under database testdb.
 
-```
+```bash
 gcloud firestore user-creds list --database='testdb'
 ```
 
@@ -29,7 +29,7 @@ The database to operate on.
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore user-creds list --database='foo'
 ```
 
@@ -60,10 +60,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore user-creds list
 ```
 
-```
+```bash
 gcloud beta firestore user-creds list
 ```

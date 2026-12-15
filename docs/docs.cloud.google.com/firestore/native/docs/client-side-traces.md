@@ -77,7 +77,7 @@ The following code configures the client library to export spans with a 10% samp
 
 ##### Java (Admin)
 
-```
+```java
 Resource resource = Resource
   .getDefault().merge(Resource.builder().put(SERVICE_NAME, "My App").build());
 
@@ -115,7 +115,7 @@ Firestore firestore = FirestoreOptions
 
 ##### Node.js (Admin)
 
-```
+```javascript
 import { trace } from "@opentelemetry/api";
 import {GrpcInstrumentation} from '@opentelemetry/instrumentation-grpc';
 
@@ -172,7 +172,7 @@ If your observability service provider supports OTLP ingestion, you can use thei
 
 ##### Java (Admin)
 
-```
+```java
 // TraceExporter needed for this use case
 import com.google.cloud.opentelemetry.trace.TraceExporter;
 
@@ -207,7 +207,7 @@ Firestore firestore = FirestoreOptions
 
 ##### Node.js (Admin)
 
-```
+```javascript
 import { trace } from "@opentelemetry/api";
 import {GrpcInstrumentation} from '@opentelemetry/instrumentation-grpc';
 import { TraceExporter } from "@google-cloud/opentelemetry-cloud-trace-exporter";
@@ -299,7 +299,7 @@ java                                                                       \
 
 To set up zero-code instrumentation, [follow the OpenTelemetry instructions for JavaScript instrumentation](https://opentelemetry.io/docs/zero-code/js/) . The following example code snippet enables instrumentation and sends traces to an OpenTelemetry collector:
 
-```
+```javascript
 npm install @opentelemetry/api
 npm install @opentelemetry/auto-instrumentations-node
 

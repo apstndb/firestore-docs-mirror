@@ -20,7 +20,7 @@ Use the `count()` aggregation to return the total number of indexed entities tha
 
 ##### Java
 
-```
+```java
 import static com.google.cloud.datastore.aggregation.Aggregation.count;
 
 import com.google.cloud.datastore.AggregationQuery;
@@ -95,7 +95,7 @@ public class CountAggregationOnKind {
 
 ##### Python
 
-```
+```python
 task1 = datastore.Entity(client.key("Task", "task1"))
 task2 = datastore.Entity(client.key("Task", "task2"))
 
@@ -111,7 +111,7 @@ for aggregation_results in query_result:
 
 ##### Go
 
-```
+```go
 aggregationCountQuery := datastore.NewQuery("Task").
   NewAggregationQuery().
   WithCount("total_tasks")
@@ -143,7 +143,7 @@ The `count()` aggregation takes into account any filters on the query and any `l
 
 ##### Java
 
-```
+```java
 import static com.google.cloud.datastore.aggregation.Aggregation.count;
 
 import com.google.cloud.datastore.AggregationQuery;
@@ -217,7 +217,7 @@ public class CountAggregationWithPropertyFilter {
 
 ##### Python
 
-```
+```python
 task1 = datastore.Entity(client.key("Task", "task1"))
 task2 = datastore.Entity(client.key("Task", "task2"))
 task3 = datastore.Entity(client.key("Task", "task3"))
@@ -253,7 +253,7 @@ for aggregation_results in remaining_query_result:
 
 ##### Go
 
-```
+```go
 aggregationCountQuery := datastore.NewQuery("Task").
   FilterField("done", "=", true).
   NewAggregationQuery().
@@ -288,7 +288,7 @@ This example shows how to count up to a certain value. You can use this to, for 
 
 ##### Java
 
-```
+```java
 import static com.google.cloud.datastore.aggregation.Aggregation.count;
 
 import com.google.cloud.datastore.AggregationQuery;
@@ -337,7 +337,7 @@ public class CountAggregationWithLimit {
 
 ##### Python
 
-```
+```python
 task1 = datastore.Entity(client.key("Task", "task1"))
 task2 = datastore.Entity(client.key("Task", "task2"))
 task3 = datastore.Entity(client.key("Task", "task3"))
@@ -354,7 +354,7 @@ for aggregation_results in query_result:
 
 ##### Go
 
-```
+```go
 aggregationCountQuery := datastore.NewQuery("Task").
   Limit(2).
   NewAggregationQuery().
@@ -391,7 +391,7 @@ Use the `sum()` aggregation to return the total sum of numeric values that match
 
 ##### Java
 
-```
+```java
 import static com.google.cloud.datastore.aggregation.Aggregation.sum;
 
 import com.google.cloud.datastore.AggregationQuery;
@@ -451,7 +451,7 @@ public class SumAggregationOnKind {
 
 ##### Python
 
-```
+```python
 # Set up sample entities
 # Use incomplete key to auto-generate ID
 task1 = datastore.Entity(client.key("Task"))
@@ -476,7 +476,7 @@ for aggregation_results in query_result:
 
 ##### Go
 
-```
+```go
 aggregationSumQuery := datastore.NewQuery("Task").
   NewAggregationQuery().
   WithSum("hours", "total_hours")
@@ -512,7 +512,7 @@ The `sum()` aggregation takes into account any filters on the query and any `lim
 
 ##### Java
 
-```
+```java
 import static com.google.cloud.datastore.aggregation.Aggregation.sum;
 
 import com.google.cloud.datastore.AggregationQuery;
@@ -570,7 +570,7 @@ public class SumAggregationWithPropertyFilter {
 
 ##### Python
 
-```
+```python
 # Set up sample entities
 # Use incomplete key to auto-generate ID
 task1 = datastore.Entity(client.key("Task"))
@@ -614,7 +614,7 @@ This query requires an index such as:
 
 ##### Go
 
-```
+```go
 aggregationSumQuery := datastore.NewQuery("Task").
   FilterField("done", "=", false).
   FilterField("tag", "=", "house").
@@ -658,7 +658,7 @@ Use the `avg()` aggregation to return the average of numeric values that match a
 
 ##### Java
 
-```
+```java
 import static com.google.cloud.datastore.aggregation.Aggregation.avg;
 
 import com.google.cloud.datastore.AggregationQuery;
@@ -719,7 +719,7 @@ public class AvgAggregationOnKind {
 
 ##### Python
 
-```
+```python
 # Set up sample entities
 # Use incomplete key to auto-generate ID
 task1 = datastore.Entity(client.key("Task"))
@@ -744,7 +744,7 @@ for aggregation_results in query_result:
 
 ##### Go
 
-```
+```go
 aggregationAvgQuery := datastore.NewQuery("Task").
   NewAggregationQuery().
   WithAvg("hours", "avg_hours")
@@ -780,7 +780,7 @@ The `avg()` aggregation takes into account any filters on the query and any `lim
 
 ##### Java
 
-```
+```java
 import static com.google.cloud.datastore.aggregation.Aggregation.avg;
 
 import com.google.cloud.datastore.AggregationQuery;
@@ -838,7 +838,7 @@ public class AvgAggregationWithPropertyFilter {
 
 ##### Python
 
-```
+```python
 # Set up sample entities
 # Use incomplete key to auto-generate ID
 task1 = datastore.Entity(client.key("Task"))
@@ -882,7 +882,7 @@ This query requires an index such as:
 
 ##### Go
 
-```
+```go
 aggregationAvgQuery := datastore.NewQuery("Task").
   FilterField("done", "=", false).
   FilterField("tag", "=", "house").
@@ -928,7 +928,7 @@ The following example performs multiple aggregations in a single aggregation que
 
 ##### Java
 
-```
+```java
 import static com.google.cloud.datastore.aggregation.Aggregation.avg;
 import static com.google.cloud.datastore.aggregation.Aggregation.count;
 import static com.google.cloud.datastore.aggregation.Aggregation.sum;
@@ -987,7 +987,7 @@ public class MultipleAggregationsInStructuredQuery {
 
 ##### Python
 
-```
+```python
 # Set up sample entities
 # Use incomplete key to auto-generate ID
 task1 = datastore.Entity(client.key("Task"))
@@ -1025,7 +1025,7 @@ for aggregation_results in query_result:
 
 ##### Go
 
-```
+```go
 aggregationQuery := datastore.NewQuery("Task").
   NewAggregationQuery().
   WithCount("total_tasks").

@@ -43,7 +43,7 @@ Returns `TRUE` if `value` is not the absent value.
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("books")
   .select(field("rating").exists().as("hasRating"))
@@ -54,7 +54,7 @@ const result = await db.pipeline()
 
 **Example:**
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .select(field("rating").exists().as("hasRating"))
@@ -63,7 +63,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("books")
   .select([Field("rating").exists().as("hasRating")])
@@ -74,7 +74,7 @@ let result = try await db.pipeline()
 
 **Example:**
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .select(field("rating").exists().alias("hasRating"))
@@ -85,7 +85,7 @@ val result = db.pipeline()
 
 **Example:**
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .select(field("rating").exists().alias("hasRating"))
@@ -94,7 +94,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -107,7 +107,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -119,7 +119,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Select(firestore.Fields(

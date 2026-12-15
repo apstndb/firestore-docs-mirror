@@ -79,13 +79,13 @@ To create a TTL index, follow these steps:
 
 Include the `expireAfterSeconds` index option when calling [`createIndex()`](https://www.mongodb.com/docs/manual/reference/method/db.collection.createIndex/) method:
 
-```
+```bash
 db.COLLECTION_NAME.createIndex({"TTL_FIELD": 1, "expireAfterSeconds": EXPIRATION_OFFSET_SECONDS})
 ```
 
 For example:
 
-```
+```bash
 db.restaurants.createIndex({"ts": 1, "expireAfterSeconds": 3600})
 ```
 
@@ -155,7 +155,7 @@ To view TTL indexes, follow these steps:
 
 Use the [`listIndexes()`](https://www.mongodb.com/docs/manual/reference/method/db.collection.listIndexes/) method to view TTL indexes. For example:
 
-```
+```bash
 db.restaurants.listIndexes()
 ```
 
@@ -211,13 +211,13 @@ Use the [`dropIndex()`](https://www.mongodb.com/docs/manual/reference/method/db.
 
 **Drop a TTL index using index name**
 
-```
+```bash
 db.restaurants.dropIndex("ts_1")
 ```
 
 **Drop a TTL index using index definition**
 
-```
+```bash
 db.restaurants.dropIndex({"ts": 1})
 ```
 

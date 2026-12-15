@@ -37,7 +37,7 @@ Write throughput increases linearly with the number of shards, so a distributed 
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // counters/${ID}
 struct Counter {
   let numShards: Int
@@ -61,7 +61,7 @@ struct Shard {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // counters/${ID}
 @interface FIRCounter : NSObject
 @property (nonatomic, readonly) NSInteger shardCount;
@@ -95,7 +95,7 @@ struct Shard {
 
 ### Kotlin Android
 
-```
+```kotlin
 // counters/${ID}
 data class Counter(var numShards: Int)
 
@@ -105,7 +105,7 @@ data class Shard(var count: Int)
 
 ### Java Android
 
-```
+```java
 // counters/${ID}
 public class Counter {
     int numShards;
@@ -127,7 +127,7 @@ public class Shard {
 
 ### Python
 
-```
+```python
 import random
 
 from google.cloud import firestore
@@ -160,7 +160,7 @@ class Counter:
 
 ### Python (Async)
 
-```
+```python
 import random
 
 from google.cloud import firestore
@@ -197,7 +197,7 @@ Not applicable, see the counter increment snippet below.
 
 ### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -243,7 +243,7 @@ The following code initializes a distributed counter:
 
 ### Web
 
-```
+```javascript
 function createCounter(ref, num_shards) {
     var batch = db.batch();
 
@@ -265,7 +265,7 @@ function createCounter(ref, num_shards) {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 func createCounter(ref: DocumentReference, numShards: Int) async {
   do {
     try await ref.setData(["numShards": numShards])
@@ -282,7 +282,7 @@ func createCounter(ref: DocumentReference, numShards: Int) async {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 - (void)createCounterAtReference:(FIRDocumentReference *)reference
                       shardCount:(NSInteger)shardCount {
   [reference setData:@{ @"numShards": @(shardCount) } completion:^(NSError * _Nullable error) {
@@ -297,7 +297,7 @@ func createCounter(ref: DocumentReference, numShards: Int) async {
 
 ### Kotlin Android
 
-```
+```kotlin
 fun createCounter(ref: DocumentReference, numShards: Int): Task<Void> {
     // Initialize the counter document, then initialize each shard.
     return ref.set(Counter(numShards))
@@ -324,7 +324,7 @@ fun createCounter(ref: DocumentReference, numShards: Int): Task<Void> {
 
 ### Java Android
 
-```
+```java
 public Task<Void> createCounter(final DocumentReference ref, final int numShards) {
     // Initialize the counter document, then initialize each shard.
     return ref.set(new Counter(numShards))
@@ -354,7 +354,7 @@ public Task<Void> createCounter(final DocumentReference ref, final int numShards
 
 ### Python
 
-```
+```python
 def init_counter(self, doc_ref):
     """
     Create a given number of shards as
@@ -370,7 +370,7 @@ def init_counter(self, doc_ref):
 
 ### Python (Async)
 
-```
+```python
 async def init_counter(self, doc_ref):
     """
     Create a given number of shards as
@@ -390,7 +390,7 @@ Not applicable, see the counter increment snippet below.
 
 ### Go
 
-```
+```go
 // initCounter creates a given number of shards as
 // subcollection of specified document.
 func (c *Counter) initCounter(ctx context.Context, docRef *firestore.DocumentRef) error {
@@ -442,7 +442,7 @@ private static async Task CreateCounterAsync(DocumentReference docRef, int numOf
 
 ### Ruby
 
-```
+```ruby
 # project_id = "Your Google Cloud Project ID"
 # num_shards = "Number of shards for distributed counter"
 # collection_path = "shards"
@@ -465,7 +465,7 @@ To increment the counter, choose a random shard and increment the count:
 
 ### Web
 
-```
+```javascript
 function incrementCounter(ref, num_shards) {
     // Select a shard of the counter at random
     const shard_id = Math.floor(Math.random() * num_shards).toString();
@@ -480,7 +480,7 @@ function incrementCounter(ref, num_shards) {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 func incrementCounter(ref: DocumentReference, numShards: Int) {
   // Select a shard of the counter at random
   let shardId = Int(arc4random_uniform(UInt32(numShards)))
@@ -496,7 +496,7 @@ func incrementCounter(ref: DocumentReference, numShards: Int) {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 - (void)incrementCounterAtReference:(FIRDocumentReference *)reference
                          shardCount:(NSInteger)shardCount {
   // Select a shard of the counter at random
@@ -513,7 +513,7 @@ func incrementCounter(ref: DocumentReference, numShards: Int) {
 
 ### Kotlin Android
 
-```
+```kotlin
 fun incrementCounter(ref: DocumentReference, numShards: Int): Task<Void> {
     val shardId = Math.floor(Math.random() * numShards).toInt()
     val shardRef = ref.collection("shards").document(shardId.toString())
@@ -524,7 +524,7 @@ fun incrementCounter(ref: DocumentReference, numShards: Int): Task<Void> {
 
 ### Java Android
 
-```
+```java
 public Task<Void> incrementCounter(final DocumentReference ref, final int numShards) {
     int shardId = (int) Math.floor(Math.random() * numShards);
     DocumentReference shardRef = ref.collection("shards").document(String.valueOf(shardId));
@@ -535,7 +535,7 @@ public Task<Void> incrementCounter(final DocumentReference ref, final int numSha
 
 ### Python
 
-```
+```python
 def increment_counter(self, doc_ref):
     """Increment a randomly picked shard."""
     doc_id = random.randint(0, self._num_shards - 1)
@@ -546,7 +546,7 @@ def increment_counter(self, doc_ref):
 
 ### Python (Async)
 
-```
+```python
 async def increment_counter(self, doc_ref):
     """Increment a randomly picked shard."""
     doc_id = random.randint(0, self._num_shards - 1)
@@ -557,7 +557,7 @@ async def increment_counter(self, doc_ref):
 
 ### Node.js
 
-```
+```javascript
 function incrementCounter(docRef, numShards) {
   const shardId = Math.floor(Math.random() * numShards);
   const shardRef = docRef.collection('shards').doc(shardId.toString());
@@ -567,7 +567,7 @@ function incrementCounter(docRef, numShards) {
 
 ### Go
 
-```
+```go
 // incrementCounter increments a randomly picked shard.
 func (c *Counter) incrementCounter(ctx context.Context, docRef *firestore.DocumentRef) (*firestore.WriteResult, error) {
     docID := strconv.Itoa(rand.Intn(c.numShards))
@@ -617,7 +617,7 @@ private static async Task IncrementCounterAsync(DocumentReference docRef, int nu
 
 ### Ruby
 
-```
+```ruby
 # project_id = "Your Google Cloud Project ID"
 # num_shards = "Number of shards for distributed counter"
 # collection_path = "shards"
@@ -640,7 +640,7 @@ To get the total count, query for all shards and sum their `count` fields:
 
 ### Web
 
-```
+```javascript
 function getCount(ref) {
     // Sum the count of each shard in the subcollection
     return ref.collection('shards').get().then((snapshot) => {
@@ -658,7 +658,7 @@ function getCount(ref) {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 func getCount(ref: DocumentReference) async {
   do {
     let querySnapshot = try await ref.collection("shards").getDocuments()
@@ -679,7 +679,7 @@ func getCount(ref: DocumentReference) async {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 - (void)getCountWithReference:(FIRDocumentReference *)reference {
   [[reference collectionWithPath:@"shards"]
       getDocumentsWithCompletion:^(FIRQuerySnapshot *snapshot,
@@ -702,7 +702,7 @@ func getCount(ref: DocumentReference) async {
 
 ### Kotlin Android
 
-```
+```kotlin
 fun getCount(ref: DocumentReference): Task<Int> {
     // Sum the count of each shard in the subcollection
     return ref.collection("shards").get()
@@ -719,7 +719,7 @@ fun getCount(ref: DocumentReference): Task<Int> {
 
 ### Java Android
 
-```
+```java
 public Task<Integer> getCount(final DocumentReference ref) {
     // Sum the count of each shard in the subcollection
     return ref.collection("shards").get()
@@ -739,7 +739,7 @@ public Task<Integer> getCount(final DocumentReference ref) {
 
 ### Python
 
-```
+```python
 def get_count(self, doc_ref):
     """Return a total count across all shards."""
     total = 0
@@ -751,7 +751,7 @@ def get_count(self, doc_ref):
 
 ### Python (Async)
 
-```
+```python
 async def get_count(self, doc_ref):
     """Return a total count across all shards."""
     total = 0
@@ -763,7 +763,7 @@ async def get_count(self, doc_ref):
 
 ### Node.js
 
-```
+```javascript
 async function getCount(docRef) {
   const querySnapshot = await docRef.collection('shards').get();
   const documents = querySnapshot.docs;
@@ -778,7 +778,7 @@ async function getCount(docRef) {
 
 ### Go
 
-```
+```go
 // getCount returns a total count across all shards.
 func (c *Counter) getCount(ctx context.Context, docRef *firestore.DocumentRef) (int64, error) {
     var total int64
@@ -830,7 +830,7 @@ private static async Task<int> GetCountAsync(DocumentReference docRef)
 
 ### Ruby
 
-```
+```ruby
 # project_id = "Your Google Cloud Project ID"
 # collection_path = "shards"
 

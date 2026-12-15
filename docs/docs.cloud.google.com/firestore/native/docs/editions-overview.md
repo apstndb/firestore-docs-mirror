@@ -53,7 +53,7 @@ The following table summarizes the features available for each edition:
 <td>Document Size Limits</td>
 <td><ul>
 <li>16 MiB with MongoDB compatibility</li>
-<li>1 MiB with Firestore in Native mode</li>
+<li>16 MiB with Firestore in Native mode</li>
 </ul></td>
 <td>1 MiB</td>
 </tr>
@@ -108,8 +108,10 @@ The following table summarizes the features available for each edition:
 <li>Scheduled backups</li>
 <li>Point-in-time recovery</li>
 </ul></td>
-<td>Scheduled backups
-Point-in-time recovery</td>
+<td><ul>
+<li>Scheduled backups</li>
+<li>Point-in-time recovery</li>
+</ul></td>
 </tr>
 <tr class="odd">
 <td>Encryption</td>
@@ -150,10 +152,15 @@ Firestore supports the following data access modes to read and write data:
 
 ### Data access modes that each edition supports
 
-Available data access modes depend on the edition of the database. You must select a data access mode when you create the database. You can't change this mode.
+Available data access modes depend on the edition of the database.
 
-- **Firestore Enterprise edition** : supports the MongoDB compatibility APIs or the Firestore in Native mode API.
-- **Firestore Standard edition** : supports the Firestore Native API or the Datastore API.
+- **Firestore Enterprise edition** : supports the MongoDB compatibility API and the Firestore in Native mode API.
+
+  You must select one or both data access modes when you create an Enterprise edition database. You can [update the data access mode](https://docs.cloud.google.com/firestore/native/docs/manage-databases#update-data-access-mode) after database creation.
+
+- **Firestore Standard edition** : supports the Firestore in Native mode API or the Datastore API.
+
+  You can select either the Firestore in Native mode API or the Datastore API but not both. You can update the data access mode only if the database is empty.
 
 ## Maximize performance
 
@@ -175,7 +182,7 @@ You can create both Firestore Enterprise edition and Standard edition databases 
 
 ## Migrate data between editions
 
-To try the advanced query engine and other Enterprise edition features, create a new Enterprise edition database. Firestore data is compatible with both edition. To migrate data between editions, see [Migrate from Standard edition to Enterprise edition](https://docs.cloud.google.com/firestore/native/docs/migrate-standard-to-enterprise) .
+To try the advanced query engine and other Enterprise edition features, create a new Enterprise edition database. Firestore data is compatible with both editions. To migrate data between editions, see [Migrate from Standard edition to Enterprise edition](https://docs.cloud.google.com/firestore/native/docs/migrate-standard-to-enterprise) .
 
 ## What's next
 

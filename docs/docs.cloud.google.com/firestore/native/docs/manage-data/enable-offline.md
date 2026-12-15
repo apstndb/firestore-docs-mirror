@@ -58,7 +58,7 @@ initializeFirestore(app,
 
 ### Web version 8
 
-```
+```javascript
 firebase.firestore().enablePersistence()
   .catch((err) => {
       if (err.code == 'failed-precondition') {
@@ -78,7 +78,7 @@ firebase.firestore().enablePersistence()
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let settings = FirestoreSettings()
 
 // Use memory-only cache
@@ -100,7 +100,7 @@ db.settings = settings
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRFirestoreSettings *settings = [[FIRFirestoreSettings alloc] init];
 
 // Use memory-only cache
@@ -122,7 +122,7 @@ db.settings = settings;
 
 ##### Kotlin Android
 
-```
+```kotlin
 val settings = firestoreSettings {
     // Use memory cache
     setLocalCacheSettings(memoryCacheSettings {})
@@ -134,7 +134,7 @@ db.firestoreSettings = settings
 
 ##### Java Android
 
-```
+```java
 FirebaseFirestoreSettings settings = 
 new FirebaseFirestoreSettings.Builder(db.getFirestoreSettings())
     // Use memory-only cache
@@ -148,7 +148,7 @@ db.setFirestoreSettings(settings);
 
 ### Dart
 
-```
+```dart
 // Apple and Android
 db.settings = const Settings(persistenceEnabled: true);
 
@@ -163,7 +163,7 @@ When persistence is enabled, Firestore caches every document received from the b
 
 ### Web version 9
 
-```
+```javascript
 import { initializeFirestore, CACHE_SIZE_UNLIMITED } from "firebase/firestore";
 
 const firestoreDb = initializeFirestore(app, {
@@ -175,7 +175,7 @@ const firestoreDb = initializeFirestore(app, {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 firebase.firestore().settings({
     cacheSizeBytes: firebase.firestore.CACHE_SIZE_UNLIMITED
 });
@@ -185,7 +185,7 @@ firebase.firestore().settings({
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // The default cache size threshold is 100 MB. Configure "cacheSizeBytes"
 // for a different threshold (minimum 1 MB) or set to "FirestoreCacheSizeUnlimited"
 // to disable clean-up.
@@ -199,7 +199,7 @@ Firestore.firestore().settings = settings
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // The default cache size threshold is 100 MB. Configure "cacheSizeBytes"
 // for a different threshold (minimum 1 MB) or set to "kFIRFirestoreCacheSizeUnlimited"
 // to disable clean-up.
@@ -212,7 +212,7 @@ settings.cacheSettings =
 
 ##### Kotlin Android
 
-```
+```kotlin
 // The default cache size threshold is 100 MB. Configure "setCacheSizeBytes"
 // for a different threshold (minimum 1 MB) or set to "CACHE_SIZE_UNLIMITED"
 // to disable clean-up.
@@ -224,7 +224,7 @@ db.firestoreSettings = settings
 
 ##### Java Android
 
-```
+```java
 // The default cache size threshold is 100 MB. Configure "setCacheSizeBytes"
 // for a different threshold (minimum 1 MB) or set to "CACHE_SIZE_UNLIMITED"
 // to disable clean-up.
@@ -236,7 +236,7 @@ db.setFirestoreSettings(settings);
 
 ### Dart
 
-```
+```dart
 db.settings = const Settings(
   persistenceEnabled: true,
   cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
@@ -253,7 +253,7 @@ By default, no event is raised if *only* the `SnapshotMetadata` changed. If you 
 
 ### Web version 9
 
-```
+```javascript
 import { collection, onSnapshot, where, query } from "firebase/firestore"; 
 
 const q = query(collection(db, "cities"), where("state", "==", "CA"));
@@ -273,7 +273,7 @@ onSnapshot(q, { includeMetadataChanges: true }, (snapshot) => {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 db.collection("cities").where("state", "==", "CA")
   .onSnapshot({ includeMetadataChanges: true }, (snapshot) => {
       snapshot.docChanges().forEach((change) => {
@@ -291,7 +291,7 @@ db.collection("cities").where("state", "==", "CA")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Listen to metadata updates to receive a server snapshot even if
 // the data is the same as the cached data.
 db.collection("cities").whereField("state", isEqualTo: "CA")
@@ -316,7 +316,7 @@ db.collection("cities").whereField("state", isEqualTo: "CA")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Listen to metadata updates to receive a server snapshot even if
 // the data is the same as the cached data.
 [[[db collectionWithPath:@"cities"] queryWhereField:@"state" isEqualTo:@"CA"]
@@ -339,7 +339,7 @@ db.collection("cities").whereField("state", isEqualTo: "CA")
 
 ##### Kotlin Android
 
-```
+```java
 db.collection("cities").whereEqualTo("state", "CA")
     .addSnapshotListener(MetadataChanges.INCLUDE) { querySnapshot, e ->
         if (e != null) {
@@ -364,7 +364,7 @@ db.collection("cities").whereEqualTo("state", "CA")
 
 ##### Java Android
 
-```
+```java
 db.collection("cities").whereEqualTo("state", "CA")
         .addSnapshotListener(MetadataChanges.INCLUDE, new EventListener<QuerySnapshot>() {
             @Override
@@ -391,7 +391,7 @@ db.collection("cities").whereEqualTo("state", "CA")
 
 ### Dart
 
-```
+```dart
 db
     .collection("cities")
     .where("state", isEqualTo: "CA")
@@ -428,7 +428,7 @@ Automatic indexing is disabled by default. Your app must enable automatic indexi
 
 ##### Swift
 
-```
+```swift
 if let indexManager = Firestore.firestore().persistentCacheIndexManager {
   // Indexing is disabled by default
   indexManager.enableIndexAutoCreation()
@@ -439,7 +439,7 @@ if let indexManager = Firestore.firestore().persistentCacheIndexManager {
 
 ##### Objective-C
 
-```
+```objective-c
 PersistentCacheIndexManager *indexManager = [FIRFirestore firestore].persistentCacheIndexManager;
 if (indexManager) {
   // Indexing is disabled by default
@@ -449,7 +449,7 @@ if (indexManager) {
 
 ##### Kotlin Android
 
-```
+```kotlin
 // return type: PersistentCacheManager?
 
 Firebase.firestore.persistentCacheIndexManager?.apply {
@@ -460,7 +460,7 @@ Firebase.firestore.persistentCacheIndexManager?.apply {
 
 ##### Java Android
 
-```
+```java
 // return type: @Nullable PersistentCacheIndexManager
 PersistentCacheIndexManager indexManager = FirebaseFirestore.getInstance().getPersistentCacheIndexManager();
 if (indexManager != null) {
@@ -482,7 +482,7 @@ You can use the method below to disable network access for your Firestore client
 
 ### Web version 9
 
-```
+```javascript
 import { disableNetwork } from "firebase/firestore"; 
 
 await disableNetwork(db);
@@ -495,7 +495,7 @@ console.log("Network disabled!");
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 firebase.firestore().disableNetwork()
     .then(() => {
         // Do offline actions
@@ -507,7 +507,7 @@ firebase.firestore().disableNetwork()
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 Firestore.firestore().disableNetwork { (error) in
   // Do offline things
   // ...
@@ -518,7 +518,7 @@ Firestore.firestore().disableNetwork { (error) in
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[FIRFirestore firestore] disableNetworkWithCompletion:^(NSError *_Nullable error) {
   // Do offline actions
   // ...
@@ -527,7 +527,7 @@ Firestore.firestore().disableNetwork { (error) in
 
 ##### Kotlin Android
 
-```
+```kotlin
 db.disableNetwork().addOnCompleteListener {
     // Do offline things
     // ...
@@ -536,7 +536,7 @@ db.disableNetwork().addOnCompleteListener {
 
 ##### Java Android
 
-```
+```java
 db.disableNetwork()
         .addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
@@ -549,7 +549,7 @@ db.disableNetwork()
 
 ### Dart
 
-```
+```dart
 db.disableNetwork().then((_) {
   // Do offline things
 });
@@ -559,7 +559,7 @@ Use the following method to re-enable network access:
 
 ### Web version 9
 
-```
+```javascript
 import { enableNetwork } from "firebase/firestore"; 
 
 await enableNetwork(db);
@@ -571,7 +571,7 @@ await enableNetwork(db);
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 firebase.firestore().enableNetwork()
     .then(() => {
         // Do online actions
@@ -583,7 +583,7 @@ firebase.firestore().enableNetwork()
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 Firestore.firestore().enableNetwork { (error) in
   // Do online things
   // ...
@@ -594,7 +594,7 @@ Firestore.firestore().enableNetwork { (error) in
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[FIRFirestore firestore] enableNetworkWithCompletion:^(NSError *_Nullable error) {
   // Do online actions
   // ...
@@ -603,7 +603,7 @@ Firestore.firestore().enableNetwork { (error) in
 
 ##### Kotlin Android
 
-```
+```kotlin
 db.enableNetwork().addOnCompleteListener {
     // Do online things
     // ...
@@ -612,7 +612,7 @@ db.enableNetwork().addOnCompleteListener {
 
 ##### Java Android
 
-```
+```java
 db.enableNetwork()
         .addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
@@ -625,7 +625,7 @@ db.enableNetwork()
 
 ### Dart
 
-```
+```dart
 db.enableNetwork().then((_) {
   // Back online
 });

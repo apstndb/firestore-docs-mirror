@@ -152,7 +152,7 @@ You can also use parentheses and the logical operators `AND` and `OR` for comple
 
 You can directly enter search queries for specific Firestore assets into the search field. The format of the query string is as follows:
 
-```
+```bash
 type="projects/dataplex-types/locations/global/entryTypes/QUERY_STRING"
 ```
 

@@ -223,7 +223,7 @@ end
 
 ### GQL
 
-```
+```sql
 SELECT __key__ FROM __namespace__
 WHERE __key__ >= KEY(__namespace__, 'namespace-a')
   AND __key__ <  KEY(__namespace__, 'namespace-b')
@@ -358,7 +358,7 @@ end
 
 ### GQL
 
-```
+```sql
 SELECT __key__ FROM __kind__
 ```
 
@@ -558,7 +558,7 @@ end
 
 ### GQL
 
-```
+```sql
 SELECT __key__ FROM __property__
 ```
 
@@ -760,7 +760,7 @@ end
 
 ### GQL
 
-```
+```sql
 SELECT * FROM __property__
 WHERE __key__ HAS ANCESTOR KEY(__kind__, 'Task')
 ```
@@ -907,7 +907,7 @@ end
 
 ### GQL
 
-```
+```sql
 SELECT __key__ FROM __property__
 WHERE __key__ >= KEY(__kind__, 'Task', __property__, 'priority')
 ```

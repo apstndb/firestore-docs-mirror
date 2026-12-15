@@ -22,20 +22,20 @@ EXAMPLES
 
 To import all collection groups from `mybucket/my/path` , run:
 
-```
+```bash
 gcloud firestore import gs://mybucket/my/path
 ```
 
 To import a specific set of collections groups asynchronously, run:
 
-```
+```bash
 gcloud firestore import gs://mybucket/my/path --collection-ids='specific collection group1','specific
  collection group2' --async
 ```
 
 To import all collection groups from certain namespace, run:
 
-```
+```bash
 gcloud firestore import gs://mybucket/my/path --namespace-ids='specific namespace id'
 ```
 
@@ -56,7 +56,7 @@ List specifying which collection groups will be included in the operation. When 
 
 For example, to operate on only the `customers` and `orders` collections groups:
 
-```
+```bash
 gcloud firestore import --collection-ids='customers','orders'
 ```
 
@@ -65,7 +65,7 @@ The database to operate on. The default value is `(default)` .
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore import --database='foo'
 ```
 
@@ -76,7 +76,7 @@ This is only supported for Datastore Mode databases.
 
 For example, to operate on only the `customers` and `orders` namespaces:
 
-```
+```bash
 gcloud firestore import --namespaces-ids='customers','orders'
 ```
 
@@ -90,10 +90,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore import
 ```
 
-```
+```bash
 gcloud beta firestore import
 ```

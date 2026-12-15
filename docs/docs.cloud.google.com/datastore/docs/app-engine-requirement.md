@@ -22,7 +22,7 @@ If you disable your App Engine app, you also disable access to the Datastore mod
 
 You can check the App Engine unlink state using the REST API:
 
-```
+```bash
 curl  --header "Authorization: Bearer $(gcloud auth print-access-token)" \
 --header "Content-type: application/json" \
 "https://firestore.googleapis.com/v1/projects/PROJECT_ID/databases/(default)"
@@ -77,13 +77,13 @@ First, ensure that the [Firestore API](https://docs.cloud.google.com/datastore/d
 
 Next, import the existing Datastore mode database into your Terraform state:
 
-```
+```bash
 terraform import google_firestore_database.database "(default)"
 ```
 
 Next, run:
 
-```
+```bash
 terraform plan
 ```
 
@@ -99,7 +99,7 @@ then inspect your Terraform configuration file to see if there were any mistakes
 
 Once you are satisfied with the Terraform plan output, run:
 
-```
+```bash
 terraform apply
 ```
 
@@ -109,7 +109,7 @@ If you have an existing `google_app_engine_application` resource in your Terrafo
 
 Afterwards, once again run:
 
-```
+```bash
 terraform plan
 ```
 
@@ -124,7 +124,7 @@ Terraform will perform the following actions:
 
 Once you are satisfied with the plan output, run
 
-```
+```bash
 terraform apply
 ```
 

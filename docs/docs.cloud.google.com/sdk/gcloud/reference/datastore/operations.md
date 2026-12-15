@@ -44,10 +44,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha datastore operations
 ```
 
-```
+```bash
 gcloud beta datastore operations
 ```

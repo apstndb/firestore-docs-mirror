@@ -39,7 +39,7 @@ firestore.pipeline().collection('restaurants')
 
 ##### iOS
 
-```
+```swift
 firestore.pipeline().collection("restaurants")
     .search(
         query: Field("location")
@@ -50,7 +50,7 @@ firestore.pipeline().collection("restaurants")
 
 ##### Android
 
-```
+```java
 firestore.pipeline()
         .collection("restaurants")
         .search(new SearchOptions()
@@ -61,7 +61,7 @@ firestore.pipeline()
 
 ##### Node.js
 
-```
+```javascript
 firestore.pipeline().collection('restaurants')
   .search({
     query: field('location')

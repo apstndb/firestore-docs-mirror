@@ -75,7 +75,7 @@ Every document in Firestore is uniquely identified by its location within the da
 
 ### Web version 9
 
-```
+```javascript
 import { doc } from "firebase/firestore";
 
 const alovelaceDocumentRef = doc(db, 'users', 'alovelace');
@@ -85,7 +85,7 @@ const alovelaceDocumentRef = doc(db, 'users', 'alovelace');
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var alovelaceDocumentRef = db.collection('users').doc('alovelace');
 ```
 
@@ -93,7 +93,7 @@ var alovelaceDocumentRef = db.collection('users').doc('alovelace');
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let alovelaceDocumentRef = db.collection("users").document("alovelace")
 ```
 
@@ -101,64 +101,64 @@ let alovelaceDocumentRef = db.collection("users").document("alovelace")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRDocumentReference *alovelaceDocumentRef =
     [[self.db collectionWithPath:@"users"] documentWithPath:@"alovelace"];
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 val alovelaceDocumentRef = db.collection("users").document("alovelace")
 ```
 
 ##### Java Android
 
-```
+```java
 DocumentReference alovelaceDocumentRef = db.collection("users").document("alovelace");
 ```
 
 ### Dart
 
-```
+```dart
 final alovelaceDocumentRef = db.collection("users").doc("alovelace");
 ```
 
 ##### Java
 
-```
+```java
 // Reference to a document with id "alovelace" in the collection "users"
 DocumentReference document = db.collection("users").document("alovelace");
 ```
 
 ##### Python
 
-```
+```python
 a_lovelace_ref = db.collection("users").document("alovelace")
 ```
 
 ##### Python (Async)
 
-```
+```python
 a_lovelace_ref = db.collection("users").document("alovelace")
 ```
 
 ##### C++
 
-```
+```c++
 DocumentReference alovelace_document_reference =
     db->Collection("users").Document("alovelace");
 ```
 
 ##### Node.js
 
-```
+```javascript
 const alovelaceDocumentRef = db.collection('users').doc('alovelace');
 ```
 
 ##### Go
 
-```
+```go
 import (
     "cloud.google.com/go/firestore"
 )
@@ -183,7 +183,7 @@ $document = $db->collection('samples/php/users')->document('alovelace');
 
 ##### Unity
 
-```
+```c#
 DocumentReference documentRef = db.Collection("users").Document("alovelace");
 ```
 
@@ -199,7 +199,7 @@ DocumentReference documentRef = db.Collection("users").Document("alovelace");
 
 ##### Ruby
 
-```
+```ruby
 document_ref = firestore.col("users").doc("alovelace")
 ```
 
@@ -209,7 +209,7 @@ You can also create references to *collections* :
 
 ### Web version 9
 
-```
+```javascript
 import { collection } from "firebase/firestore";
 
 const usersCollectionRef = collection(db, 'users');
@@ -219,7 +219,7 @@ const usersCollectionRef = collection(db, 'users');
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var usersCollectionRef = db.collection('users');
 ```
 
@@ -227,7 +227,7 @@ var usersCollectionRef = db.collection('users');
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let usersCollectionRef = db.collection("users")
 ```
 
@@ -235,62 +235,62 @@ let usersCollectionRef = db.collection("users")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRCollectionReference *usersCollectionRef = [self.db collectionWithPath:@"users"];
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 val usersCollectionRef = db.collection("users")
 ```
 
 ##### Java Android
 
-```
+```java
 CollectionReference usersCollectionRef = db.collection("users");
 ```
 
 ### Dart
 
-```
+```dart
 final usersCollectionRef = db.collection("users");
 ```
 
 ##### Java
 
-```
+```java
 // Reference to the collection "users"
 CollectionReference collection = db.collection("users");
 ```
 
 ##### Python
 
-```
+```python
 users_ref = db.collection("users")
 ```
 
 ##### Python (Async)
 
-```
+```python
 users_ref = db.collection("users")
 ```
 
 ##### C++
 
-```
+```c++
 CollectionReference users_collection_reference = db->Collection("users");
 ```
 
 ##### Node.js
 
-```
+```javascript
 const usersCollectionRef = db.collection('users');
 ```
 
 ##### Go
 
-```
+```go
 import (
     "cloud.google.com/go/firestore"
 )
@@ -314,7 +314,7 @@ $collection = $db->collection('samples/php/users');
 
 ##### Unity
 
-```
+```c#
 CollectionReference collectionRef = db.Collection("users");
 ```
 
@@ -330,7 +330,7 @@ CollectionReference collectionRef = db.Collection("users");
 
 ##### Ruby
 
-```
+```ruby
 collection_ref = firestore.col "users"
 ```
 
@@ -340,7 +340,7 @@ For convenience, you can also create references by specifying the path to a docu
 
 ### Web version 9
 
-```
+```javascript
 import { doc } from "firebase/firestore"; 
 
 const alovelaceDocumentRef = doc(db, 'users/alovelace');
@@ -350,7 +350,7 @@ const alovelaceDocumentRef = doc(db, 'users/alovelace');
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var alovelaceDocumentRef = db.doc('users/alovelace');
 ```
 
@@ -358,7 +358,7 @@ var alovelaceDocumentRef = db.doc('users/alovelace');
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let aLovelaceDocumentReference = db.document("users/alovelace")
 ```
 
@@ -366,63 +366,63 @@ let aLovelaceDocumentReference = db.document("users/alovelace")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRDocumentReference *aLovelaceDocumentReference =
     [self.db documentWithPath:@"users/alovelace"];
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 val alovelaceDocumentRef = db.document("users/alovelace")
 ```
 
 ##### Java Android
 
-```
+```java
 DocumentReference alovelaceDocumentRef = db.document("users/alovelace");
 ```
 
 ### Dart
 
-```
+```dart
 final aLovelaceDocRef = db.doc("users/alovelace");
 ```
 
 ##### Java
 
-```
+```java
 // Reference to a document with id "alovelace" in the collection "users"
 DocumentReference document = db.document("users/alovelace");
 ```
 
 ##### Python
 
-```
+```python
 a_lovelace_ref = db.document("users/alovelace")
 ```
 
 ##### Python (Async)
 
-```
+```python
 a_lovelace_ref = db.document("users/alovelace")
 ```
 
 ##### C++
 
-```
+```c++
 DocumentReference alovelace_document = db->Document("users/alovelace");
 ```
 
 ##### Node.js
 
-```
+```javascript
 const alovelaceDocumentRef = db.doc('users/alovelace');
 ```
 
 ##### Go
 
-```
+```go
 import (
     "cloud.google.com/go/firestore"
 )
@@ -447,7 +447,7 @@ $document = $db->document('users/alovelace');
 
 ##### Unity
 
-```
+```c#
 DocumentReference documentRef = db.Document("users/alovelace");
 ```
 
@@ -463,7 +463,7 @@ DocumentReference documentRef = db.Document("users/alovelace");
 
 ##### Ruby
 
-```
+```ruby
 document_path_ref = firestore.doc "users/alovelace"
 ```
 
@@ -518,7 +518,7 @@ In this example, you would create a reference to a message in the subcollection 
 
 ### Web version 9
 
-```
+```javascript
 import { doc } from "firebase/firestore"; 
 
 const messageRef = doc(db, "rooms", "roomA", "messages", "message1");
@@ -528,7 +528,7 @@ const messageRef = doc(db, "rooms", "roomA", "messages", "message1");
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var messageRef = db.collection('rooms').doc('roomA')
                 .collection('messages').doc('message1');
 ```
@@ -537,7 +537,7 @@ var messageRef = db.collection('rooms').doc('roomA')
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let messageRef = db
   .collection("rooms").document("roomA")
   .collection("messages").document("message1")
@@ -547,7 +547,7 @@ let messageRef = db
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRDocumentReference *messageRef =
     [[[[self.db collectionWithPath:@"rooms"] documentWithPath:@"roomA"]
     collectionWithPath:@"messages"] documentWithPath:@"message1"];
@@ -555,7 +555,7 @@ FIRDocumentReference *messageRef =
 
 ##### Kotlin Android
 
-```
+```kotlin
 val messageRef = db
     .collection("rooms").document("roomA")
     .collection("messages").document("message1")
@@ -563,7 +563,7 @@ val messageRef = db
 
 ##### Java Android
 
-```
+```java
 DocumentReference messageRef = db
         .collection("rooms").document("roomA")
         .collection("messages").document("message1");
@@ -571,7 +571,7 @@ DocumentReference messageRef = db
 
 ### Dart
 
-```
+```dart
 final messageRef = db
     .collection("rooms")
     .doc("roomA")
@@ -581,7 +581,7 @@ final messageRef = db
 
 ##### Java
 
-```
+```java
 // Reference to a document in subcollection "messages"
 DocumentReference document =
     db.collection("rooms").document("roomA").collection("messages").document("message1");
@@ -589,21 +589,21 @@ DocumentReference document =
 
 ##### Python
 
-```
+```python
 room_a_ref = db.collection("rooms").document("roomA")
 message_ref = room_a_ref.collection("messages").document("message1")
 ```
 
 ##### Python (Async)
 
-```
+```python
 room_a_ref = db.collection("rooms").document("roomA")
 message_ref = room_a_ref.collection("messages").document("message1")
 ```
 
 ##### C++
 
-```
+```c++
 DocumentReference message_reference = db->Collection("rooms")
     .Document("roomA")
     .Collection("messages")
@@ -612,14 +612,14 @@ DocumentReference message_reference = db->Collection("rooms")
 
 ##### Node.js
 
-```
+```javascript
 const messageRef = db.collection('rooms').doc('roomA')
   .collection('messages').doc('message1');
 ```
 
 ##### Go
 
-```
+```go
 import (
     "cloud.google.com/go/firestore"
 )
@@ -648,7 +648,7 @@ $document = $db
 
 ##### Unity
 
-```
+```c#
 DocumentReference documentRef = db
     .Collection("Rooms").Document("RoomA")
     .Collection("Messages").Document("Message1");
@@ -668,7 +668,7 @@ DocumentReference documentRef = db
 
 ##### Ruby
 
-```
+```ruby
 message_ref = firestore.col("rooms").doc("roomA").col("messages").doc("message1")
 ```
 

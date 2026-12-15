@@ -16,7 +16,7 @@ Skips the first `N` input documents.
 
 ##### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection("cities")
   .offset(10)
@@ -25,7 +25,7 @@ const results = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const results = await execute(db.pipeline()
   .collection("cities")
   .offset(10));
@@ -33,7 +33,7 @@ const results = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let results = try await db.pipeline()
   .collection("cities")
   .offset(10)
@@ -42,7 +42,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val results = db.pipeline()
     .collection("cities")
     .offset(10)
@@ -51,7 +51,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results = db.pipeline()
         .collection("cities")
         .offset(10)
@@ -60,20 +60,20 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 results = client.pipeline().collection("cities").offset(10).execute()
 ```
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot results =
     firestore.pipeline().collection("cities").offset(10).execute().get();
 ```
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().Collection("cities").Offset(10).Execute(ctx)
 ```
 

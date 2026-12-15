@@ -50,7 +50,7 @@ The default for Standard edition is `PESSIMISTIC` . The default for Enterprise e
 
 Run the [`gcloud firestore databases describe`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/describe) command to view your database's server-side concurrency mode:
 
-```
+```bash
 gcloud firestore databases describe \
   --project=PROJECT_ID \
   --database=DATABASE_ID
@@ -60,7 +60,7 @@ gcloud firestore databases describe \
 
 Run the [`gcloud firestore databases update`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update) command to change your database's server-side concurrency mode:
 
-```
+```bash
 gcloud firestore databases update \
   --project=PROJECT_ID \
   --database=DATABASE_ID \

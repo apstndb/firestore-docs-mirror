@@ -37,7 +37,7 @@ Follow the steps below to create a Cloud Function that initiates data exports an
 
 8.  Enter the following code for `main.py` :
 
-    ```
+    ```python
     # Copyright 2021 Google LLC All Rights Reserved.
     #
     # Licensed under the Apache License, Version 2.0 (the "License");

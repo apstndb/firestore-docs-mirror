@@ -18,7 +18,7 @@ EXAMPLES
 
 To reset password for user creds 'test-user-creds-id' under database testdb.
 
-```
+```bash
 gcloud firestore user-creds reset-password test-user-creds-id --database='testdb'
 ```
 
@@ -29,7 +29,7 @@ The user creds to operate on.
 
 For example, to operate on user creds `creds-name-1` :
 
-```
+```bash
 gcloud firestore user-creds reset-password creds-name-1
 ```
 
@@ -40,7 +40,7 @@ The database to operate on.
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore user-creds reset-password --database='foo'
 ```
 
@@ -54,10 +54,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore user-creds reset-password
 ```
 
-```
+```bash
 gcloud beta firestore user-creds reset-password
 ```

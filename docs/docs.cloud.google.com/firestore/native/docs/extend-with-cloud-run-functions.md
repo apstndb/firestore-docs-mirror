@@ -60,13 +60,13 @@ Note that by default, [Cloud Build permissions include permissions to upload and
 
 1.  Make note of the [Compute Engine default service account](https://docs.cloud.google.com/iam/docs/service-account-types#default) as you will attach it to an Eventarc trigger to represent the identity of the trigger for testing purposes. This service account is automatically created after enabling or using a Google Cloud service that uses Compute Engine, and with the following email format:
 
-    ```
+    ```bash
     PROJECT_NUMBER-compute@developer.gserviceaccount.com
     ```
 
     Replace `PROJECT_NUMBER` with your Google Cloud project number. You can find your project number on the [Welcome](https://console.cloud.google.com/welcome) page of the Google Cloud console or by running the following command:
 
-    ```
+    ```bash
     gcloud projects describe PROJECT_ID --format='value(projectNumber)'
     ```
 
@@ -82,7 +82,7 @@ Note that by default, [Cloud Build permissions include permissions to upload and
 
 2.  By default, Cloud Run services are only callable by Project Owners, Project Editors, and Cloud Run Admins and Invokers. You can [control access on a per-service basis](https://docs.cloud.google.com/run/docs/securing/managing-access#control-service-or-job-access) ; however, for testing purposes, grant the [Cloud Run Invoker role](https://docs.cloud.google.com/iam/docs/roles-permissions/run#run.invoker) ( `run.invoker` ) on the Google Cloud project to the Compute Engine service account. This grants the role on all Cloud Run services and jobs in a project.
 
-    ```
+    ```bash
     gcloud projects add-iam-policy-binding PROJECT_ID \
         --member=serviceAccount:PROJECT_NUMBER-compute@developer.gserviceaccount.com \
         --role=roles/run.invoker
@@ -94,7 +94,7 @@ Note that by default, [Cloud Build permissions include permissions to upload and
 
 3.  Grant the [Eventarc Event Receiver role](https://docs.cloud.google.com/iam/docs/roles-permissions/eventarc#eventarc.eventReceiver) ( `roles/eventarc.eventReceiver` ) on the project to the Compute Engine default service account so that the Eventarc trigger can receive events from event providers.
 
-    ```
+    ```bash
     gcloud projects add-iam-policy-binding PROJECT_ID \
         --member=serviceAccount:PROJECT_NUMBER-compute@developer.gserviceaccount.com \
         --role=roles/eventarc.eventReceiver
@@ -104,7 +104,7 @@ Note that by default, [Cloud Build permissions include permissions to upload and
 
 - If you enabled the Cloud Pub/Sub service agent on or before April 8, 2021, to support authenticated Pub/Sub push requests, grant the [Service Account Token Creator role](https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.serviceAccountTokenCreator) ( `roles/iam.serviceAccountTokenCreator` ) to the service agent. Otherwise, this role is granted by default:
 
-  ```
+  ```bash
   gcloud projects add-iam-policy-binding PROJECT_ID \
       --member=serviceAccount:service-PROJECT_NUMBER@gcp-sa-pubsub.iam.gserviceaccount.com \
       --role=roles/iam.serviceAccountTokenCreator
@@ -207,7 +207,7 @@ Each event includes [data attributes](https://docs.cloud.google.com/eventarc/doc
 
 ##### Java
 
-```
+```java
 logger.info("Function triggered by event on: " + event.getSource());
 logger.info("Event type: " + event.getType());
 logger.info("Event time " + event.getTime());
@@ -222,7 +222,7 @@ logger.info("Auth information: " + event.getExtension("authtype"));
 
 ##### Node.js
 
-```
+```javascript
 console.log(`Function triggered by event on: ${cloudEvent.source}`);
 console.log(`Event type: ${cloudEvent.type}`);
 console.log(`Event time: ${cloudEvent.time}`);
@@ -237,7 +237,7 @@ console.log(`Auth information: ${cloudEvent.authtype}`);
 
 ##### Python
 
-```
+```python
 print(f"Function triggered by change to: {cloud_event['source']}")
 print(f"Event type: {cloud_event['type']}")
 print(f"Event time: {cloud_event['time']}")
@@ -254,7 +254,7 @@ print(f"Auth information: {cloud_event['authtype']}")
 
 This trigger invokes your service with an event similar to:
 
-```
+```json
 {
     "oldValue": { // Update and Delete operations only
         A Document object containing a pre-operation document snapshot

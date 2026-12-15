@@ -18,7 +18,7 @@ EXAMPLES
 
 To enable user creds 'test-user-creds-id' under database testdb.
 
-```
+```bash
 gcloud firestore user-creds enable test-user-creds-id --database='testdb'
 ```
 
@@ -29,7 +29,7 @@ The user creds to operate on.
 
 For example, to operate on user creds `creds-name-1` :
 
-```
+```bash
 gcloud firestore user-creds enable creds-name-1
 ```
 
@@ -40,7 +40,7 @@ The database to operate on.
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore user-creds enable --database='foo'
 ```
 
@@ -54,10 +54,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore user-creds enable
 ```
 
-```
+```bash
 gcloud beta firestore user-creds enable
 ```

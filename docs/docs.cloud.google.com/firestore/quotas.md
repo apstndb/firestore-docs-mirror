@@ -137,7 +137,7 @@ A simple field name is one where all of the following are true:
 <li>Contains only the characters <code>a-z</code> , <code>A-Z</code> , <code>0-9</code> , and underscore ( <code>_</code> )</li>
 <li>Does not start with <code>0-9</code></li>
 </ul>
-A quoted field name starts and ends with the backtick character ( <code>`</code> ). For example, <code>foo.`x&amp;y`</code> refers to the <code>x&amp;y</code> field nested under the <code>foo</code> field. To construct a field name with the backtick character, escape the backtick character with the backslash character ( <code>\</code> ). For convenience, you can avoid quoted field names by passing the field path as a FieldPath object ( <a href="https://firebase.google.com/docs/reference/js/firestore_.fieldpath">for example, see JavaScript FieldPath</a> ).</td>
+A quoted field name starts and ends with the backtick character ( <code>`</code> ). For example, <code>foo.`x&amp;y`</code> refers to the <code>x&amp;y</code> field nested under the <code>foo</code> field. To construct a field name with the backtick character, escape the backtick character with the backslash character (\). For convenience, you can avoid quoted field names by passing the field path as a FieldPath object ( <a href="https://firebase.google.com/docs/reference/js/firestore_.fieldpath">for example, see JavaScript FieldPath</a> ).</td>
 </tr>
 <tr class="odd">
 <td>Maximum size of a field path</td>
@@ -210,7 +210,7 @@ A quoted field name starts and ends with the backtick character ( <code>`</code>
 </tr>
 <tr class="odd">
 <td>Maximum size for a document</td>
-<td>1 MiB (1,048,576 bytes)</td>
+<td>16 MiB (16,777,216 bytes)</td>
 </tr>
 <tr class="even">
 <td>Constraints on field names</td>
@@ -234,7 +234,7 @@ A simple field name is one where all of the following are true:
 <li>Contains only the characters <code>a-z</code> , <code>A-Z</code> , <code>0-9</code> , and underscore ( <code>_</code> )</li>
 <li>Does not start with <code>0-9</code></li>
 </ul>
-A quoted field name starts and ends with the backtick character ( <code>`</code> ). For example, <code>foo.`x&amp;y`</code> refers to the <code>x&amp;y</code> field nested under the <code>foo</code> field. To construct a field name with the backtick character, escape the backtick character with the backslash character ( <code>\</code> ). For convenience, you can avoid quoted field names by passing the field path as a FieldPath object ( <a href="https://firebase.google.com/docs/reference/js/firestore_.fieldpath">for example, see JavaScript FieldPath</a> ).</td>
+A quoted field name starts and ends with the backtick character ( <code>`</code> ). For example, <code>foo.`x&amp;y`</code> refers to the <code>x&amp;y</code> field nested under the <code>foo</code> field. To construct a field name with the backtick character, escape the backtick character with the backslash character (\). For convenience, you can avoid quoted field names by passing the field path as a FieldPath object ( <a href="https://firebase.google.com/docs/reference/js/firestore_.fieldpath">for example, see JavaScript FieldPath</a> ).</td>
 </tr>
 <tr class="odd">
 <td>Maximum size of a field path</td>
@@ -242,7 +242,7 @@ A quoted field name starts and ends with the backtick character ( <code>`</code>
 </tr>
 <tr class="even">
 <td>Maximum size of a field value</td>
-<td>1 MiB - 89 bytes (1,048,487 bytes)</td>
+<td>16 MiB - 89 bytes (16,777,127 bytes)</td>
 </tr>
 <tr class="odd">
 <td>Maximum depth of fields in a map or array</td>
@@ -268,7 +268,7 @@ A quoted field name starts and ends with the backtick character ( <code>`</code>
 
 | Limit                                                                                                                          | Details                                            |
 |--------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------|
-| Maximum API request size                                                                                                       | 10 MiB                                             |
+| Maximum API request size                                                                                                       | 18 MiB                                             |
 | The memory limit for a query                                                                                                   | 128 MiB                                            |
 | Time limit for a transaction                                                                                                   | 270 seconds, with a 60-second idle expiration time |
 | Maximum number of field transformations that can be performed on a single document in a `Commit` operation or in a transaction | 500                                                |
@@ -277,7 +277,8 @@ A quoted field name starts and ends with the backtick character ( <code>`</code>
 
 | Limit                                                                                                                          | Details                                            |
 |--------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------|
-| Maximum API request size                                                                                                       | 10 MiB                                             |
+| Maximum API request size                                                                                                       | 18 MiB                                             |
+| The memory limit for a query                                                                                                   | 128 MiB                                            |
 | Time limit for a transaction                                                                                                   | 270 seconds, with a 60-second idle expiration time |
 | Maximum number of field transformations that can be performed on a single document in a `Commit` operation or in a transaction | 500                                                |
 

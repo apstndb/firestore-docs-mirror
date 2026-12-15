@@ -16,7 +16,7 @@ Returns all the documents within a database across different collections and nes
 
 ### Web
 
-```
+```javascript
 // Count all documents in the database
 const results = await execute(db.pipeline()
   .database()
@@ -26,7 +26,7 @@ const results = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 // Count all documents in the database
 let results = try await db.pipeline()
   .database()
@@ -36,7 +36,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Count all documents in the database
 val results = db.pipeline()
     .database()
@@ -46,7 +46,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 // Count all documents in the database
 Task<Pipeline.Snapshot> results = db.pipeline()
     .database()
@@ -56,7 +56,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Count
 
 # Count all documents in the database
@@ -65,7 +65,7 @@ results = client.pipeline().database().aggregate(Count().as_("total")).execute()
 
 ##### Java
 
-```
+```java
 // Count all documents in the database
 Pipeline.Snapshot results =
     firestore.pipeline().database().aggregate(countAll().as("total")).execute().get();
@@ -73,7 +73,7 @@ Pipeline.Snapshot results =
 
 ##### Go
 
-```
+```go
 // Count all documents in the database
 snapshot := client.Pipeline().
     Database().
@@ -91,7 +91,7 @@ For example, for the following documents:
 
 ### Node.js
 
-```
+```javascript
 await db.collection("cities").doc("SF").set({name: "San Francsico", state: "California", population: 800000});
 await db.collection("states").doc("CA").set({name: "California", population: 39000000});
 await db.collection("countries").doc("USA").set({name: "United States of America", population: 340000000});
@@ -101,7 +101,7 @@ The `database(...)` stage can be used to retrieve all the documents in the datab
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .database()
   .sort(field("population").ascending())
@@ -110,7 +110,7 @@ const results = await db.pipeline()
 
 This query produces the following documents:
 
-```
+```javascript
   { name: "San Francsico", state: "California", population: 800000 }
   { name: "California", population: 39000000 }
   { name: "United States of America", population: 340000000 }

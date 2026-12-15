@@ -16,7 +16,7 @@ Returns all documents from a given collection. The collection can be nested.
 
 ### Web
 
-```
+```javascript
 const results = await execute(db.pipeline()
   .collection("users/bob/games")
   .sort(field("name").ascending())
@@ -25,7 +25,7 @@ const results = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let results = try await db.pipeline()
   .collection("users/bob/games")
   .sort([Field("name").ascending()])
@@ -34,7 +34,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val results = db.pipeline()
     .collection("users/bob/games")
     .sort(field("name").ascending())
@@ -43,7 +43,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results = db.pipeline()
     .collection("users/bob/games")
     .sort(field("name").ascending())
@@ -52,7 +52,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 results = (
@@ -65,7 +65,7 @@ results = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot results =
     firestore
         .pipeline()
@@ -77,7 +77,7 @@ Pipeline.Snapshot results =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("users/bob/games").
     Sort(firestore.Orders(firestore.Ascending(firestore.FieldOf("name")))).
@@ -94,7 +94,7 @@ For example, for the following documents:
 
 ### Node.js
 
-```
+```javascript
 await db.collection("cities").doc("SF").set({name: "San Francsico", state: "California"});
 await db.collection("cities").doc("NYC").set({name: "New York City", state: "New York"});
 await db.collection("cities").doc("CHI").set({name: "Chicago", state: "Illinois"});
@@ -105,7 +105,7 @@ The `collection` stage can be used to retrieve all cities in the `cities` collec
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection("/cities")
   .sort(field("name").ascending())
@@ -114,7 +114,7 @@ const results = await db.pipeline()
 
 This query produces the following documents:
 
-```
+```javascript
   { name: "Chicago", state: "Illinois" }
   { name: "New York City", state: "New York" }
   { name: "San Francisco", state: "California" }
@@ -128,7 +128,7 @@ For example, for the following documents:
 
 ### Node.js
 
-```
+```javascript
 await db.collection("cities/SF/departments").doc("building").set({name: "SF Building Deparment", employees: 750});
 await db.collection("cities/NY/departments").doc("building").set({name: "NY Building Deparment", employees: 1000});
 await db.collection("cities/CHI/departments").doc("building").set({name: "CHI Building Deparment", employees: 900});
@@ -139,7 +139,7 @@ For this example, we only want the departments of New York city.
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection("/cities/NY/departments")
   .sort(field("employees").ascending())
@@ -148,7 +148,7 @@ const results = await db.pipeline()
 
 This will return all departments under the full path `cities/NY/departments` .
 
-```
+```javascript
   { name: "NY Building Deparment", employees: 1000 }
   { name: "NY Finance Deparment", employees: 1200 }
 ```

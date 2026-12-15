@@ -145,7 +145,7 @@ Each event includes [data attributes](https://docs.cloud.google.com/eventarc/doc
 
 ##### Java
 
-```
+```java
 logger.info("Event time " + event.getTime());
 logger.info("Event project: " + event.getExtension("project"));
 logger.info("Event location: " + event.getExtension("location"));
@@ -241,7 +241,7 @@ The following examples demonstrate deployments with the Google Cloud CLI.
 
 Deploy a function for a database in the `us-west2` region:
 
-```
+```bash
 gcloud functions deploy gcfv2-trigger-datastore-node \
 --gen2 \
 --region=us-west2 \
@@ -256,7 +256,7 @@ gcloud functions deploy gcfv2-trigger-datastore-node \
 
 Deploy a function for a database in the `nam5` multi-region:
 
-```
+```bash
 gcloud functions deploy gcfv2-trigger-datastore-python \
 --gen2 \
 --region=us-central1 \

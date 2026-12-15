@@ -37,17 +37,17 @@ To create an index, complete the following steps:
 
 Use the [`createIndex()`](https://www.mongodb.com/docs/manual/reference/method/db.collection.createIndex/) method to create an index. For example:
 
-- ```
+- ```bash
   db.restaurants.createIndex({"cuisine" : 1})
   ```
 
-- ```
+- ```bash
   db.restaurants.createIndex({"cuisine" : 1}, {sparse: true})
   ```
 
 - Index creation with `db.runCommand()` is also supported with at most one index.
 
-  ```
+  ```bash
   db.runCommand({"createIndexes":"restaurant", "indexes": [{"key": {"cuisine":1}, "name": "cuisine_index"}]})
   ```
 
@@ -119,7 +119,7 @@ To create a unique index, add the `--unique` flag.
 
 Use the [`google_firestore_index`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/firestore_index) resource and set `api_scope` to `MONGODB_COMPATIBLE_API` and `query_scope` to `COLLECTION_GROUP` .
 
-```
+```terraform
 resource "google_firestore_index" "index" {
   database    = "DATABASE_ID"
   collection  = "COLLECTION"
@@ -156,7 +156,7 @@ To create a text index for your collection, complete the following steps:
 
 Use the [`createIndex()`](https://www.mongodb.com/docs/manual/reference/method/db.collection.createIndex/) method to create a text index. In the following example, when a document is written to the `cities` collection with the `country` , or `food` fields populated, these fields are indexed for searching purposes.
 
-```
+```bash
 db.cities.createIndex({"country": "text", "food": "text"})
 ```
 
@@ -164,7 +164,7 @@ A field must be a string or an array of strings to be indexed. Array indexes are
 
 You can also create indexes with `db.runCommand()` . You can have only one text index per collection, but you can create multiple indexes of different types in one `db.runCommand()` . The following example uses `db.runCommand()` to create a text index:
 
-```
+```bash
 db.runCommand({
   createIndexes: "cities",
   indexes: [
@@ -182,7 +182,7 @@ You can also optionally specify a default language, or a field path in your docu
 
 In the following example, `myLanguageField` is specified as the `language_override` . When a document in the `cities` collection contains a field named `myLanguageField` , the value of that field is used to determine the language for indexing the `country` field for that specific document. That value overrides the default language of `french` .
 
-```
+```bash
 db.cities.createIndex({"country": "text"}, {"default_language": "french", "language_override": "myLanguageField"})
 ```
 
@@ -304,7 +304,7 @@ You can also partition your index using a field so that you can filter queries b
 
 To create an index with a partition, configure the `firestoreOptions` field as follows:
 
-```
+```bash
 db.runCommand({
   createIndexes: "cities",
   indexes: [
@@ -387,13 +387,13 @@ To create a 2dsphere index for your collection, complete the following steps:
 
 Use the [`createIndex()`](https://www.mongodb.com/docs/manual/reference/method/db.collection.createIndex/) method to create an index. For example:
 
-```
+```bash
 db.restaurants.createIndex({"location" : "2dsphere", "region": "2dsphere"})
 ```
 
 Index creation with `db.runCommand()` is also supported with at most one index:
 
-```
+```bash
 db.runCommand({
   createIndexes: "restaurants",
   indexes: [
@@ -411,7 +411,7 @@ You can also partition your index using a field so that you can filter queries b
 
 To create an index with a partition, configure the `firestoreOptions` field as follows:
 
-```
+```bash
 db.runCommand({
   createIndexes: "restaurants",
   indexes: [
@@ -487,13 +487,13 @@ Use the [`dropIndex()`](https://www.mongodb.com/docs/manual/reference/method/db.
 
 **Delete an index using index name**
 
-```
+```bash
 db.restaurants.dropIndex("cuisine_index")
 ```
 
 **Delete an index using index definition**
 
-```
+```bash
 db.restaurants.dropIndex({"cuisine" : 1})
 ```
 

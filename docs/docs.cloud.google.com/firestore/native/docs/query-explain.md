@@ -43,7 +43,7 @@ Note that requests are authenticated with IAM, using the same permissions for re
 
 ##### Java (Admin)
 
-```
+```java
 Query q = db.collection("col").whereGreaterThan("a", 1);
 ExplainOptions options = ExplainOptions.builder().build();
 
@@ -54,7 +54,7 @@ PlanSummary planSummary = metrics.getPlanSummary();
 
 ##### Node (Admin)
 
-```
+```javascript
 const q = db.collection('col').where('country', '=', 'USA');
 const options = { analyze : 'false' };
 
@@ -87,7 +87,7 @@ Note that requests are authenticated with IAM, using the same permissions for re
 
 ##### Java (Admin)
 
-```
+```java
 Query q = db.collection("col").whereGreaterThan("a", 1);
 
 ExplainOptions options = ExplainOptions.builder().setAnalyze(true).build();
@@ -102,7 +102,7 @@ ExecutionStats stats = metrics.getExecutionStats();
 
 ##### Node (Admin)
 
-```
+```javascript
 const q = db.collection('col').where('country', '=', 'USA');
 
 const options = { analyze : 'true' };

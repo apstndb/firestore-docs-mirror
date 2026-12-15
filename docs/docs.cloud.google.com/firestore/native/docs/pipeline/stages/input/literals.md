@@ -18,7 +18,7 @@ This stage is commonly used for testing other stages in isolation, though it can
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .literals([{ name: "joe", age: 10 }, { name: "bob", age: 30 }, { name: "alice", age: 40 }])
   .where(field("age").lessThan(35))
@@ -35,7 +35,7 @@ For example, the following shows how to quickly test out the `length(...)` funct
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .literals([{ x: constant("foo-bar-baz").length() }, { x: constant("bar").length() }])
   .execute();

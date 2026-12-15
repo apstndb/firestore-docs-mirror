@@ -18,7 +18,7 @@ Additional stages can be chained onto the `subcollection(...)` stage to perform 
 
 ### Node.js
 
-```
+```javascript
 db.pipeline()
   .collection("/restaurants")
   .add_fields(subcollection("reviews")
@@ -35,7 +35,7 @@ If the document reference has been renamed, or it is not possible to define a fi
 
 ### Node.js
 
-```
+```javascript
 db.pipeline()
   .collection("/restaurants")
   .let(field("__name__").as("restaurant_name"))
@@ -53,7 +53,7 @@ For the following documents:
 
 ### Node.js
 
-```
+```javascript
 const restaurant1 = db.collection("restaurants").document("pizza-place");
 const restaurant2 = db.collection("restaurants").document("urban-bite");
 const restaurant3 = db.collection("restaurants").document("nacho-house");
@@ -74,7 +74,7 @@ The following query retrieves each restaurant and summarizes its reviews in a ne
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collectionGroup("restaurants")
   .add_fields(subcollection("reviews")
@@ -88,7 +88,7 @@ const results = await db.pipeline()
 
 and produces the following results:
 
-```
+```javascript
 { name: "Pizza Place", review_summary: { review_count: 2, avg_rating: 3.5 } },
 { name: "Urban Bite",  review_summary: { review_count: 3, avg_rating: 4.0 } },
 { name: "Nacho House", review_summary: { review_count: 0, avg_rating: null } },

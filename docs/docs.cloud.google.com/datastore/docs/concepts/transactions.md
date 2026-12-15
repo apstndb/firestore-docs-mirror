@@ -282,7 +282,7 @@ Firestore in Datastore mode supports three concurrency modes. The concurrency mo
 
 Run the [`gcloud firestore databases describe`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/describe) command to view your database's concurrency mode:
 
-```
+```bash
 gcloud firestore databases describe \
   --project=PROJECT_ID \
   --database=DATABASE_ID
@@ -292,7 +292,7 @@ gcloud firestore databases describe \
 
 Run the [`gcloud firestore databases update`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update) command to change your database's concurrency mode:
 
-```
+```bash
 gcloud firestore databases update \
   --project=PROJECT_ID \
   --database=DATABASE_ID \

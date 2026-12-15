@@ -56,7 +56,7 @@ service cloud.firestore {
 
 Suppose that your app includes a page that shows the user a list of `story` documents that they authored. You might expect that you could use the following query to populate this page. However, this query will fail, because it does not include the same constraints as your security rules:
 
-Invalid : Query constraints do not match security rules constraints
+👎 Invalid : Query constraints do not match security rules constraints
 
 ```
 // This query will fail
@@ -67,7 +67,7 @@ The query fails ***even if*** the current user actually is the author of every `
 
 In contrast, the following query succeeds, because it includes the same constraint on the `author` field as the security rules:
 
-Valid : Query constraints match security rules constraints
+👍 Valid : Query constraints match security rules constraints
 
 ```
 var user = firebase.auth().currentUser;
@@ -110,7 +110,7 @@ match /mydocuments/{doc} {
 }
 ```
 
-Invalid : Query does not guarantee that `x > 5` for all potential documents
+👎 Invalid : Query does not guarantee that `x > 5` for all potential documents
 
 ```
 // These queries will fail
@@ -125,7 +125,7 @@ query(db.collection("mydocuments"),
     )
 ```
 
-Valid : Query guarantees that `x > 5` for all potential documents
+👍 Valid : Query guarantees that `x > 5` for all potential documents
 
 ```
 query(db.collection("mydocuments"),

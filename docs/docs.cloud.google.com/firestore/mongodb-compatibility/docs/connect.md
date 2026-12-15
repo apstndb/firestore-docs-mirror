@@ -146,14 +146,14 @@ This section provides a code example for creating user credentials and configuri
 
 For Maven builds, you can use the following coordinates:
 
-```
+```java
 com.google.cloud:google-cloud-firestore-admin:3.33.1
 com.google.cloud:google-cloud-resourcemanager:1.76.0
 ```
 
 Provision user credentials and an IAM policy:
 
-```
+```java
 import com.google.cloud.firestore.v1.FirestoreAdminClient;
 import com.google.cloud.resourcemanager.v3.ProjectName;
 import com.google.cloud.resourcemanager.v3.ProjectsClient;
@@ -255,7 +255,7 @@ This section provides a code example for creating user credentials and configuri
 
 The required Python libraries can be installed with the pip tool:
 
-```
+```python
 pip install google-cloud-iam
 pip install google-cloud-firestore
 pip install google-cloud-resource-manager
@@ -263,7 +263,7 @@ pip install google-cloud-resource-manager
 
 Provision user credentials and an IAM policy:
 
-```
+```python
 from google.cloud import resourcemanager_v3
 from google.cloud.firestore_admin_v1 import FirestoreAdminClient
 from google.cloud.firestore_admin_v1 import types
@@ -380,7 +380,7 @@ implementation 'com.google.auth:google-auth-library-oauth2-http:1.19.0'
 
 The following code sample demonstrates how to connect:
 
-```
+```java
 val db = MongoClients.create(
     clientSettings(
       "DATABASE_UID",

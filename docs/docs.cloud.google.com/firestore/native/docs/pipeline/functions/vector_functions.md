@@ -33,7 +33,7 @@ Returns the cosine distance between `x` and `y` .
 
 ##### Node.js
 
-```
+```javascript
 const sampleVector = [0.0, 1, 2, 3, 4, 5];
 const result = await db.pipeline()
   .collection("books")
@@ -45,7 +45,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const sampleVector = [0.0, 1, 2, 3, 4, 5];
 const result = await execute(db.pipeline()
   .collection("books")
@@ -55,7 +55,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let sampleVector = [0.0, 1, 2, 3, 4, 5]
 let result = try await db.pipeline()
   .collection("books")
@@ -67,7 +67,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val sampleVector = doubleArrayOf(0.0, 1.0, 2.0, 3.0, 4.0, 5.0)
 val result = db.pipeline()
     .collection("books")
@@ -79,7 +79,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 double[] sampleVector = {0.0, 1.0, 2.0, 3.0, 4.0, 5.0};
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
@@ -91,7 +91,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 from google.cloud.firestore_v1.vector import Vector
 
@@ -108,7 +108,7 @@ result = (
 
 ##### Java
 
-```
+```java
 double[] sampleVector = new double[] {0.0, 1.0, 2.0, 3.0, 4.0, 5.0};
 Pipeline.Snapshot result =
     firestore
@@ -121,7 +121,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 sampleVector := []float64{0.0, 1.0, 2.0, 3.0, 4.0, 5.0}
 snapshot := client.Pipeline().
     Collection("books").
@@ -145,7 +145,7 @@ Returns the dot product of `x` and `y` .
 
 ##### Node.js
 
-```
+```javascript
 const sampleVector = [0.0, 1, 2, 3, 4, 5];
 const result = await db.pipeline()
   .collection("books")
@@ -157,7 +157,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const sampleVector = [0.0, 1, 2, 3, 4, 5];
 const result = await execute(db.pipeline()
   .collection("books")
@@ -169,7 +169,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let sampleVector = [0.0, 1, 2, 3, 4, 5]
 let result = try await db.pipeline()
   .collection("books")
@@ -181,7 +181,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val sampleVector = doubleArrayOf(0.0, 1.0, 2.0, 3.0, 4.0, 5.0)
 val result = db.pipeline()
     .collection("books")
@@ -193,7 +193,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 double[] sampleVector = {0.0, 1.0, 2.0, 3.0, 4.0, 5.0};
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
@@ -205,7 +205,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 from google.cloud.firestore_v1.vector import Vector
 
@@ -220,7 +220,7 @@ result = (
 
 ##### Java
 
-```
+```java
 double[] sampleVector = new double[] {0.0, 1.0, 2.0, 3.0, 4.0, 5.0};
 Pipeline.Snapshot result =
     firestore
@@ -233,7 +233,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 sampleVector := []float64{0.0, 1.0, 2.0, 3.0, 4.0, 5.0}
 snapshot := client.Pipeline().
     Collection("books").
@@ -257,7 +257,7 @@ Computes the euclidean distance between `x` and `y` .
 
 ##### Node.js
 
-```
+```javascript
 const sampleVector = [0.0, 1, 2, 3, 4, 5];
 const result = await db.pipeline()
   .collection("books")
@@ -269,7 +269,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const sampleVector = [0.0, 1, 2, 3, 4, 5];
 const result = await execute(db.pipeline()
   .collection("books")
@@ -281,7 +281,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let sampleVector = [0.0, 1, 2, 3, 4, 5]
 let result = try await db.pipeline()
   .collection("books")
@@ -293,7 +293,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val sampleVector = doubleArrayOf(0.0, 1.0, 2.0, 3.0, 4.0, 5.0)
 val result = db.pipeline()
     .collection("books")
@@ -305,7 +305,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 double[] sampleVector = {0.0, 1.0, 2.0, 3.0, 4.0, 5.0};
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
@@ -317,7 +317,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 from google.cloud.firestore_v1.vector import Vector
 
@@ -336,7 +336,7 @@ result = (
 
 ##### Java
 
-```
+```java
 double[] sampleVector = new double[] {0.0, 1.0, 2.0, 3.0, 4.0, 5.0};
 Pipeline.Snapshot result =
     firestore
@@ -349,7 +349,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 sampleVector := []float64{0.0, 1.0, 2.0, 3.0, 4.0, 5.0}
 snapshot := client.Pipeline().
     Collection("books").
@@ -385,7 +385,7 @@ Returns the number of elements in a `VECTOR` .
 
 ##### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collection("books")
   .select(
@@ -396,7 +396,7 @@ const result = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .select(
@@ -407,7 +407,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("books")
   .select([
@@ -418,7 +418,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .select(
@@ -429,7 +429,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .select(
@@ -440,7 +440,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -453,7 +453,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -465,7 +465,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Select(firestore.Fields(

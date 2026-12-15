@@ -35,7 +35,7 @@ Before you create a CMEK key, you must have a Firestore with MongoDB compatibili
 
 Run the [services identity create](https://cloud.google.com/sdk/gcloud/reference/beta/services/identity/create) command to create the service agent that Firestore with MongoDB compatibility uses to access the CMEK key on your behalf. This command creates the service account if it does not already exist, then displays it.
 
-```
+```bash
 gcloud beta services identity create \
     --service=firestore.googleapis.com \
     --project FIRESTORE_PROJECT
@@ -95,7 +95,7 @@ To grant an Cloud KMS role to your service agent, do the following. You are also
 
 Grant the `cloudkms.cryptoKeyEncrypterDecrypter` role to your service agent:
 
-```
+```bash
 gcloud kms keys add-iam-policy-binding KMS_KEY \
 --keyring KMS_KEYRING\
 --location KMS_LOCATION \
@@ -164,7 +164,7 @@ After the database is created, you can verify that the database is CMEK-enabled 
 
 Before you create a CMEK-enabled database with Google Cloud CLI, install the latest version and authorize the gcloud CLI. For more information, see [Install the gcloud CLI](https://cloud.google.com/sdk/docs/install) .
 
-```
+```bash
 gcloud firestore databases create \
     --location=FIRESTORE_DATABASE_LOCATION \
     --database=DATABASE_ID \
@@ -203,7 +203,7 @@ Before you restore CMEK-protected database from a backup:
 
 To restore to CMEK encryption, run the [`gcloud firestore databases restore`](https://cloud.google.com/sdk/gcloud/reference/alpha/firestore/databases/restore) command with the optional `encryption-type` and `kms-key-name` flags to configure the encryption type for the restored database. If you don't specify the encryption type, the restored database will use the same encryption configuration as the backup.
 
-```
+```bash
 gcloud firestore databases restore \
 --encryption-type=customer-managed-encryption \
 --kms-key-name=KMS_KEY_NAME
@@ -217,7 +217,7 @@ Replace `KMS_KEY_NAME` with the name that you assigned to the key. Use the full 
 
 To restore to [Google's default encryption](https://cloud.google.com/security/encryption/default-encryption#googles_default_encryption) (non-CMEK), set the `encryption-type` flag in the following way:
 
-```
+```bash
 gcloud firestore databases restore \
 --encryption-type=google-default-encryption
 ```
@@ -226,7 +226,7 @@ gcloud firestore databases restore \
 
 To restore to the same encryption type as the backup, set the `encryption-type` flag in the following way:
 
-```
+```bash
 gcloud firestore databases restore --encryption-type=use-source-encryption
 ```
 
@@ -236,7 +236,7 @@ gcloud firestore databases restore --encryption-type=use-source-encryption
 
 To restore to CMEK encryption, use the optional `encryption-type` and `kms-key-name` flag. If you don't specify the encryption type, the restored database will use the same encryption configuration as the backup.
 
-```
+```bash
 firebase firestore:databases:restore \
 --database DATABASE_ID \
 --backup 'projects/FIRESTORE_PROJECT/locations/FIRESTORE_LOCATION/backups/BACKUP_ID' \
@@ -257,7 +257,7 @@ Replace the following:
 
 Confirm that your restored Firestore with MongoDB compatibility database is CMEK-encrypted:
 
-```
+```bash
 firebase firestore:databases:get DATABASE_ID --project FIRESTORE_PROJECT
 ```
 
@@ -265,7 +265,7 @@ firebase firestore:databases:get DATABASE_ID --project FIRESTORE_PROJECT
 
 To restore to [Google's default encryption](https://cloud.google.com/security/encryption/default-encryption#googles_default_encryption) (non-CMEK), set the `encryption-type` flag in the following way:
 
-```
+```bash
 firebase firestore:databases:restore \
 --database DATABASE_ID \
 --backup 'projects/FIRESTORE_PROJECT/locations/FIRESTORE_LOCATION/backups/BACKUP_ID' \
@@ -284,7 +284,7 @@ Replace the following:
 
 To restore to the same encryption type as the backup, set the `encryption-type` flag in the following way:
 
-```
+```bash
 firebase firestore:databases:restore \
 --database DATABASE_ID \
 --backup 'projects/FIRESTORE_PROJECT/locations/FIRESTORE_LOCATION/backups/BACKUP_ID' \
@@ -312,7 +312,7 @@ Before you clone a CMEK-protected database:
 
 To clone to CMEK encryption, run the [gcloud firestore databases clone](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/clone) command with the optional `encryption-type` and `kms-key-name` flags to configure the encryption type for the cloned database. If you don't specify the encryption type, the cloned database will use the same encryption configuration as the source database.
 
-```
+```bash
 gcloud firestore databases clone \
 --encryption-type=customer-managed-encryption \
 --kms-key-name=KMS_KEY_NAME
@@ -328,7 +328,7 @@ projects/KMS_PROJECT/locations/KMS_LOCATION/keyRings/KMS_KEYRING_ID/cryptoKeys/K
 
 To clone to [Google's default encryption](https://cloud.google.com/security/encryption/default-encryption#googles_default_encryption) (non-CMEK), set the `encryption-type` flag in the following way:
 
-```
+```bash
 gcloud firestore databases clone \
 --encryption-type=google-default-encryption
 ```
@@ -337,7 +337,7 @@ gcloud firestore databases clone \
 
 To clone to the same encryption type as the source database, set the `encryption-type` flag in the following way:
 
-```
+```bash
 gcloud firestore databases clone \
 --encryption-type=use-source-encryption
 ```
@@ -350,7 +350,7 @@ This is also the default behavior if `--encryption-type` is unspecified.
 
 To clone to CMEK encryption, run the `firebase firestore:databases:clone` command with the optional `encryption-type` and `kms-key-name` flags to configure the encryption type for the cloned database. If you don't specify the encryption type, the cloned database will use the same encryption configuration as the source database.
 
-```
+```bash
 firebase firestore:databases:clone \
 SOURCE_DATABASE \
 DESTINATION_DATABASE \
@@ -368,7 +368,7 @@ projects/KMS_PROJECT/locations/KMS_LOCATION/keyRings/KMS_KEYRING_ID/cryptoKeys/K
 
 To clone to [Google's default encryption](https://cloud.google.com/security/encryption/default-encryption#googles_default_encryption) (non-CMEK), set the `encryption-type` flag in the following way:
 
-```
+```bash
 firebase firestore:databases:clone \
 SOURCE_DATABASE \
 DESTINATION_DATABASE \
@@ -379,7 +379,7 @@ DESTINATION_DATABASE \
 
 To clone to the same encryption type as the source database, set the `encryption-type` flag in the following way:
 
-```
+```bash
   firebase firestore:databases:clone \
 SOURCE_DATABASE \
 DESTINATION_DATABASE \
@@ -394,7 +394,7 @@ This is also the default behavior if `--encryption-type` is unspecified.
 
 You can use the [databases describe](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/describe) gcloud CLI command to confirm database CMEK configuration:
 
-```
+```bash
 gcloud firestore databases describe \
   --database=DATABASE_ID \
   --project=FIRESTORE_PROJECT
@@ -402,7 +402,7 @@ gcloud firestore databases describe \
 
 You should see CMEK information in the `cmekConfig` field in the response similar to the following:
 
-```
+```yaml
 cmekConfig:
     activeKeyVersion:
     - projects/PROJECT_ID/locations/us/keyRings/KEYRING_NAME/cryptoKeys/KEY_NAME/cryptoKeyVersions/1
@@ -432,7 +432,7 @@ For more details for other fields, see the [`database create` page](https://docs
 
 Example request:
 
-```
+```bash
 curl 'https://firestore.googleapis.com/v1/projects/FIRESTORE_PROJECT/databases/{DATABASE_ID}' \
 -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 -H "Content-type: application/json"
@@ -440,7 +440,7 @@ curl 'https://firestore.googleapis.com/v1/projects/FIRESTORE_PROJECT/databases/{
 
 Example response:
 
-```
+```json
 {
   "name": "projects/FIRESTORE_PROJECT/databases/{DATABASE_ID}",
   "locationId": "{FIRESTORE_DATABASE_LOCATION}",
@@ -465,7 +465,7 @@ To disable a key associated with a database, complete the following:
 
 When a key used by a database is disabled, expect to receive a `INVALID_ARGUMENT` exception with additional details in the error message, for example:
 
-```
+```json
 {
   "error": {
     "code": 400,
@@ -536,7 +536,7 @@ To specify encryption compliance requirements for Firestore with MongoDB compati
 
 Configure `constraints/gcp.restrictNonCmekServices` to require CMEK for Firestore with MongoDB compatibility database creation. Set the constraint to `deny` and add `firestore.googleapis.com` to the deny list, for example:
 
-```
+```bash
 gcloud resource-manager org-policies deny gcp.restrictNonCmekServices  is:firestore.googleapis.com --project=FIRESTORE_PROJECT
 ```
 
@@ -546,7 +546,7 @@ To learn more about configuring organization policies, see [Creating and editing
 
 After the policy takes effect, you receive a `FAILED_PRECONDITION` exception and error message if you try to create a non-CMEK database under the affected project. For example, an exception looks like:
 
-```
+```json
 {
   "error": {
     "code": 400,
@@ -572,7 +572,7 @@ As a list constraint, the accepted values are resource hierarchy indicators (for
 
 The following example allows only keys from the ` ALLOWED_KEY_PROJECT_ID ` for CMEK-protected databases in the specified project:
 
-```
+```bash
 gcloud resource-manager org-policies allow gcp.restrictCmekCryptoKeyProjects \
 under:projects/<var>ALLOWED_KEY_PROJECT_ID</var> \
 --project=<var>FIRESTORE_PROJECT</var>
@@ -580,7 +580,7 @@ under:projects/<var>ALLOWED_KEY_PROJECT_ID</var> \
 
 After the policy takes effect, you receive a `FAILED_PRECONDITION` exception and an error message if you violate the constraint. An exception looks like the following:
 
-```
+```json
 {
   "error": {
     "code": 400,

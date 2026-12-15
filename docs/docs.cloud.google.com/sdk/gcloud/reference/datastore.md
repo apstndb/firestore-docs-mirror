@@ -58,10 +58,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha datastore
 ```
 
-```
+```bash
 gcloud beta datastore
 ```

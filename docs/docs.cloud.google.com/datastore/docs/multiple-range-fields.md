@@ -14,7 +14,7 @@ The following query uses range filters on priority and days to return all tasks 
 
 ### Go
 
-```
+```go
 query := datastore.NewQuery("Task").
    FilterField("priority", ">", 4).
    FilterField("days", "<", 3).
@@ -22,13 +22,13 @@ query := datastore.NewQuery("Task").
 
 ### GQL
 
-```
+```sql
 SELECT * FROM /tasks WHERE priority > 4 AND days < 3;
 ```
 
 ### Java
 
-```
+```java
 Query<Entity> query =
     Query.newEntityQueryBuilder()
       .setKind("Task")
@@ -40,7 +40,7 @@ Query<Entity> query =
 
 ### Node.js
 
-```
+```javascript
 const query = datastore
   .createQuery('Task')
   .filter(
@@ -53,7 +53,7 @@ const query = datastore
 
 ### Python
 
-```
+```python
 from google.cloud import datastore
 client = datastore.Client()
 query = client.query(kind="Task")
@@ -63,7 +63,7 @@ query.add_filter(filter=PropertyFilter("days", "<", 3))
 
 ### PHP
 
-```
+```php
 $query = $datastore->query()
     ->kind('Task')
     ->filter('priority', '>', 4)
@@ -72,7 +72,7 @@ $query = $datastore->query()
 
 ### C#
 
-```
+```c#
 Query query = new Query("Task")
 {
   Filter = Filter.And(Filter.GreaterThan("priority", 4),
@@ -82,7 +82,7 @@ Query query = new Query("Task")
 
 ### Ruby
 
-```
+```ruby
 query = datastore.query("Task")
                  .where("priority", ">", 4)
                  .where("days", "<", 3)
@@ -100,7 +100,7 @@ For example, suppose you want to search through a collection of employees to fin
 
 ### GQL
 
-```
+```sql
 SELECT *
 FROM /employees
 WHERE salary > 100000 AND experience > 0
@@ -109,7 +109,7 @@ ORDER BY salary, experience
 
 ### Java
 
-```
+```java
 Query<Entity> query =
   Query.newEntityQueryBuilder()
     .setKind("employees")
@@ -122,7 +122,7 @@ Query<Entity> query =
 
 ### Node.js
 
-```
+```javascript
 const query = datastore
   .createQuery("employees")
   .filter(
@@ -137,7 +137,7 @@ const query = datastore
 
 ### Python
 
-```
+```python
 query = client.query(kind="employees")
 query.add_filter("salary", ">", 100000)
 query.add_filter("experience", ">", 0)
@@ -164,7 +164,7 @@ For example, if you want to search through a collection of employees to find Uni
 
 ### Java
 
-```
+```java
 Query<Entity> query =
   Query.newEntityQueryBuilder()
     .setKind("employees")
@@ -177,7 +177,7 @@ QueryResults<Entity> results = datastore.run(query);
 
 ### Node.js
 
-```
+```javascript
 const query = datastore
   .createQuery("employees")
   .filter(new PropertyFilter("salary", ">", 100000))
@@ -188,7 +188,7 @@ const [entities] = await datastore.runQuery(query);
 
 ### Python
 
-```
+```python
 query = client.query(kind="employees")
 query.add_filter("salary", ">", 100000)
 query.order = ["salary"]

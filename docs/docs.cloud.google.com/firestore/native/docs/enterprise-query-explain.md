@@ -30,7 +30,7 @@ Execute a query in the Query Editor and open the **Explanation** tab:
 
 ##### Node.js (Admin)
 
-```
+```javascript
 const q = db.pipeline()
         .collection('/users')
         .sort(field('status').ascending())
@@ -50,7 +50,7 @@ console.log(metrics);
 
 ##### Java (Admin)
 
-```
+```java
 Pipeline q = db.pipeline()
         .collection("/users")
         .sort(field("status").ascending())

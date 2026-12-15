@@ -22,11 +22,11 @@ EXAMPLES
 
 The following command creates a composite index with fields `user_id` (in descending order) followed by `timestamp` (in descending order) in the `Events` collection group.
 
-```
+```bash
 gcloud firestore indexes composite create --collection-group=Events --field-config=field-path=user-id,order=descending --field-config=field-path=timestamp,order=descending
 ```
 
-```
+```bash
 gcloud firestore indexes composite create --database=(default) --collection-group=Events --field-config=field-path=user-id,order=descending --field-config=field-path=timestamp,order=descending
 ```
 
@@ -57,25 +57,25 @@ Examples:
 
 With alias:
 
-```
+```bash
 --field-config=field-path=title,search-config=TEXT_TOKENIZED_MATCH_GLOBALLY
 ```
 
 Text search:
 
-```
+```bash
 --field-config=field-path=title,search-config='{"text-spec": {"index-specs": [{"index-type": "tokenized", "match-type": "match-globally"}]}}'
 ```
 
 Geo search:
 
-```
+```bash
 --field-config=field-path=location,search-config='{"geo-spec": {"geo-json-indexing-disabled": true}}'
 ```
 
 With file:
 
-```
+```bash
 --field-config=field-path=text,search-config='/path/to/configs/search-config.json'
 ```
 
@@ -110,19 +110,19 @@ Sets `flat` value.
 
 `Shorthand Example:`
 
-```
+```bash
 --field-config=array-config=string,field-path=string,order=string,search-config=geo-spec={geo-json-indexing-disabled=boolean},text-spec={index-specs=[{index-type=string,match-type=string}]},vector-config={dimension=int,flat} --field-config=array-config=string,field-path=string,order=string,search-config=geo-spec={geo-json-indexing-disabled=boolean},text-spec={index-specs=[{index-type=string,match-type=string}]},vector-config={dimension=int,flat}
 ```
 
 `JSON Example:`
 
-```
+```bash
 --field-config='[{"array-config": "string", "field-path": "string", "order": "string", "search-config": {"geo-spec": {"geo-json-indexing-disabled": boolean}, "text-spec": {"index-specs": [{"index-type": "string", "match-type": "string"}]}}, "vector-config": {"dimension": int, "flat": {}}}]'
 ```
 
 `File Example:`
 
-```
+```bash
 --field-config=path_to_file.(yaml|json)
 ```
 
@@ -182,19 +182,19 @@ Optional. The field in the document that specifies which language to use for tha
 
 `Shorthand Example:`
 
-```
+```bash
 --search-index-options=text-language=string,text-language-override-field-path=string
 ```
 
 `JSON Example:`
 
-```
+```bash
 --search-index-options='{"text-language": "string", "text-language-override-field-path": "string"}'
 ```
 
 `File Example:`
 
-```
+```bash
 --search-index-options=path_to_file.(yaml|json)
 ```
 
@@ -219,10 +219,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore indexes composite create
 ```
 
-```
+```bash
 gcloud beta firestore indexes composite create
 ```

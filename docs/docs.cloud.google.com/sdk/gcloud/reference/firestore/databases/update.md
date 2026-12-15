@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command updates the database type of a Cloud Firestore database.
 
-```
+```bash
 gcloud firestore databases update --type=firestore-native
 ```
 
@@ -92,10 +92,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore databases update
 ```
 
-```
+```bash
 gcloud beta firestore databases update
 ```

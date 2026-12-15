@@ -141,7 +141,7 @@ Use Swift Package Manager to install and manage Firebase dependencies.
 2.  **C++ interface for Android.**
     - **Gradle dependencies.** Add the following to your module (app-level) Gradle file (usually `app/build.gradle` ):
 
-      ```
+      ```c++
       android.defaultConfig.externalNativeBuild.cmake {
                 arguments "-DFIREBASE_CPP_SDK_DIR=$gradle.firebase_cpp_sdk_dir"
               }
@@ -156,7 +156,7 @@ Use Swift Package Manager to install and manage Firebase dependencies.
 
     - **Binary dependencies.** Similarly, the recommended way to get the binary dependencies is to add the following to your `CMakeLists.txt` file:
 
-      ```
+      ```c++
       add_subdirectory(${FIREBASE_CPP_SDK_DIR} bin/ EXCLUDE_FROM_ALL)
               set(firebase_libs firebase_auth firebase_firestore firebase_app)
               # Replace the target name below with the actual name of your target,
@@ -218,7 +218,7 @@ The values for \`initializeApp\` can be found in your web app's [\`firebaseConfi
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 import FirebaseCore
 import FirebaseFirestore
 
@@ -231,7 +231,7 @@ let db = Firestore.firestore()
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 @import FirebaseCore;
 @import FirebaseFirestore;
 
@@ -243,27 +243,27 @@ FIRFirestore *defaultFirestore = [FIRFirestore firestore];
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Access a Firestore instance from your Activity
   val db = Firebase.firestore
 ```
 
 ##### Java Android
 
-```
+```java
 // Access a Firestore instance from your Activity
   FirebaseFirestore db = FirebaseFirestore.getInstance();
 ```
 
 ### Dart
 
-```
+```dart
 db = FirebaseFirestore.instance;
 ```
 
 ##### C++
 
-```
+```c++
 // Make sure the call to `Create()` happens some time before you call Firestore::GetInstance().
 App::Create();
 Firestore* db = Firestore::GetInstance();
@@ -271,12 +271,12 @@ Firestore* db = Firestore::GetInstance();
 
 ##### Unity
 
-```
+```c#
 using Firebase.Firestore;
 using Firebase.Extensions;
 ```
 
-```
+```c#
 FirebaseFirestore db = FirebaseFirestore.DefaultInstance;
 ```
 
@@ -288,7 +288,7 @@ Create a new collection and a document using the following example code.
 
 ### Web version 9
 
-```
+```javascript
 import { collection, addDoc } from "firebase/firestore"; 
 
 try {
@@ -307,7 +307,7 @@ try {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 db.collection("users").add({
     first: "Ada",
     last: "Lovelace",
@@ -325,7 +325,7 @@ db.collection("users").add({
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Add a new document with a generated ID
 do {
   let ref = try await db.collection("users").addDocument(data: [
@@ -343,7 +343,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Add a new document with a generated ID
 __block FIRDocumentReference *ref =
     [[self.db collectionWithPath:@"users"] addDocumentWithData:@{
@@ -361,7 +361,7 @@ __block FIRDocumentReference *ref =
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Create a new user with a first and last name
 val user = hashMapOf(
     "first" to "Ada",
@@ -382,7 +382,7 @@ db.collection("users")
 
 ##### Java Android
 
-```
+```java
 // Create a new user with a first and last name
 Map<String, Object> user = new HashMap<>();
 user.put("first", "Ada");
@@ -408,7 +408,7 @@ db.collection("users")
 
 ### Dart
 
-```
+```dart
 // Create a new user with a first and last name
 final user = <String, dynamic>{
   "first": "Ada",
@@ -423,7 +423,7 @@ db.collection("users").add(user).then((DocumentReference doc) =>
 
 ##### C++
 
-```
+```c++
 // Add a new document with a generated ID
 Future<DocumentReference> user_ref =
     db->Collection("users").Add({{"first", FieldValue::String("Ada")},
@@ -442,7 +442,7 @@ user_ref.OnCompletion([](const Future<DocumentReference>& future) {
 
 ##### Unity
 
-```
+```c#
 DocumentReference docRef = db.Collection("users").Document("alovelace");
 Dictionary<string, object> user = new Dictionary<string, object>
 {
@@ -459,7 +459,7 @@ Now add another document to the `users` collection. Notice that this document in
 
 ### Web version 9
 
-```
+```javascript
 // Add a second document with a generated ID.
 import { addDoc, collection } from "firebase/firestore"; 
 
@@ -481,7 +481,7 @@ try {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 // Add a second document with a generated ID.
 db.collection("users").add({
     first: "Alan",
@@ -501,7 +501,7 @@ db.collection("users").add({
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Add a second document with a generated ID.
 do {
   let ref = try await db.collection("users").addDocument(data: [
@@ -520,7 +520,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Add a second document with a generated ID.
 __block FIRDocumentReference *ref =
     [[self.db collectionWithPath:@"users"] addDocumentWithData:@{
@@ -539,7 +539,7 @@ __block FIRDocumentReference *ref =
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Create a new user with a first, middle, and last name
 val user = hashMapOf(
     "first" to "Alan",
@@ -561,7 +561,7 @@ db.collection("users")
 
 ##### Java Android
 
-```
+```java
 // Create a new user with a first, middle, and last name
 Map<String, Object> user = new HashMap<>();
 user.put("first", "Alan");
@@ -588,7 +588,7 @@ db.collection("users")
 
 ### Dart
 
-```
+```dart
 // Create a new user with a first and last name
 final user = <String, dynamic>{
   "first": "Alan",
@@ -604,7 +604,7 @@ db.collection("users").add(user).then((DocumentReference doc) =>
 
 ##### C++
 
-```
+```c++
 db->Collection("users")
     .Add({{"first", FieldValue::String("Alan")},
           {"middle", FieldValue::String("Mathison")},
@@ -623,7 +623,7 @@ db->Collection("users")
 
 ##### Unity
 
-```
+```c#
 DocumentReference docRef = db.Collection("users").Document("aturing");
 Dictionary<string, object> user = new Dictionary<string, object>
 {
@@ -645,7 +645,7 @@ You can also use the `get` method to retrieve the entire collection.
 
 ### Web version 9
 
-```
+```javascript
 import { collection, getDocs } from "firebase/firestore"; 
 
 const querySnapshot = await getDocs(collection(db, "users"));
@@ -658,7 +658,7 @@ querySnapshot.forEach((doc) => {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 db.collection("users").get().then((querySnapshot) => {
     querySnapshot.forEach((doc) => {
         console.log(doc.id, "=>", doc.data());
@@ -670,7 +670,7 @@ db.collection("users").get().then((querySnapshot) => {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 do {
   let snapshot = try await db.collection("users").getDocuments()
   for document in snapshot.documents {
@@ -685,7 +685,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[self.db collectionWithPath:@"users"]
     getDocumentsWithCompletion:^(FIRQuerySnapshot * _Nullable snapshot,
                                  NSError * _Nullable error) {
@@ -701,7 +701,7 @@ do {
 
 ##### Kotlin Android
 
-```
+```kotlin
 db.collection("users")
     .get()
     .addOnSuccessListener { result ->
@@ -716,7 +716,7 @@ db.collection("users")
 
 ##### Java Android
 
-```
+```java
 db.collection("users")
         .get()
         .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
@@ -735,7 +735,7 @@ db.collection("users")
 
 ### Dart
 
-```
+```dart
 await db.collection("users").get().then((event) {
   for (var doc in event.docs) {
     print("${doc.id} => ${doc.data()}");
@@ -745,7 +745,7 @@ await db.collection("users").get().then((event) {
 
 ##### C++
 
-```
+```c++
 Future<QuerySnapshot> users = db->Collection("users").Get();
 users.OnCompletion([](const Future<QuerySnapshot>& future) {
   if (future.error() == Error::kErrorOk) {
@@ -761,7 +761,7 @@ users.OnCompletion([](const Future<QuerySnapshot>& future) {
 
 ##### Unity
 
-```
+```c#
 CollectionReference usersRef = db.Collection("users");
 usersRef.GetSnapshotAsync().ContinueWithOnMainThread(task =>
 {

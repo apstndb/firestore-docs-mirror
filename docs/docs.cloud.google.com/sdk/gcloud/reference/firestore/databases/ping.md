@@ -18,7 +18,7 @@ EXAMPLES
 
 To time the connection and ping times for a Firestore with MongoDB compatibility database `testdb` :
 
-```
+```bash
 gcloud firestore databases ping --database=testdb
 ```
 
@@ -29,7 +29,7 @@ The database to operate on.
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore databases ping --database='foo'
 ```
 
@@ -43,10 +43,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore databases ping
 ```
 
-```
+```bash
 gcloud beta firestore databases ping
 ```

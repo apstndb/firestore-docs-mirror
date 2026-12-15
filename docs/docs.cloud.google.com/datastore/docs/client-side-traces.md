@@ -74,7 +74,7 @@ The following code configures the Datastore Java client library to export spans 
 
 ##### Java
 
-```
+```java
 Resource resource = Resource
   .getDefault().merge(Resource.builder().put(SERVICE_NAME, "My App").build());
 
@@ -118,7 +118,7 @@ The following code configures the Java client library to directly export trace s
 
 ##### Java
 
-```
+```java
 // TraceExporter needed for this use case
 import com.google.cloud.opentelemetry.trace.TraceExporter;
 

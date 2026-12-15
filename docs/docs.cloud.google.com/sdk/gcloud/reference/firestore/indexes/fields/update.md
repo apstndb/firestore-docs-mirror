@@ -24,23 +24,23 @@ EXAMPLES
 
 The following command creates an exemption for the `timestamp` field in the `Events` collection group, in which all indexes are disabled:
 
-```
+```bash
 gcloud firestore indexes fields update timestamp --collection-group=Events --disable-indexes
 ```
 
-```
+```bash
 gcloud firestore indexes fields update timestamp --database=(default) --collection-group=Events --disable-indexes
 ```
 
 The following command creates an exemption for the `timestamp` field in the `Events` collection group, in which the list of indexes is explicitly set to \[ASCENDING, DESCENDING\]:
 
-```
+```bash
 gcloud firestore indexes fields update timestamp --collection-group=Events --index=order=ASCENDING --index=order=DESCENDING
 ```
 
 The following command clears the exemption on the `timestamp` field in the `Events` collection group, so that the field will return to inheriting its index settings from its ancestors:
 
-```
+```bash
 gcloud firestore indexes fields update timestamp --collection-group=Events --clear-exemption
 ```
 
@@ -120,10 +120,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore indexes fields update
 ```
 
-```
+```bash
 gcloud beta firestore indexes fields update
 ```

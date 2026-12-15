@@ -377,7 +377,7 @@ query = datastore.query("Task")
 
 ### GQL
 
-```
+```sql
 # Will not return any results!
 SELECT * FROM Task WHERE description = 'A task description.'
 ```

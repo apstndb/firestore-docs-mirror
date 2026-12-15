@@ -20,7 +20,7 @@ In addition to usual command-line flags, creating a stream requires two configur
 
 The following command examples create these files and populate them with values from the [environment variables](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-configure-env-vars) that you've set earlier. As an alternative, you can create these files in any text editor and substitute the values manually.
 
-```
+```bash
 echo "$(cat <<EOF
 includeObjects:
   databases:
@@ -37,7 +37,7 @@ EOF
 
 The previous example configures the full contents of \$MONGODB_DATABASE_NAME for migration. It is also possible to limit the migration to specific collections within the database. For example, to migrate only the collections `users` and `chats` use the following:
 
-```
+```bash
 includeObjects:
   databases:
   - database: ${MONGODB_DATABASE_NAME}
@@ -52,7 +52,7 @@ Next, create a stream that connects the source and the destination:
 
 The stream label `json_canonical_mode=true` ensures that Datastream properly handles MongoDB document events that contain non-standard values like `Infinity` or `NaN` .
 
-```
+```bash
 gcloud datastream streams create "$DATASTREAM_NAME" \
 --display-name="$DATASTREAM_NAME" \
 --location="$LOCATION" \
@@ -76,7 +76,7 @@ As the stream begins pulling data and streaming changes from the Mongo source, y
 
 To activate the stream, run the following command:
 
-```
+```bash
 gcloud datastream streams update "$DATASTREAM_NAME" \
 --location="$LOCATION" \
 --state=RUNNING \

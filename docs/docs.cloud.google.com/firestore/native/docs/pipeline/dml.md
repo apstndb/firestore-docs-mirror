@@ -28,7 +28,7 @@ For example, the following operation backfills a data model change to all docume
 
 ##### Node.js
 
-```
+```javascript
 const snapshot = await db.pipeline()
    .collectionGroup("users")
    .where(not(exists(field("preferences.color"))))
@@ -40,7 +40,7 @@ const snapshot = await db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Constant, Field, Not
 
 snapshot = (
@@ -56,7 +56,7 @@ snapshot = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot snapshot = firestore.pipeline()
    .collectionGroup("users")
    .where(not(exists(field("preferences.color"))))
@@ -68,7 +68,7 @@ Pipeline.Snapshot snapshot = firestore.pipeline()
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     CollectionGroup("users").
     Where(firestore.Not(firestore.FieldExists(firestore.FieldOf("preferences.color")))).
@@ -88,7 +88,7 @@ For example, the following pipeline deletes all `users` documents with `address.
 
 ##### Node.js
 
-```
+```javascript
 const pipeline = db.pipeline()
   .collectionGroup("users")
   .where(field("address.country").equal("USA"))
@@ -99,7 +99,7 @@ await pipeline.execute();
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import CurrentTimestamp, Field
 
 snapshot = (
@@ -118,7 +118,7 @@ snapshot = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot deleteResults = firestore.pipeline()
   .collectionGroup("users")
   .where(field("address.country").equal("USA"))
@@ -129,7 +129,7 @@ Pipeline.Snapshot deleteResults = firestore.pipeline()
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     CollectionGroup("users").
     Where(firestore.FieldOf("address.country").Equal("USA")).

@@ -18,13 +18,13 @@ EXAMPLES
 
 To list all active Firestore databases.
 
-```
+```bash
 gcloud firestore databases list
 ```
 
 To list all Firestore databases including deleted databases.
 
-```
+```bash
 gcloud firestore databases list --show-deleted
 ```
 
@@ -60,10 +60,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore databases list
 ```
 
-```
+```bash
 gcloud beta firestore databases list
 ```

@@ -16,7 +16,7 @@ Generates new documents, either by referencing a subset of existing fields, or b
 
 ### Web
 
-```
+```javascript
 const result = await execute(db.pipeline()
   .collection("books")
   .select(field("soldBooks").multiply(field("price")).round().as("partialRevenue"))
@@ -26,7 +26,7 @@ const result = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let result = try await db.pipeline()
   .collection("books")
   .select([Field("soldBooks").multiply(Field("price")).round().as("partialRevenue")])
@@ -36,7 +36,7 @@ let result = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val result = db.pipeline()
     .collection("books")
     .select(Expression.multiply(field("soldBooks"), field("price")).round().alias("partialRevenue"))
@@ -46,7 +46,7 @@ val result = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> result = db.pipeline()
     .collection("books")
     .select(Expression.multiply(field("soldBooks"), field("price")).round().alias("partialRevenue"))
@@ -56,7 +56,7 @@ Task<Pipeline.Snapshot> result = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 result = (
@@ -75,7 +75,7 @@ result = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot result =
     firestore
         .pipeline()
@@ -88,7 +88,7 @@ Pipeline.Snapshot result =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Select(firestore.Fields(
@@ -110,7 +110,7 @@ To get Core operations-style behavior in a `select(...)` the fields must be expl
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection("/users")
   .select(
@@ -127,7 +127,7 @@ There are no restrictions on when a select stage can be used, but any fields not
 
 ### Node.js
 
-```
+```javascript
 await db.collection("cities").doc("SF").set({
   name: "San Francisco",
   population: 800000,
@@ -145,7 +145,7 @@ The following pipeline can be used:
 
 ### Node.js
 
-```
+```javascript
 const names = await db.pipeline()
   .collection("/cities")
   .where(equal(field("location.country"), "Canada"))
@@ -155,7 +155,7 @@ const names = await db.pipeline()
 
 Which produces the following documents:
 
-```
+```javascript
 { name: "Toronto, Canada", population: 3000000 },
 ```
 
@@ -163,7 +163,7 @@ However, if the `select(...)` stage is instead placed before the [`where(...)`](
 
 ### Node.js
 
-```
+```javascript
 const names = await db.pipeline()
   .collection("/cities")
   .select(stringConcat(field("name"), ",", field("location.country")).as("name"), "population")
@@ -179,7 +179,7 @@ The `select(...)` stage can be used to select nested fields from both maps and a
 
 ### Node.js
 
-```
+```javascript
 await db.collection("cities").doc("SF").set({
   name: "San Francisco",
   population: 800000,
@@ -205,7 +205,7 @@ The following pipeline can be used:
 
 ### Node.js
 
-```
+```javascript
 const locations = await db.pipeline()
   .collection("/cities")
   .select(
@@ -217,7 +217,7 @@ const locations = await db.pipeline()
 
 Which produces the following documents:
 
-```
+```javascript
 { city: "San Francisco", country: "USA", topLandmark: "Golden Gate Bridge" },
 { city: "Toronto", country: "Canada", topLandmark: "CN Tower" },
 { city: "Atlantis" }
@@ -231,7 +231,7 @@ The result of an expression can also be assigned to a nested field, making it po
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection("/users")
   .addFields(

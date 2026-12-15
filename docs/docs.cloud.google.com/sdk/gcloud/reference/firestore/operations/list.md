@@ -18,7 +18,7 @@ DESCRIPTION
 
 Filters are case-sensitive and have the following syntax:
 
-```
+```bash
 field = value [AND [field = value]] …
 ```
 
@@ -28,13 +28,13 @@ EXAMPLES
 
 To retrieve information about recent operations, run:
 
-```
+```bash
 gcloud firestore operations list
 ```
 
 To only list operations that are done, run:
 
-```
+```bash
 gcloud firestore operations list --filter="done:true"
 ```
 
@@ -45,7 +45,7 @@ The database to operate on. The default value is `(default)` .
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore operations list --database='foo'
 ```
 
@@ -76,10 +76,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore operations list
 ```
 
-```
+```bash
 gcloud beta firestore operations list
 ```

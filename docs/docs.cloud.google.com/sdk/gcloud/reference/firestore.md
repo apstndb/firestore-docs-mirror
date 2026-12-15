@@ -77,10 +77,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore
 ```
 
-```
+```bash
 gcloud beta firestore
 ```

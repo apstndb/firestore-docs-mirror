@@ -22,7 +22,7 @@ EXAMPLES
 
 To create new indexes based on your local configuration, run:
 
-```
+```bash
 gcloud datastore indexes create ~/myapp/index.yaml
 ```
 
@@ -40,7 +40,7 @@ The database to operate on. If not specified, the CLI refers the `(default)` dat
 
 For example, to operate on database `testdb` :
 
-```
+```bash
 gcloud datastore indexes create --database='testdb'
 ```
 
@@ -54,10 +54,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha datastore indexes create
 ```
 
-```
+```bash
 gcloud beta datastore indexes create
 ```

@@ -18,13 +18,13 @@ EXAMPLES
 
 To clone a database from another:
 
-```
+```bash
 gcloud firestore databases clone --source-database=projects/PROJECT_ID/databases/SOURCE_DATABASE --snapshot-time=2025-05-26T10:20:00.00Z --destination-database=DATABASE_ID
 ```
 
 To clone to a CMEK-enabled database:
 
-```
+```bash
 gcloud firestore databases clone --source-database=projects/PROJECT_ID/databases/SOURCE_DATABASE --snapshot-time=2025-05-26T10:20:00.00Z --destination-database=DATABASE_ID --encryption-type=customer-managed-encryption --kms-key-name=projects/PROJECT_ID/locations/LOCATION_ID/keyRings/KEY_RING_ID/cryptoKeys/CRYPTO_KEY_ID
 ```
 
@@ -39,7 +39,7 @@ Using "(default)" database ID is also allowed.
 
 For example, to clone to database `testdb` :
 
-```
+```bash
 gcloud firestore databases clone --destination-database=testdb
 ```
 
@@ -48,7 +48,7 @@ Snapshot time at which to clone. This must be a whole minute, in the past, and n
 
 For example, to restore from snapshot `2025-05-26T10:20:00.00Z` of source database `source-db` :
 
-```
+```bash
 gcloud firestore databases clone --source-database=projects/PROJECT_ID/databases/source-db --snapshot-time=2025-05-26T10:20:00.00Z
 ```
 
@@ -57,7 +57,7 @@ The source database to clone from.
 
 For example, to clone from database source-db:
 
-```
+```bash
 gcloud firestore databases clone --source-database=projects/PROJECT_ID/databases/source-db
 ```
 
@@ -75,19 +75,19 @@ The encryption configuration of the new database being created from the database
 
 To create a CMEK-enabled database:
 
-```
+```bash
 gcloud firestore databases clone --encryption-type=customer-managed-encryption --kms-key-name=projects/PROJECT_ID/locations/LOCATION_ID/keyRings/KEY_RING_ID/cryptoKeys/CRYPTO_KEY_ID
 ```
 
 To create a Google-default-encrypted database:
 
-```
+```bash
 gcloud firestore databases clone --encryption-type=google-default-encryption
 ```
 
 To create a database using the same encryption settings as the database:
 
-```
+```bash
 gcloud firestore databases clone --encryption-type=use-source-encryption
 ```
 
@@ -115,10 +115,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore databases clone
 ```
 
-```
+```bash
 gcloud beta firestore databases clone
 ```

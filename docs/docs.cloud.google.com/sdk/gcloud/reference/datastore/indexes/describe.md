@@ -22,7 +22,7 @@ EXAMPLES
 
 To describe the index with id `exampleIndexId` , run:
 
-```
+```bash
 gcloud datastore indexes describe exampleIndexId
 ```
 
@@ -59,10 +59,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha datastore indexes describe
 ```
 
-```
+```bash
 gcloud beta datastore indexes describe
 ```

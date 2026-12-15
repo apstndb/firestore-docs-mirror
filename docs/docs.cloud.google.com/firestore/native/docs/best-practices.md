@@ -49,7 +49,7 @@ The main contributor to write latency is index fanout. The best practices to red
 
 - Set [collection-level index exemptions](https://docs.cloud.google.com/firestore/native/docs/query-data/indexing#add_a_collection-level_exemption) . An easy default is to disable Descending & Array indexing. Removing unused indexed values will also lower [storage costs](https://docs.cloud.google.com/firestore/pricing#storage-size) .
 
-- Reduce the number of documents in a transaction. For writing a large number of documents, consider using a bulk writer instead of the atomic batch writer.
+- Reduce the number of documents in a transaction. For writing a large number of documents, consider using a bulk writer instead of the atomic batch writer. For documents larger than 1 MiB, use parallelized individual writes with bounded concurrency instead of `BulkWriter` . For details, see [Write large documents in bulk](https://docs.cloud.google.com/firestore/native/docs/manage-data/transactions#write-large-documents-in-bulk) .
 
 ### Index exemptions
 
@@ -120,7 +120,7 @@ Avoid queries that skip over recently deleted data. A query may have to skip ove
 
 An example of a workload that might have to skip over a lot of deleted data is one that tries to find the oldest queued work items. The query might look like:
 
-```
+```python
 docs = db.collection('WorkItems').order_by('created').limit(100)
 delete_batch = db.batch()
 for doc in docs.stream():
@@ -133,7 +133,7 @@ Each time this query runs it scans over the index entries for the `created` fiel
 
 To improve the performance, use the `start_at` method to find the best place to start. For example:
 
-```
+```python
 completed_items = db.collection('CompletionStats').document('all stats').get()
 docs = db.collection('WorkItems').start_at(
     {'created': completed_items.get('last_completed')}).order_by(

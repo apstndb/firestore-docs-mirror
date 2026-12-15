@@ -156,7 +156,7 @@ To illustrate, examine the following examples from the point of view of index cr
 
 ##### Web
 
-```
+```javascript
 var citiesRef = db.collection("cities");
 
 citiesRef.doc("SF").set({
@@ -205,7 +205,7 @@ Using these automatically created single-field indexes, you can run simple queri
 
 ##### Web
 
-```
+```javascript
 const stateQuery = citiesRef.where("state", "==", "CA");
 const populationQuery = citiesRef.where("population", "<", 100000);
 const nameQuery = citiesRef.where("name", ">=", "San Francisco");

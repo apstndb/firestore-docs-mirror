@@ -18,13 +18,13 @@ EXAMPLES
 
 To list all Firestore locations with table.
 
-```
+```bash
 gcloud firestore locations list --format="table(locationId, displayName)"
 ```
 
 To list Firestore locations with a filter.
 
-```
+```bash
 gcloud firestore locations list --filter="locationId:us-west1"
 ```
 
@@ -55,10 +55,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore locations list
 ```
 
-```
+```bash
 gcloud beta firestore locations list
 ```

@@ -26,7 +26,7 @@ First, consider how a traditional presence system works in Realtime Database.
 
 ### Web
 
-```
+```javascript
 // Fetch the current user's ID from Firebase Authentication.
 var uid = firebase.auth().currentUser.uid;
 
@@ -96,7 +96,7 @@ Let's take a look at the changes required to fulfill the first issue - updating 
 
 ### Web
 
-```
+```javascript
 // ...
 var userStatusFirestoreRef = firebase.firestore().doc('/status/' + uid);
 
@@ -134,7 +134,7 @@ With these changes we've now ensured that the *local* Firestore state will alway
 
 ### Web
 
-```
+```javascript
 userStatusFirestoreRef.onSnapshot(function(doc) {
     var isOnline = doc.data().state == 'online';
     // ... use isOnline
@@ -147,7 +147,7 @@ Although our application correctly reports online presence to itself, this statu
 
 ### Node.js
 
-```
+```javascript
 const functions = require('firebase-functions/v1');
 const { initializeApp } = require('firebase-admin/app');
 const { getFirestore } = require('firebase-admin/firestore');
@@ -194,7 +194,7 @@ Once you deploy this function, you'll have a complete presence system running wi
 
 ### Web
 
-```
+```javascript
 firebase.firestore().collection('status')
     .where('state', '==', 'online')
     .onSnapshot(function(snapshot) {

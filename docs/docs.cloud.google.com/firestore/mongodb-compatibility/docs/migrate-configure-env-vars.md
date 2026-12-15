@@ -31,7 +31,7 @@ The template configures the following set of environment variables:
 
 Set the following variables before proceeding with other commands in this guide:
 
-```
+```bash
 # General parameters
 PROJECT_ID="PROJECT_ID"
 LOCATION="LOCATION"
@@ -134,7 +134,7 @@ The following templates help to set up environment variables that are specific t
 
 The following variables are specific for MongoDB source databases located in a self-managed cluster (Compute Engine). Set them before proceeding with other commands in this guide:
 
-```
+```bash
 # Google Compute Engine VM MongoDB Parameters
 MONGODB_USERNAME="MONGODB_USERNAME"
 MONGODB_PASSWORD="MONGODB_PASSWORD"
@@ -168,7 +168,7 @@ If you are managing a private MongoDB deployment outside of Compute Engine, Data
 
 The following variables are specific for connecting to MongoDB source databases over a forward-SSH tunnel. Set them before proceeding with other commands in this guide:
 
-```
+```bash
 # MongoDB over an SSH Tunnel Parameters
 MONGODB_USERNAME="MONGODB_USERNAME"
 MONGODB_PASSWORD="MONGODB_PASSWORD"
@@ -213,7 +213,7 @@ Ensure that you have the private SSH key for the Amazon EC2 instance that will p
 
 The following variables are specific for connecting to DocumentDB source databases over a forward-SSH tunnel. Set them before proceeding with other commands in this guide:
 
-```
+```bash
 # DocumentDB over an EC2 SSH Tunnel Parameters
 MONGODB_USERNAME="MONGODB_USERNAME"
 MONGODB_PASSWORD="MONGODB_PASSWORD"
@@ -253,7 +253,7 @@ Replace the following:
 
 The following variables are specific for Azure Cosmos DB source databases. Set them before proceeding with other commands in this guide:
 
-```
+```bash
 # Azure Cosmos DB Parameters
 MONGODB_USERNAME="MONGODB_USERNAME"
 MONGODB_PASSWORD="MONGODB_PASSWORD"
@@ -272,7 +272,7 @@ Replace the following:
 
 The following variables are specific for MongoDB Atlas source databases. Set them before proceeding with other commands in this guide:
 
-```
+```bash
 # MongoDB Atlas Parameters
 MONGODB_USERNAME="MONGODB_USERNAME"
 MONGODB_PASSWORD="MONGODB_PASSWORD"

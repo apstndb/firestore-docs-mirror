@@ -44,10 +44,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore operations
 ```
 
-```
+```bash
 gcloud beta firestore operations
 ```

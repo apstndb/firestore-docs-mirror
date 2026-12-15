@@ -18,7 +18,7 @@ The `distinct(...)` stage has similar syntax as [`select(...)`](https://docs.clo
 
 ##### Node.js
 
-```
+```javascript
 let cities = await db.pipeline()
   .collection("cities")
   .distinct("country")
@@ -34,7 +34,7 @@ cities = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 let cities = await execute(db.pipeline()
   .collection("cities")
   .distinct("country"));
@@ -48,7 +48,7 @@ cities = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let results = try await db.pipeline()
   .collection("books")
   .distinct([
@@ -60,7 +60,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 var cities = db.pipeline()
     .collection("cities")
     .distinct("country")
@@ -77,7 +77,7 @@ cities = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> cities;
 cities = db.pipeline()
         .collection("cities")
@@ -94,7 +94,7 @@ cities = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 cities = client.pipeline().collection("cities").distinct("country").execute()
@@ -109,7 +109,7 @@ cities = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot cities1 =
     firestore.pipeline().collection("cities").distinct("country").execute().get();
 
@@ -124,7 +124,7 @@ Pipeline.Snapshot cities2 =
 
 ##### Go
 
-```
+```go
 cities1, err := client.Pipeline().Collection("cities").Distinct(firestore.Fields("country")).Execute(ctx).Results().GetAll()
 if err != nil {
     fmt.Fprintf(w, "GetAll failed: %v", err)
@@ -153,7 +153,7 @@ For example, to get a list of every country in the following `cities` collection
 
 ### Node.js
 
-```
+```javascript
 await db.collection("cities").doc("SF").set({name: "San Francisco", state: "CA", country: "USA"});
 await db.collection("cities").doc("LA").set({name: "Los Angeles", state: "CA", country: "USA"});
 await db.collection("cities").doc("NY").set({name: "New York", state: "NY", country: "USA"});
@@ -165,7 +165,7 @@ Distinct countries can be found using:
 
 ### Node.js
 
-```
+```javascript
 const cities = await db.pipeline()
   .collection("/cities")
   .distinct("country")
@@ -174,7 +174,7 @@ const cities = await db.pipeline()
 
 which generates the following result:
 
-```
+```javascript
 { country: "USA" }
 { country: "Canada" }
 { country: "Mexico" }
@@ -186,7 +186,7 @@ You can also find the distinct combinations of multiple fields, or more complica
 
 ### Node.js
 
-```
+```javascript
 const cities = await db.pipeline()
   .collection("/cities")
   .distinct(
@@ -197,7 +197,7 @@ const cities = await db.pipeline()
 
 to get:
 
-```
+```javascript
 { country: "USA", normalized_state: "ca" }
 { country: "USA", normalized_state: "ny" }
 { country: "Canada", normalized_state: null }

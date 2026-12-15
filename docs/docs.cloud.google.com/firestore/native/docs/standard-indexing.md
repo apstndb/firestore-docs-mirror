@@ -286,7 +286,7 @@ More detailed instructions follow:
 
 2.  Determine the Firestore resource path of your index:
 
-    ```
+    ```bash
     export INDEX_RESOURCE_PATH=$(echo '"projects/${google_datastore_index.datastore-index-resource-name.project}/databases/(default)/collectionGroups/${google_datastore_index.datastore-index-resource-name.kind}/indexes/${google_datastore_index.datastore-index-resource-name.index_id}"' | terraform console | tr -d '"')
     ```
 
@@ -294,7 +294,7 @@ More detailed instructions follow:
 
 3.  Import your existing Datastore mode index to the `google_firestore_index` resource you created above:
 
-    ```
+    ```bash
     terraform import google_firestore_index.firestore-index-resource-name $INDEX_RESOURCE_PATH
     ```
 
@@ -306,7 +306,7 @@ More detailed instructions follow:
 
 5.  Remove the existing `google_datastore_index` resource from Terraform state:
 
-    ```
+    ```bash
     terraform state rm google_datastore_index.datastore-index-resource-name
     ```
 
@@ -326,7 +326,7 @@ More detailed instructions follow:
 
 7.  Once you are satisfied with the Terraform plan output, run:
 
-    ```
+    ```bash
     terraform apply
     ```
 

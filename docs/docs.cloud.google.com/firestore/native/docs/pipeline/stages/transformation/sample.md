@@ -21,7 +21,7 @@ There are two supported modes:
 
 ### Web
 
-```
+```javascript
 let results;
 
 // Get a sample of 100 documents in a database
@@ -43,7 +43,7 @@ results = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 var results: Pipeline.Snapshot
 
 // Get a sample of 100 documents in a database
@@ -65,7 +65,7 @@ results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 var results: Task<Pipeline.Snapshot>
 
 // Get a sample of 100 documents in a database
@@ -87,7 +87,7 @@ results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results;
 
 // Get a sample of 100 documents in a database
@@ -109,7 +109,7 @@ results = db.pipeline()
 
 ##### Python
 
-```
+```python
 # Get a sample of 100 documents in a database
 results = client.pipeline().database().sample(100).execute()
 
@@ -128,7 +128,7 @@ results = (
 
 ##### Java
 
-```
+```java
 // Get a sample of 100 documents in a database
 Pipeline.Snapshot results1 = firestore.pipeline().database().sample(100).execute().get();
 
@@ -147,7 +147,7 @@ Pipeline.Snapshot results2 =
 
 ##### Go
 
-```
+```go
 // Get a sample of 100 documents in a database
 results1, err := client.Pipeline().Database().Sample(firestore.WithDocLimit(100)).Execute(ctx).Results().GetAll()
 if err != nil {
@@ -180,7 +180,7 @@ For example, for the following collection:
 
 ### Node.js
 
-```
+```javascript
 await db.collection("cities").doc("SF").set({name: "San Francsico", state: "California"});
 await db.collection("cities").doc("NYC").set({name: "New York City", state: "New York"});
 await db.collection("cities").doc("CHI").set({name: "Chicago", state: "Illinois"});
@@ -190,7 +190,7 @@ The sample stage in document mode can be used to retrieve a non-deterministic su
 
 ### Node.js
 
-```
+```javascript
 const sampled = await db.pipeline()
     .collection("/cities")
     .sample(1)
@@ -199,7 +199,7 @@ const sampled = await db.pipeline()
 
 In this example, only 1 document at random would be returned at random.
 
-```
+```javascript
   { name: "New York City", state: "New York" }
 ```
 
@@ -207,7 +207,7 @@ If the supplied number is greater than the total number of documents returned, a
 
 ### Node.js
 
-```
+```javascript
 const sampled = await db.pipeline()
     .collection("/cities")
     .sample(5)
@@ -216,7 +216,7 @@ const sampled = await db.pipeline()
 
 This will result in the following documents:
 
-```
+```javascript
   { name: "New York City", state: "New York" }
   { name: "Chicago", state: "Illinois" }
   { name: "San Francisco", state: "California" }
@@ -232,7 +232,7 @@ For example, for the following collection:
 
 ### Node.js
 
-```
+```javascript
 await db.collection("cities").doc("SF").set({name: "San Francsico", state: "California"});
 await db.collection("cities").doc("NYC").set({name: "New York City", state: "New York"});
 await db.collection("cities").doc("CHI").set({name: "Chicago", state: "Illinois"});
@@ -243,7 +243,7 @@ The sample stage in percent mode can be used to retrieve (on average) 50% of the
 
 ### Node.js
 
-```
+```javascript
   const sampled = await db.pipeline()
     .collection("/cities")
     .sample({ percent: 0.5 })
@@ -252,7 +252,7 @@ The sample stage in percent mode can be used to retrieve (on average) 50% of the
 
 This will result in a non-deterministic sample of (on average) 50% of documents from the `cities` collection. The following is one possible output.
 
-```
+```javascript
   { name: "New York City", state: "New York" }
   { name: "Chicago", state: "Illinois" }
 ```
@@ -263,7 +263,7 @@ In percent mode, because each document has the same probability of being selecte
 
 ### Web
 
-```
+```javascript
 // Get a sample of on average 50% of the documents in the database
 const results = await execute(db.pipeline()
   .database()
@@ -273,7 +273,7 @@ const results = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 // Get a sample of on average 50% of the documents in the database
 let results = try await db.pipeline()
   .database()
@@ -283,7 +283,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Get a sample of on average 50% of the documents in the database
 val results = db.pipeline()
     .database()
@@ -293,7 +293,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 // Get a sample of on average 50% of the documents in the database
 Task<Pipeline.Snapshot> results = db.pipeline()
     .database()
@@ -303,7 +303,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_stages import SampleOptions
 
 # Get a sample of on average 50% of the documents in the database
@@ -314,7 +314,7 @@ results = (
 
 ##### Java
 
-```
+```java
 // Get a sample of on average 50% of the documents in the database
 Pipeline.Snapshot results =
     firestore.pipeline().database().sample(Sample.withPercentage(0.5)).execute().get();
@@ -322,7 +322,7 @@ Pipeline.Snapshot results =
 
 ##### Go
 
-```
+```go
 // Get a sample of on average 50% of the documents in the database
 snapshot := client.Pipeline().
     Database().

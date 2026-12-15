@@ -94,7 +94,7 @@ To create a unique index, add the `--unique` flag.
 
 Use the [`google_firestore_index`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/firestore_index) resource.
 
-```
+```terraform
 resource "google_firestore_index" "index" {
   database    = "DATABASE_ID"
   collection  = "COLLECTION"

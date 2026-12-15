@@ -22,7 +22,7 @@ This stage behaves similar to `CROSS JOIN UNNEST(...)` in many SQL systems.
 
 ### Node.js
 
-```
+```javascript
 const userScore = await db.pipeline()
     .collection("/users")
     .unnest(field("scores").as("userScore"), /* index_field= */ "attempt")
@@ -39,7 +39,7 @@ For example, for the following collection:
 
 ### Node.js
 
-```
+```javascript
 await db.collection("users").add({name: "foo", scores: [5, 4], userScore: 0});
 await db.collection("users").add({name: "bar", scores: [1, 3], attempt: 5});
 ```
@@ -48,7 +48,7 @@ The `unnest` stage can be used to extract each individual score per user.
 
 ### Node.js
 
-```
+```javascript
 const userScore = await db.pipeline()
     .collection("/users")
     .unnest(field("scores").as("userScore"), /* index_field= */ "attempt")
@@ -57,7 +57,7 @@ const userScore = await db.pipeline()
 
 In this case, `userScore` and `attempt` are both overwritten.
 
-```
+```javascript
   {name: "foo", scores: [5, 4], userScore: 5, attempt: 0}
   {name: "foo", scores: [5, 4], userScore: 4, attempt: 1}
   {name: "bar", scores: [1, 3], userScore: 1, attempt: 0}
@@ -68,7 +68,7 @@ In this case, `userScore` and `attempt` are both overwritten.
 
 ##### Swift
 
-```
+```swift
 let results = try await db.pipeline()
   .database()
   .unnest(Field("arrayField").as("unnestedArrayField"), indexField: "index")
@@ -77,7 +77,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val results = db.pipeline()
     .database()
     .unnest(field("arrayField").alias("unnestedArrayField"), UnnestOptions().withIndexField("index"))
@@ -86,7 +86,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results = db.pipeline()
     .database()
     .unnest(field("arrayField").alias("unnestedArrayField"), new UnnestOptions().withIndexField("index"))
@@ -95,7 +95,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 from google.cloud.firestore_v1.pipeline_stages import UnnestOptions
 
@@ -112,7 +112,7 @@ results = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot results =
     firestore
         .pipeline()
@@ -124,7 +124,7 @@ Pipeline.Snapshot results =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Database().
     UnnestWithAlias("arrayField", "unnestedArrayField", firestore.WithUnnestIndexField("index")).
@@ -139,7 +139,7 @@ For example, for the following collection:
 
 ### Node.js
 
-```
+```javascript
 await db.collection("users").add({name: "foo", scores: 1});
 await db.collection("users").add({name: "bar", scores: null});
 await db.collection("users").add({name: "qux", scores: {backupScores: 1}});
@@ -149,7 +149,7 @@ The `unnest` stage can be used to extract each individual score per user.
 
 ### Node.js
 
-```
+```javascript
 const userScore = await db.pipeline()
     .collection("/users")
     .unnest(field("scores").as("userScore"), /* index_field= */ "attempt")
@@ -158,7 +158,7 @@ const userScore = await db.pipeline()
 
 This produces the following documents with `attempt` set to `NULL` .
 
-```
+```javascript
   { name: "foo", scores: 1, attempt: null }
   { name: "bar", scores: null, attempt: null }
   { name: "qux", scores: { backupScores: 1 }, attempt: null }
@@ -172,7 +172,7 @@ For example, for the following collection:
 
 ### Node.js
 
-```
+```javascript
 await db.collection("users").add({name: "foo", scores: [5, 4]});
 await db.collection("users").add({name: "bar", scores: []});
 ```
@@ -181,7 +181,7 @@ The `unnest` stage can be used to extract each individual score per user.
 
 ### Node.js
 
-```
+```javascript
 const userScore = await db.pipeline()
     .collection("/users")
     .unnest(field("scores").as("userScore"), /* index_field= */ "attempt")
@@ -190,7 +190,7 @@ const userScore = await db.pipeline()
 
 This produces the following documents with user `bar` missing from the output.
 
-```
+```javascript
   {name: "foo", scores: [5, 4], userScore: 5, attempt: 0}
   {name: "foo", scores: [5, 4], userScore: 4, attempt: 1}
 ```
@@ -199,7 +199,7 @@ In order to return documents with empty arrays as well, you can wrap the unneste
 
 ### Node.js
 
-```
+```javascript
 const userScore = await db.pipeline()
     .collection("/users")
     .unnest(
@@ -214,7 +214,7 @@ const userScore = await db.pipeline()
 
 This will now return document with user `bar` .
 
-```
+```javascript
   {name: "foo", scores: [5, 4], userScore: 5, attempt: 0}
   {name: "foo", scores: [5, 4], userScore: 4, attempt: 1}
   {name: "bar", scores: [], userScore: [], attempt: 0}
@@ -224,7 +224,7 @@ This will now return document with user `bar` .
 
 ##### Node.js
 
-```
+```javascript
 // Input
     // { identifier : 1, neighbors: [ "Alice", "Cathy" ] }
     // { identifier : 2, neighbors: []                   }
@@ -243,7 +243,7 @@ This will now return document with user `bar` .
 
 ##### Swift
 
-```
+```swift
 // Input
 // { identifier : 1, neighbors: [ "Alice", "Cathy" ] }
 // { identifier : 2, neighbors: []                   }
@@ -262,7 +262,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Input
 // { identifier : 1, neighbors: [ "Alice", "Cathy" ] }
 // { identifier : 2, neighbors: []                   }
@@ -281,7 +281,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 // Input
 // { identifier : 1, neighbors: [ "Alice", "Cathy" ] }
 // { identifier : 2, neighbors: []                   }
@@ -300,7 +300,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 from google.cloud.firestore_v1.pipeline_stages import UnnestOptions
 
@@ -329,7 +329,7 @@ results = (
 
 ##### Java
 
-```
+```java
 // Input
 // { "identifier" : 1, "neighbors": [ "Alice", "Cathy" ] }
 // { "identifier" : 2, "neighbors": []                   }
@@ -353,7 +353,7 @@ Pipeline.Snapshot results =
 
 ##### Go
 
-```
+```go
 // Input
 // { "identifier" : 1, "neighbors": [ "Alice", "Cathy" ] }
 // { "identifier" : 2, "neighbors": []                   }
@@ -384,7 +384,7 @@ For example, for the following collection:
 
 ### Node.js
 
-```
+```javascript
 await db.collection("users").add({name: "foo", record: [{scores: [5, 4], avg: 4.5}, {scores: [1, 3], old_avg: 2}]});
 ```
 
@@ -392,7 +392,7 @@ The `unnest(...)` stage can be used sequentially to extract the innermost array.
 
 ### Node.js
 
-```
+```javascript
 const userScore = await db.pipeline()
     .collection("/users")
     .unnest(field("record").as("record"))
@@ -402,7 +402,7 @@ const userScore = await db.pipeline()
 
 This produces the following documents:
 
-```
+```javascript
   { name: "foo", record: [{ scores: [5, 4], avg: 4.5 }], userScore: 5, attempt: 0 }
   { name: "foo", record: [{ scores: [5, 4], avg: 4.5 }], userScore: 4, attempt: 1 }
   { name: "foo", record: [{ scores: [1, 3], avg: 2 }], userScore: 1, attempt: 0 }

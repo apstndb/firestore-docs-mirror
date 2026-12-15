@@ -42,7 +42,7 @@ The following differences apply to naming parts of your data model.
 
 ### `_id` field
 
-- The top-level `_id` field must be an ObjectId, String, 64-bit integer, 32-bit integer, Double, Binary, or Object. Other BSON types are not supported.
+- The top-level `_id` field must be an ObjectId, String, 64-bit integer, 32-bit integer, Double, Binary, Boolean, or Object. Other BSON types are not supported.
 
 ## Values
 

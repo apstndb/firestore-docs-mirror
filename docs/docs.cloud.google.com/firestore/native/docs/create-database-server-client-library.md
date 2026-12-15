@@ -44,7 +44,7 @@ Add the Firestore Java library to your app:
 
 - **Using Maven:**
 
-  ```
+  ```xml
   <dependencyManagement>
     <dependencies>
       <dependency>
@@ -90,7 +90,7 @@ Add the Firestore Python library to your app:
 > source env/bin/activate
 > ```
 
-```
+```python
 pip install --upgrade google-cloud-firestore
 ```
 
@@ -98,7 +98,7 @@ pip install --upgrade google-cloud-firestore
 
 Add the Firestore Node.js library to your app:
 
-```
+```javascript
 npm install --save @google-cloud/firestore
 ```
 
@@ -106,13 +106,13 @@ npm install --save @google-cloud/firestore
 
 Install the Firestore Go library:
 
-```
+```go
 go get cloud.google.com/go/firestore
 ```
 
 Add the Firestore Go library to your app:
 
-```
+```go
 import "cloud.google.com/go/firestore"
 ```
 
@@ -122,7 +122,7 @@ import "cloud.google.com/go/firestore"
 
 2.  Add the Firestore PHP library to your app:
 
-    ```
+    ```php
     composer require google/cloud-firestore
     ```
 
@@ -130,7 +130,7 @@ import "cloud.google.com/go/firestore"
 
 1.  Add the Firestore C# library to your app in your `.csproj` file:
 
-    ```
+    ```c#
     <ItemGroup>
       <PackageReference Include="Google.Cloud.Firestore" Version="1.1.0-beta01" />
     </ItemGroup>
@@ -138,7 +138,7 @@ import "cloud.google.com/go/firestore"
 
 2.  Add the following to your `Program.cs` file:
 
-    ```
+    ```c#
     using Google.Cloud.Firestore;
     ```
 
@@ -146,13 +146,13 @@ import "cloud.google.com/go/firestore"
 
 1.  Add the Firestore Ruby library to your app in your `Gemfile` :
 
-    ```
+    ```ruby
     gem "google-cloud-firestore"
     ```
 
 2.  Install dependencies from your `Gemfile` using:
 
-    ```
+    ```ruby
     bundle install
     ```
 
@@ -162,12 +162,12 @@ Initialize an instance of Firestore:
 
 ##### Java
 
-```
+```java
 import com.google.cloud.firestore.Firestore;
 import com.google.cloud.firestore.FirestoreOptions;
 ```
 
-```
+```java
 FirestoreOptions firestoreOptions =
     FirestoreOptions.getDefaultInstance().toBuilder()
         .setProjectId(projectId)
@@ -178,7 +178,7 @@ Firestore db = firestoreOptions.getService();
 
 ##### Python
 
-```
+```python
 from google.cloud import firestore
 
 # The `project` parameter is optional and represents which project the client
@@ -189,7 +189,7 @@ db = firestore.Client(project="my-project-id")
 
 ##### Python (Async)
 
-```
+```python
 from google.cloud import firestore
 
 # The `project` parameter is optional and represents which project the client
@@ -200,7 +200,7 @@ db = firestore.AsyncClient(project="my-project-id")
 
 ##### Node.js
 
-```
+```javascript
 const Firestore = require('@google-cloud/firestore');
 
 const db = new Firestore({
@@ -211,7 +211,7 @@ const db = new Firestore({
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "flag"
@@ -239,7 +239,7 @@ func createClient(ctx context.Context) *firestore.Client {
 
 ##### PHP
 
-```
+```php
 use Google\Cloud\Firestore\FirestoreClient;
 
 /**
@@ -272,7 +272,7 @@ Console.WriteLine("Created Cloud Firestore client with project ID: {0}", project
 
 ##### Ruby
 
-```
+```ruby
 require "google/cloud/firestore"
 
 # The `project_id` parameter is optional and represents which project the

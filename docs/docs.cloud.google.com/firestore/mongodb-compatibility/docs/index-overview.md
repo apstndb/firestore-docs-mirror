@@ -64,7 +64,7 @@ If you insert a document with missing fields for the unique index, the index set
 
 For example, with this index:
 
-```
+```bash
 db.cities.createIndex( { "name": 1 }, { unique: true } )
 ```
 
@@ -80,13 +80,13 @@ This type of index does **not** enforce that an array has unique values within a
 
 For example, with a unique index:
 
-```
+```bash
 db.collection.createIndex( { "tags": 1 }, { unique: true } )
 ```
 
 The following document is valid to insert:
 
-```
+```json
 {
   "_id": 1,
   "tags": [ "news", "tech", "news", "music" ]
@@ -97,7 +97,7 @@ The index permits duplicate values ( `"news"` ) within the same array of a singl
 
 If you attempt to insert a second document with a duplicate element, the operation fails:
 
-```
+```json
 {
   "_id": 2,
   "tags": [ "sports", "music" ]

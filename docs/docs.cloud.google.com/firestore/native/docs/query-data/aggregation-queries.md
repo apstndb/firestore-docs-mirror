@@ -32,7 +32,7 @@ The following `count()` aggregation returns the total number of cities in the `c
 
 ### Web version 9
 
-```
+```javascript
 const coll = collection(db, "cities");
 const snapshot = await getCountFromServer(coll);
 console.log('count: ', snapshot.data().count);
@@ -42,7 +42,7 @@ console.log('count: ', snapshot.data().count);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let query = db.collection("cities")
 let countQuery = query.count
 do {
@@ -57,7 +57,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRCollectionReference *query = [self.db collectionWithPath:@"cities"];
 [query.count aggregationWithSource:FIRAggregateSourceServer
                         completion:^(FIRAggregateQuerySnapshot *snapshot,
@@ -72,7 +72,7 @@ FIRCollectionReference *query = [self.db collectionWithPath:@"cities"];
 
 ##### Java Android
 
-```
+```java
 Query query = db.collection("cities");
 AggregateQuery countQuery = query.count();
 countQuery.get(AggregateSource.SERVER).addOnCompleteListener(new OnCompleteListener<AggregateQuerySnapshot>() {
@@ -91,7 +91,7 @@ countQuery.get(AggregateSource.SERVER).addOnCompleteListener(new OnCompleteListe
 
 ##### Kotlin Android
 
-```
+```kotlin
 val query = db.collection("cities")
 val countQuery = query.count()
 countQuery.get(AggregateSource.SERVER).addOnCompleteListener { task ->
@@ -107,7 +107,7 @@ countQuery.get(AggregateSource.SERVER).addOnCompleteListener { task ->
 
 ### Dart
 
-```
+```dart
 // Returns number of documents in users collection
 db.collection("cities").count().get().then(
       (res) => print(res.count),
@@ -117,7 +117,7 @@ db.collection("cities").count().get().then(
 
 ##### Go
 
-```
+```go
 package firestore
 
 import (
@@ -167,7 +167,7 @@ func createCountQuery(w io.Writer, projectID string) error {
 
 ##### Java
 
-```
+```java
 CollectionReference collection = db.collection("cities");
 AggregateQuerySnapshot snapshot = collection.count().get().get();
 System.out.println("Count: " + snapshot.getCount());
@@ -175,7 +175,7 @@ System.out.println("Count: " + snapshot.getCount());
 
 ##### Node.js
 
-```
+```javascript
 const collectionRef = db.collection('cities');
 const snapshot = await collectionRef.count().get();
 console.log(snapshot.data().count);
@@ -183,7 +183,7 @@ console.log(snapshot.data().count);
 
 ##### Python
 
-```
+```python
 from google.cloud import firestore
 from google.cloud.firestore_v1 import aggregation
 from google.cloud.firestore_v1.base_query import FieldFilter
@@ -214,7 +214,7 @@ The `count()` aggregation takes into account any filters on the query and any `l
 
 ### Web version 9
 
-```
+```javascript
 const coll = collection(db, "cities");
 const q = query(coll, where("state", "==", "CA"));
 const snapshot = await getCountFromServer(q);
@@ -225,7 +225,7 @@ console.log('count: ', snapshot.data().count);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let query = db.collection("cities").whereField("state", isEqualTo: "CA")
 let countQuery = query.count
 do {
@@ -240,7 +240,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRQuery *query =
     [[self.db collectionWithPath:@"cities"]
                  queryWhereField:@"state"
@@ -258,7 +258,7 @@ FIRQuery *query =
 
 ##### Java Android
 
-```
+```java
 Query query = db.collection("cities").whereEqualTo("state", "CA");
 AggregateQuery countQuery = query.count();
 countQuery.get(AggregateSource.SERVER).addOnCompleteListener(new OnCompleteListener<AggregateQuerySnapshot>() {
@@ -277,7 +277,7 @@ countQuery.get(AggregateSource.SERVER).addOnCompleteListener(new OnCompleteListe
 
 ##### Kotlin Android
 
-```
+```kotlin
 val query = db.collection("cities").whereEqualTo("state", "CA")
 val countQuery = query.count()
 countQuery.get(AggregateSource.SERVER).addOnCompleteListener { task ->
@@ -293,7 +293,7 @@ countQuery.get(AggregateSource.SERVER).addOnCompleteListener { task ->
 
 ### Dart
 
-```
+```dart
 // This also works with collection queries.
 db.collection("cities").where("capital", isEqualTo: 10).count().get().then(
       (res) => print(res.count),
@@ -303,7 +303,7 @@ db.collection("cities").where("capital", isEqualTo: 10).count().get().then(
 
 ##### Go
 
-```
+```go
 package firestore
 
 import (
@@ -353,7 +353,7 @@ func createCountQuery(w io.Writer, projectID string) error {
 
 ##### Java
 
-```
+```java
 CollectionReference collection = db.collection("cities");
 Query query = collection.whereEqualTo("state", "CA");
 AggregateQuerySnapshot snapshot = query.count().get().get();
@@ -362,7 +362,7 @@ System.out.println("Count: " + snapshot.getCount());
 
 ##### Node.js
 
-```
+```javascript
 const collectionRef = db.collection('cities');
 const query = collectionRef.where('state', '==', 'CA');
 const snapshot = await query.count().get();
@@ -371,7 +371,7 @@ console.log(snapshot.data().count);
 
 ##### Python
 
-```
+```python
 from google.cloud import firestore
 from google.cloud.firestore_v1 import aggregation
 from google.cloud.firestore_v1.base_query import FieldFilter
@@ -404,7 +404,7 @@ Use the `sum()` aggregation to return the total sum of numeric values that match
 
 ### Web version 9
 
-```
+```javascript
 const coll = collection(firestore, 'cities');
 const snapshot = await getAggregateFromServer(coll, {
   totalPopulation: sum('population')
@@ -417,7 +417,7 @@ console.log('totalPopulation: ', snapshot.data().totalPopulation);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let query = db.collection("cities")
 let aggregateQuery = query.aggregate([AggregateField.sum("population")])
 do {
@@ -432,7 +432,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRQuery *query = [self.db collectionWithPath:@"cities"];
 FIRAggregateQuery *aggregateQuery = [query aggregate:@[
     [FIRAggregateField aggregateFieldForSumOfField:@"population"]]];
@@ -449,7 +449,7 @@ FIRAggregateQuery *aggregateQuery = [query aggregate:@[
 
 ##### Java Android
 
-```
+```java
 Query query = db.collection("cities");
 AggregateQuery aggregateQuery = query.aggregate(AggregateField.sum("population"));
 aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener(new OnCompleteListener<AggregateQuerySnapshot>() {
@@ -468,7 +468,7 @@ aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener(new OnCompleteL
 
 ##### Kotlin Android
 
-```
+```kotlin
 val query = db.collection("cities")
 val aggregateQuery = query.aggregate(AggregateField.sum("population"))
 aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener { task ->
@@ -484,7 +484,7 @@ aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener { task ->
 
 ### Dart
 
-```
+```dart
 db.collection("cities").aggregate(sum("population")).get().then(
       (res) => print(res.getAverage("population")),
       onError: (e) => print("Error completing: $e"),
@@ -493,7 +493,7 @@ db.collection("cities").aggregate(sum("population")).get().then(
 
 ##### Java
 
-```
+```java
 collection = db.collection("cities");
 snapshot = collection.aggregate(sum("population")).get().get();
 System.out.println("Sum: " + snapshot.get(sum("population")));
@@ -501,7 +501,7 @@ System.out.println("Sum: " + snapshot.get(sum("population")));
 
 ##### Node.js
 
-```
+```javascript
 const coll = firestore.collection('cities');
 const sumAggregateQuery = coll.aggregate({
          totalPopulation: AggregateField.sum('population'),
@@ -513,7 +513,7 @@ console.log('totalPopulation: ', snapshot.data().totalPopulation);
 
 ##### Python
 
-```
+```javascript
 collection_ref = client.collection("users")
 aggregate_query = aggregation.AggregationQuery(collection_ref)
 
@@ -527,7 +527,7 @@ for result in results:
 
 ##### Go
 
-```
+```javascript
 func createSumQuery(w io.Writer, projectID string) error {
   ctx := context.Background()
   client, err := firestore.NewClient(ctx, projectID)
@@ -560,7 +560,7 @@ The `sum()` aggregation takes into account any filters on the query and any limi
 
 ### Web version 9
 
-```
+```javascript
 const coll = collection(firestore, 'cities');
 const q = query(coll, where('capital', '==', true));
 const snapshot = await getAggregateFromServer(q, {
@@ -574,7 +574,7 @@ console.log('totalPopulation: ', snapshot.data().totalPopulation);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let query = db.collection("cities").whereField("capital", isEqualTo: true)
 let aggregateQuery = query.aggregate([AggregateField.sum("population")])
 do {
@@ -589,7 +589,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRQuery *query = [[self.db collectionWithPath:@"cities"]
                    queryWhereFilter:[FIRFilter filterWhereField:@"capital" isEqualTo:@YES]];
 FIRAggregateQuery *aggregateQuery = [query aggregate:@[
@@ -607,7 +607,7 @@ FIRAggregateQuery *aggregateQuery = [query aggregate:@[
 
 ##### Java Android
 
-```
+```java
 Query query = db.collection("cities").whereEqualTo("capital", true);
 AggregateQuery aggregateQuery = query.aggregate(AggregateField.sum("population"));
 aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener(new OnCompleteListener<AggregateQuerySnapshot>() {
@@ -626,7 +626,7 @@ aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener(new OnCompleteL
 
 ##### Kotlin Android
 
-```
+```kotlin
 val query = db.collection("cities").whereEqualTo("capital", true)
 val aggregateQuery = query.aggregate(AggregateField.sum("population"))
 aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener { task ->
@@ -642,7 +642,7 @@ aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener { task ->
 
 ### Dart
 
-```
+```dart
 db
     .collection("cities")
     .where("capital", isEqualTo: true)
@@ -656,7 +656,7 @@ db
 
 ##### Java
 
-```
+```javascript
 collection = db.collection("cities");
 query = collection.whereEqualTo("state", "CA");
 snapshot = query.aggregate(sum("population")).get().get();
@@ -665,7 +665,7 @@ System.out.println("Sum: " + snapshot.get(sum("population")));
 
 ##### Node.js
 
-```
+```javascript
 const coll = firestore.collection('cities');
 const q = coll.where("capital", "==", true);
 const sumAggregateQuery = q.aggregate({
@@ -678,7 +678,7 @@ console.log('totalPopulation: ', snapshot.data().totalPopulation);
 
 ##### Python
 
-```
+```javascript
 collection_ref = client.collection("users")
 query = collection_ref.where(filter=FieldFilter("people", "==", "Matthew"))
 aggregate_query = aggregation.AggregationQuery(query)
@@ -693,7 +693,7 @@ for result in results:
 
 ##### Go
 
-```
+```javascript
 func createSumQuery(w io.Writer, projectID string) error {
   ctx := context.Background()
   client, err := firestore.NewClient(ctx, projectID)
@@ -728,7 +728,7 @@ Use the `average()` aggregation to return the average of numeric values that mat
 
 ### Web version 9
 
-```
+```javascript
 const coll = collection(firestore, 'cities');
 const snapshot = await getAggregateFromServer(coll, {
   averagePopulation: average('population')
@@ -741,7 +741,7 @@ console.log('averagePopulation: ', snapshot.data().averagePopulation);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let query = db.collection("cities")
 let aggregateQuery = query.aggregate([AggregateField.average("population")])
 do {
@@ -756,7 +756,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRQuery *query = [self.db collectionWithPath:@"cities"];
 FIRAggregateQuery *aggregateQuery = [query aggregate:@[
     [FIRAggregateField aggregateFieldForAverageOfField:@"population"]]];
@@ -773,7 +773,7 @@ FIRAggregateQuery *aggregateQuery = [query aggregate:@[
 
 ##### Java Android
 
-```
+```java
 Query query = db.collection("cities");
 AggregateQuery aggregateQuery = query.aggregate(AggregateField.average("population"));
 aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener(new OnCompleteListener<AggregateQuerySnapshot>() {
@@ -792,7 +792,7 @@ aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener(new OnCompleteL
 
 ##### Kotlin Android
 
-```
+```kotlin
 val query = db.collection("cities")
 val aggregateQuery = query.aggregate(AggregateField.average("population"))
 aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener { task ->
@@ -808,7 +808,7 @@ aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener { task ->
 
 ### Dart
 
-```
+```dart
 db.collection("cities").aggregate(average("population")).get().then(
       (res) => print(res.getAverage("population")),
       onError: (e) => print("Error completing: $e"),
@@ -817,7 +817,7 @@ db.collection("cities").aggregate(average("population")).get().then(
 
 ##### Java
 
-```
+```java
 collection = db.collection("cities");
 snapshot = collection.aggregate(average("population")).get().get();
 System.out.println("Average: " + snapshot.get(average("population")));
@@ -825,7 +825,7 @@ System.out.println("Average: " + snapshot.get(average("population")));
 
 ##### Node.js
 
-```
+```javascript
 const coll = firestore.collection('cities');
 const averageAggregateQuery = coll.aggregate({
         averagePopulation: AggregateField.average('population'),
@@ -837,7 +837,7 @@ console.log('averagePopulation: ', snapshot.data().averagePopulation);
 
 ##### Python
 
-```
+```javascript
 collection_ref = client.collection("users")
 aggregate_query = aggregation.AggregationQuery(collection_ref)
 
@@ -851,7 +851,7 @@ for result in results:
 
 ##### Go
 
-```
+```javascript
 func createAvgQuery(w io.Writer, projectID string) error {
   ctx := context.Background()
   client, err := firestore.NewClient(ctx, projectID)
@@ -884,7 +884,7 @@ The `average()` aggregation takes into account any filters on the query and any 
 
 ### Web version 9
 
-```
+```javascript
 const coll = collection(firestore, 'cities');
 const q = query(coll, where('capital', '==', true));
 const snapshot = await getAggregateFromServer(q, {
@@ -898,7 +898,7 @@ console.log('averagePopulation: ', snapshot.data().averagePopulation);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let query = db.collection("cities").whereField("capital", isEqualTo: true)
 let aggregateQuery = query.aggregate([AggregateField.average("population")])
 do {
@@ -913,7 +913,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRQuery *query = [[self.db collectionWithPath:@"cities"]
                    queryWhereFilter:[FIRFilter filterWhereField:@"capital" isEqualTo:@YES]];
 FIRAggregateQuery *aggregateQuery = [query aggregate:@[
@@ -931,7 +931,7 @@ FIRAggregateQuery *aggregateQuery = [query aggregate:@[
 
 ##### Java Android
 
-```
+```java
 Query query = db.collection("cities").whereEqualTo("capital", true);
 AggregateQuery aggregateQuery = query.aggregate(AggregateField.average("population"));
 aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener(new OnCompleteListener<AggregateQuerySnapshot>() {
@@ -950,7 +950,7 @@ aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener(new OnCompleteL
 
 ##### Kotlin Android
 
-```
+```kotlin
 val query = db.collection("cities").whereEqualTo("capital", true)
 val aggregateQuery = query.aggregate(AggregateField.average("population"))
 aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener { task ->
@@ -966,7 +966,7 @@ aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener { task ->
 
 ### Dart
 
-```
+```dart
 db
     .collection("cities")
     .where("capital", isEqualTo: true)
@@ -980,7 +980,7 @@ db
 
 ##### Java
 
-```
+```java
 collection = db.collection("cities");
 query = collection.whereEqualTo("state", "CA");
 snapshot = query.aggregate(average("population")).get().get();
@@ -989,7 +989,7 @@ System.out.println("Average: " + snapshot.get(average("population")));
 
 ##### Node.js
 
-```
+```javascript
 const coll = firestore.collection('cities');
 const q = coll.where("capital", "==", true);
 const averageAggregateQuery = q.aggregate({
@@ -1002,7 +1002,7 @@ console.log('averagePopulation: ', snapshot.data().averagePopulation);
 
 ##### Python
 
-```
+```javascript
 collection_ref = client.collection("users")
 query = collection_ref.where(filter=FieldFilter("people", "==", "Matthew"))
 aggregate_query = aggregation.AggregationQuery(query)
@@ -1017,7 +1017,7 @@ for result in results:
 
 ##### Go
 
-```
+```javascript
 func createAvgQuery(w io.Writer, projectID string) error {
   ctx := context.Background()
   client, err := firestore.NewClient(ctx, projectID)
@@ -1054,7 +1054,7 @@ The following example performs multiple aggregations in a single aggregation que
 
 ### Web version 9
 
-```
+```javascript
 const coll = collection(firestore, 'cities');
 const snapshot = await getAggregateFromServer(coll, {
   countOfDocs: count(),
@@ -1071,7 +1071,7 @@ console.log('averagePopulation: ', snapshot.data().averagePopulation);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let query = db.collection("cities")
 let aggregateQuery = query.aggregate([
   AggregateField.count(),
@@ -1091,7 +1091,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRQuery *query = [self.db collectionWithPath:@"cities"];
 FIRAggregateQuery *aggregateQuery = [query aggregate:@[
   [FIRAggregateField aggregateFieldForCount],
@@ -1112,7 +1112,7 @@ FIRAggregateQuery *aggregateQuery = [query aggregate:@[
 
 ##### Java Android
 
-```
+```java
 Query query = db.collection("cities");
 AggregateQuery aggregateQuery = query.aggregate(
         AggregateField.count(),
@@ -1136,7 +1136,7 @@ aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener(new OnCompleteL
 
 ##### Kotlin Android
 
-```
+```kotlin
 val query = db.collection("cities")
 val aggregateQuery = query.aggregate(
     AggregateField.count(),
@@ -1158,7 +1158,7 @@ aggregateQuery.get(AggregateSource.SERVER).addOnCompleteListener { task ->
 
 ### Dart
 
-```
+```dart
 db
     .collection("cities")
     .aggregate(
@@ -1179,7 +1179,7 @@ db
 
 ##### Java
 
-```
+```java
 collection = db.collection("cities");
 query = collection.whereEqualTo("state", "CA");
 AggregateQuery aggregateQuery = query.aggregate(count(), sum("population"), average("population"));
@@ -1191,7 +1191,7 @@ System.out.println("Average: " + snapshot.get(average("population")));
 
 ##### Node.js
 
-```
+```javascript
 const coll = firestore.collection('cities');
 const aggregateQuery = coll.aggregate({
     countOfDocs: AggregateField.count(),
@@ -1207,7 +1207,7 @@ console.log('averagePopulation: ', snapshot.data().averagePopulation);
 
 ##### Python
 
-```
+```javascript
 collection_ref = client.collection("users")
 query = collection_ref.where(filter=FieldFilter("people", "==", "Matthew"))
 aggregate_query = aggregation.AggregationQuery(query)
@@ -1222,7 +1222,7 @@ for result in results:
 
 ##### Go
 
-```
+```javascript
 func createMultiAggregationQuery(w io.Writer, projectID string) error {
   ctx := context.Background()
   client, err := firestore.NewClient(ctx, projectID)

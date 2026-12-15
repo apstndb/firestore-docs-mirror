@@ -16,7 +16,7 @@ The migration procedure requires you to create two Datastream connection profile
 
 These steps use the `gcloud datastream connection-profiles create` command. When you create a Datastream connection profile with this command, it returns metadata that is similar to the following example:
 
-```
+```yaml
 metadata:
   '@type': type.googleapis.com/google.cloud.datastream.v1.OperationMetadata
   apiVersion: v1
@@ -29,7 +29,7 @@ name: projects/PROJECT_ID/locations/LOCATION/operations/operation-1747345744961-
 
 You can use the highlighted identifier starting with `operation-` to retrieve the status of the given Datastream operation. For the output example above, the following gcloud CLI command retrieves details about the connection profile creation request:
 
-```
+```bash
 gcloud datastream operations describe \
 operation-1747345744961-63533a26d9ee6-b2386fbf-204c28d6 \
 --location="$LOCATION"
@@ -43,7 +43,7 @@ In the Google Cloud console, go to the **Datastream** page:
 
 When you create a Datastream stream with the `gcloud datastream streams create` command, it returns metadata that is similar to the following example:
 
-```
+```yaml
 metadata:
   '@type': type.googleapis.com/google.cloud.datastream.v1.OperationMetadata
   apiVersion: v1
@@ -56,7 +56,7 @@ metadata:
 
 You can use the highlighted identifier starting with `operation-` to retrieve the status of the given Datastream operation. For the output example above, the following gcloud CLI command retrieves details about the stream creation request:
 
-```
+```bash
 gcloud datastream operations describe \
 operation-1747345744961-63533a26d9ee6-b2386fbf-204c28d6 \
 --location="$LOCATION"
@@ -64,7 +64,7 @@ operation-1747345744961-63533a26d9ee6-b2386fbf-204c28d6 \
 
 To look up the status of an existing stream, use:
 
-```
+```bash
 gcloud datastream streams describe $DATASTREAM_NAME --location=$LOCATION
 ```
 
@@ -92,7 +92,7 @@ The Dead Letter Queue (DLQ) can be directly inspected from Cloud Storage by navi
 
 Assuming that the Dead Letter Queue only contains documents that failed because of retryable errors, you can attempt to drain the queue by running the Dataflow template in a mode that only operates on this queue. To do so, set the `runMode` parameter to `retryDLQ` , as shown in the following example:
 
-```
+```bash
 DLQ_START_TIME="$(date +'%Y%m%d%H%M%S')"
 
 gcloud dataflow flex-template run "dataflow-mongodb-to-firestore-$DLQ_START_TIME" \
@@ -168,7 +168,7 @@ After you've made the modifications to the DLQ files, you can rerun these events
 
 The following command starts a new Dataflow pipeline which will only process the items in the Dead Letter Queue:
 
-```
+```bash
 DLQ_START_TIME="$(date +'%Y%m%d%H%M%S')"
 
 gcloud dataflow flex-template run "dataflow-mongodb-to-firestore-$DLQ_START_TIME" \

@@ -90,7 +90,7 @@ Replace the following:
 
 To create a daily backup schedule, create a [`google_firestore_backup_schedule`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/firestore_backup_schedule) resource.
 
-```
+```terraform
 resource "google_firestore_backup_schedule" "daily-backup" {
   project  = PROJECT_ID
   database = DATABASE_ID
@@ -151,7 +151,7 @@ Replace the following:
 
 To create a weekly backup schedule, create a [`google_firestore_backup_schedule`](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/firestore_backup_schedule) resource.
 
-```
+```terraform
 resource "google_firestore_backup_schedule" "weekly-backup" {
   project  = PROJECT_ID
   database = DATABASE_ID

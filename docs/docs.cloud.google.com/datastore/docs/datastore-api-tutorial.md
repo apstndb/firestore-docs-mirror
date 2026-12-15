@@ -46,19 +46,19 @@ Install client libraries and configure any additional settings for your developm
 
 1.  Clone the TaskList sample application.
 
-    ```
+    ```go
     go get github.com/GoogleCloudPlatform/golang-samples/datastore/tasks
     ```
 
 2.  Change directories to where you cloned the sample:
 
-    ```
+    ```go
     cd $GOPATH/src/github.com/GoogleCloudPlatform/golang-samples/datastore/tasks
     ```
 
 3.  At a command prompt, run the following, where `<project-id>` is the ID of your Google Cloud project.
 
-    ```
+    ```go
     export DATASTORE_PROJECT_ID=<project-id>
     ```
 
@@ -66,7 +66,7 @@ Install client libraries and configure any additional settings for your developm
 
 4.  Run the application!
 
-    ```
+    ```go
     go run tasks.go
     ```
 
@@ -78,25 +78,25 @@ Install client libraries and configure any additional settings for your developm
 
 3.  At a command prompt, extract the download:
 
-    ```
+    ```java
     unzip main.zip
     ```
 
 4.  Change directories to the TaskList application:
 
-    ```
+    ```java
     cd java-datastore-main/samples/snippets
     ```
 
 5.  Run the following, where `<project-id>` is the ID of your Google Cloud project.
 
-    ```
+    ```java
     gcloud config set project <project-id>
     ```
 
 6.  Compile and run the application!
 
-    ```
+    ```java
     mvn clean compile
     mvn exec:java -Dexec.mainClass="com.google.datastore.snippets.TaskList"
     ```
@@ -109,25 +109,25 @@ Install client libraries and configure any additional settings for your developm
 
 3.  Extract the download:
 
-    ```
+    ```javascript
     unzip master.zip
     ```
 
 4.  Change directories to the TaskList application:
 
-    ```
+    ```javascript
     cd nodejs-datastore-master/samples
     ```
 
 5.  Install the dependencies and link the application:
 
-    ```
+    ```javascript
     npm install
     ```
 
 6.  At a command prompt, run the following, where `<project-id>` is the ID of your Google Cloud project.
 
-    ```
+    ```javascript
     export GCLOUD_PROJECT=<project-id>
     ```
 
@@ -135,7 +135,7 @@ Install client libraries and configure any additional settings for your developm
 
 7.  Run the application!
 
-    ```
+    ```javascript
     node tasks.js
     ```
 
@@ -147,25 +147,25 @@ Install client libraries and configure any additional settings for your developm
 
 3.  Extract the download:
 
-    ```
+    ```php
     unzip master.zip
     ```
 
 4.  Change directories to the TaskList application:
 
-    ```
+    ```php
     cd php-docs-samples-master/datastore/tutorial
     ```
 
 5.  Install dependencies.
 
-    ```
+    ```php
     composer install
     ```
 
 6.  Run the application!
 
-    ```
+    ```php
     php src/list_tasks.php
     ```
 
@@ -175,7 +175,7 @@ Install client libraries and configure any additional settings for your developm
 
 2.  Activate a `virtualenv` session.
 
-    ```
+    ```python
     virtualenv venv
     source venv/bin/activate
     ```
@@ -184,25 +184,25 @@ Install client libraries and configure any additional settings for your developm
 
 4.  Extract the download:
 
-    ```
+    ```python
     unzip master.zip
     ```
 
 5.  Change directories to the TaskList application:
 
-    ```
+    ```python
     cd python-docs-samples-master/datastore/cloud-client
     ```
 
 6.  Install dependencies:
 
-    ```
+    ```python
     pip install -r requirements.txt
     ```
 
 7.  Run the application! Use the ID of your Google Cloud project for `<project-id>` .
 
-    ```
+    ```python
     python tasks.py new project-id
     ```
 
@@ -214,25 +214,25 @@ Install client libraries and configure any additional settings for your developm
 
 3.  Extract the download:
 
-    ```
+    ```ruby
     unzip master.zip
     ```
 
 4.  Change directories to the TaskList application:
 
-    ```
+    ```ruby
     cd google-cloud-ruby-master/google-cloud-datastore/samples
     ```
 
 5.  Install the dependencies:
 
-    ```
+    ```ruby
     bundle install
     ```
 
 6.  At a command prompt, run the following, where `<project-id>` is the ID of your Google Cloud project.
 
-    ```
+    ```ruby
     export GOOGLE_CLOUD_PROJECT=<project-id>
     ```
 
@@ -240,7 +240,7 @@ Install client libraries and configure any additional settings for your developm
 
 7.  Run the application!
 
-    ```
+    ```ruby
     bundle exec ruby tasks.rb
     ```
 

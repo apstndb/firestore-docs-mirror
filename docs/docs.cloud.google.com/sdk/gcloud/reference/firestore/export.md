@@ -22,26 +22,26 @@ EXAMPLES
 
 To export all collection groups to `mybucket` in objects prefixed with `my/path` , run:
 
-```
+```bash
 gcloud firestore export gs://mybucket/my/path
 ```
 
 To export a specific set of collections groups asynchronously, run:
 
-```
+```bash
 gcloud firestore export gs://mybucket/my/path --collection-ids='specific collection group1','specific
  collection group2' --async
 ```
 
 To export all collection groups from certain namespace, run:
 
-```
+```bash
 gcloud firestore export gs://mybucket/my/path --namespace-ids='specific namespace id'
 ```
 
 To export from a snapshot at '2023-05-26T10:20:00.00Z', run:
 
-```
+```bash
 gcloud firestore export gs://mybucket/my/path --snapshot-time='2023-05-26T10:20:00.00Z'
 ```
 
@@ -52,7 +52,7 @@ Location where the export files will be stored. Must be a valid Google Cloud Sto
 
 For example:
 
-```
+```bash
 gcloud firestore export gs://mybucket/my/path
 ```
 
@@ -68,7 +68,7 @@ List specifying which collection groups will be included in the operation. When 
 
 For example, to operate on only the `customers` and `orders` collections groups:
 
-```
+```bash
 gcloud firestore export --collection-ids='customers','orders'
 ```
 
@@ -77,7 +77,7 @@ The database to operate on. The default value is `(default)` .
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore export --database='foo'
 ```
 
@@ -88,7 +88,7 @@ This is only supported for Datastore Mode databases.
 
 For example, to operate on only the `customers` and `orders` namespaces:
 
-```
+```bash
 gcloud firestore export --namespaces-ids='customers','orders'
 ```
 
@@ -99,7 +99,7 @@ The timestamp must be in the past, rounded to the minute and not older than `ear
 
 For example, to operate on snapshot time `2023-05-26T10:20:00.00Z` :
 
-```
+```bash
 gcloud firestore export --snapshot-time='2023-05-26T10:20:00.00Z'
 ```
 
@@ -113,10 +113,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore export
 ```
 
-```
+```bash
 gcloud beta firestore export
 ```

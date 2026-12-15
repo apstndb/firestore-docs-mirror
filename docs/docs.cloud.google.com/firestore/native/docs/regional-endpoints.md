@@ -84,7 +84,7 @@ Use the following format to define regional endpoints:
 
 ### Java
 
-```
+```java
     firestore.REGION_NAME.rep.googleapis.com:443
 ```
 
@@ -92,13 +92,13 @@ Make sure that the port number is defined along with the endpoint.
 
 ### Python
 
-```
+```python
     firestore.REGION_NAME.rep.googleapis.com
 ```
 
 ### Go
 
-```
+```go
     firestore.REGION_NAME.rep.googleapis.com:443
 ```
 
@@ -117,7 +117,7 @@ For multi-regional endpoints, use `us` for locations `nam5` and `nam7` , and `eu
 
 ### Java
 
-```
+```java
     firestore.us.rep.googleapis.com:443
     firestore.eu.rep.googleapis.com:443
 ```
@@ -126,14 +126,14 @@ Make sure that the port number is defined along with the endpoint.
 
 ### Python
 
-```
+```python
     firestore.us.rep.googleapis.com
     firestore.eu.rep.googleapis.com
 ```
 
 ### Go
 
-```
+```go
     firestore.us.rep.googleapis.com:443
     firestore.eu.rep.googleapis.com:443
 ```
@@ -152,7 +152,7 @@ Firestore previously supported locational endpoints with the following format:
 
 ### Java
 
-```
+```java
   REGION_NAME-firestore.googleapis.com:443
 ```
 
@@ -160,13 +160,13 @@ Make sure that the port number is defined along with the endpoint.
 
 ### Python
 
-```
+```python
   REGION_NAME-firestore.googleapis.com
 ```
 
 ### Go
 
-```
+```go
   REGION_NAME-firestore.googleapis.com:443
 ```
 

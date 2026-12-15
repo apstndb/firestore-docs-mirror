@@ -35,10 +35,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore locations
 ```
 
-```
+```bash
 gcloud beta firestore locations
 ```

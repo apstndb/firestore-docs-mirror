@@ -66,7 +66,7 @@ To disable PITR, clear the **Enable point-in-time recovery** checkbox from the D
 
 Enable PITR during database creation with the [`gcloud firestore databases create`](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/create) command as follows:
 
-```
+```bash
 gcloud firestore databases create\
   --location=LOCATION\
   [--database=DATABASE_ID; default="(default)"]\
@@ -82,7 +82,7 @@ Replace the values as follows:
 
 You can disable PITR using the [`gcloud firestore databases update`](https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases/update) command as follows:
 
-```
+```bash
 gcloud firestore databases update\
   [--database=DATABASE_ID; default="(default)"]\
   --no-enable-pitr
@@ -155,7 +155,7 @@ You can read PITR data using the client libraries, REST API methods, or Firestor
 
 You must use the `readTime` method in the `ReadOption` class to read PITR data. You cannot use the `ReadOnly` transaction to perform reads. For more information, see [ReadOption](https://github.com/googleapis/java-datastore/blob/main/google-cloud-datastore/src/main/java/com/google/cloud/datastore/ReadOption.java) sample code, for more information.
 
-```
+```java
   Datastore datastore = ...
   Timestamp timestamp = ...
 
@@ -178,7 +178,7 @@ For a complete list of `readTime` examples, see the [GitHub repository](https://
 
 Use PITR read in Datastore mode Python SDK using the `readTime` method or use the `ReadOnly` transaction with `readTime` to perform reads.
 
-```
+```python
   from datetime import datetime, timezone
 
   read_time = datetime.now(tz=timezone.utc)
@@ -228,7 +228,7 @@ Specify the `withReadTime(Instant readTime)` method on the [`DatastoreV1.Read`](
 
 The following code shows how to use the `withReadTime` method for PITR reads.
 
-```
+```java
   com.google.datastore.v1.Query query = ...
     Instant readTime = Instant.ofEpochSecond(1684098540L);
 
@@ -284,7 +284,7 @@ You can clone an existing database at a selected timestamp into a new database:
 
 Use the [`gcloud firestore databases clone`](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/clone) command to clone a database:
 
-```
+```bash
 gcloud firestore databases clone \
 --source-database='SOURCE_DATABASE' \
 --snapshot-time='PITR_TIMESTAMP' \
@@ -301,7 +301,7 @@ Replace the following:
 
 Example:
 
-```
+```bash
 gcloud firestore databases clone \
 --source-database='projects/example-project/databases/(default)' \
 --snapshot-time='2025-06-01T10:20:00.00Z' \
@@ -318,7 +318,7 @@ By default, the cloned database will have the same encryption configuration as t
 
 The following example shows how to configure CMEK encryption for the cloned database:
 
-```
+```bash
 gcloud firestore databases clone \
 --source-database='projects/example-project/databases/(default)' \
 --snapshot-time='2025-06-01T10:20:00.00Z' \
@@ -339,7 +339,7 @@ The PITR export operation supports all filters, including export of all entities
 
     Run the following command to export the database to your bucket.
 
-    ```
+    ```bash
     gcloud firestore export gs://[BUCKET_NAME_PATH] \
         --snapshot-time=[PITR_TIMESTAMP] \
         --collection-ids=[COLLECTION_IDS] \

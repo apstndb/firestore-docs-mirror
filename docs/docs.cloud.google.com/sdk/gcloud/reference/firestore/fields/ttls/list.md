@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command lists all TTL fields for the whole database:
 
-```
+```bash
 gcloud firestore fields ttls list
 ```
 
@@ -88,10 +88,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore fields ttls list
 ```
 
-```
+```bash
 gcloud beta firestore fields ttls list
 ```

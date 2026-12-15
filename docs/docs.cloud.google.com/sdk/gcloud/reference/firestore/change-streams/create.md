@@ -18,13 +18,13 @@ EXAMPLES
 
 To create a database-scoped change stream named `my-stream` in database `my-db` :
 
-```
+```bash
 gcloud firestore change-streams create my-stream --database=my-db --database-scope
 ```
 
 To create a collection-group-scoped change stream named `my-cg-stream` for collection group `my-cg` in database `my-db` with a retention period of 1 day:
 
-```
+```bash
 gcloud firestore change-streams create my-cg-stream --database=my-db --collection-group-scope=my-cg --retention=1d
 ```
 
@@ -50,7 +50,7 @@ The database to operate on. The default value is `(default)` .
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore change-streams create --database='foo'
 ```
 
@@ -67,10 +67,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore change-streams create
 ```
 
-```
+```bash
 gcloud beta firestore change-streams create
 ```

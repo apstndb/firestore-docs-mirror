@@ -22,7 +22,7 @@ EXAMPLES
 
 To cancel the currently-running `exampleOperationId` operation, run:
 
-```
+```bash
 gcloud firestore operations cancel exampleOperationId
 ```
 
@@ -31,13 +31,13 @@ POSITIONAL ARGUMENTS
 `NAME`  
 The unique name of the Operation to cancel, formatted as either the full or relative resource path:
 
-```
+```bash
 projects/my-app-id/databases/(default)/operations/foo
 ```
 
 or:
 
-```
+```bash
 foo
 ```
 
@@ -48,7 +48,7 @@ The database to operate on. The default value is `(default)` .
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore operations cancel --database='foo'
 ```
 
@@ -62,10 +62,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore operations cancel
 ```
 
-```
+```bash
 gcloud beta firestore operations cancel
 ```

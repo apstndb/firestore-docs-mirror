@@ -18,13 +18,13 @@ EXAMPLES
 
 To get the connection string for a Firestore database with a databaseId `testdb` without auth configuration.
 
-```
+```bash
 gcloud firestore databases connection-string --database=testdb --auth=none
 ```
 
 To get the connection string for a Firestore database with a databaseId `testdb` with Google Compute Engine VM auth.
 
-```
+```bash
 gcloud firestore databases connection-string --database=testdb --auth=gce-vm
 ```
 
@@ -35,7 +35,7 @@ The database to operate on.
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore databases connection-string --database='foo'
 ```
 
@@ -63,10 +63,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore databases connection-string
 ```
 
-```
+```bash
 gcloud beta firestore databases connection-string
 ```

@@ -38,10 +38,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore fields ttls
 ```
 
-```
+```bash
 gcloud beta firestore fields ttls
 ```

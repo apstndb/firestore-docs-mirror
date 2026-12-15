@@ -91,7 +91,7 @@ import FirebaseCore
 import FirebaseFirestore
 ```
 
-```
+```swift
 FirebaseApp.configure()
 
 let db = Firestore.firestore()
@@ -109,39 +109,39 @@ let db = Firestore.firestore()
 [FIRApp configure];
 ```
 
-```
+```objective-c
 FIRFirestore *defaultFirestore = [FIRFirestore firestore];
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Access a Firestore instance from your Activity
 ```
 
-```
+```kotlin
 val db = Firebase.firestore
 ```
 
 ##### Java Android
 
-```
+```java
 // Access a Firestore instance from your Activity
 ```
 
-```
+```java
 FirebaseFirestore db = FirebaseFirestore.getInstance();
 ```
 
 ### Dart
 
-```
+```dart
 db = FirebaseFirestore.instance;
 ```
 
 ##### C++
 
-```
+```c++
 // Make sure the call to `Create()` happens some time before you call Firestore::GetInstance().
 App::Create();
 Firestore* db = Firestore::GetInstance();
@@ -149,12 +149,12 @@ Firestore* db = Firestore::GetInstance();
 
 ##### Unity
 
-```
+```c#
 using Firebase.Firestore;
 using Firebase.Extensions;
 ```
 
-```
+```c#
 FirebaseFirestore db = FirebaseFirestore.DefaultInstance;
 ```
 
@@ -162,12 +162,12 @@ FirebaseFirestore db = FirebaseFirestore.DefaultInstance;
 
 ##### Java
 
-```
+```java
 import com.google.cloud.firestore.Firestore;
 import com.google.cloud.firestore.FirestoreOptions;
 ```
 
-```
+```java
 FirestoreOptions firestoreOptions =
     FirestoreOptions.getDefaultInstance().toBuilder()
         .setProjectId(projectId)
@@ -178,7 +178,7 @@ Firestore db = firestoreOptions.getService();
 
 ##### Python
 
-```
+```python
 from google.cloud import firestore
 
 # The `project` parameter is optional and represents which project the client
@@ -189,7 +189,7 @@ db = firestore.Client(project="my-project-id")
 
 ##### Python (Async)
 
-```
+```python
 from google.cloud import firestore
 
 # The `project` parameter is optional and represents which project the client
@@ -200,7 +200,7 @@ db = firestore.AsyncClient(project="my-project-id")
 
 ##### Node.js
 
-```
+```javascript
 const Firestore = require('@google-cloud/firestore');
 
 const db = new Firestore({
@@ -211,7 +211,7 @@ const db = new Firestore({
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "flag"
@@ -280,7 +280,7 @@ Console.WriteLine("Created Cloud Firestore client with project ID: {0}", project
 
 ##### Ruby
 
-```
+```ruby
 require "google/cloud/firestore"
 
 # The `project_id` parameter is optional and represents which project the
@@ -299,7 +299,7 @@ To create or overwrite a single document, use the following language-specific `s
 
 Use the `setDoc()` method:
 
-```
+```javascript
 import { doc, setDoc } from "firebase/firestore"; 
 
 // Add a new document in collection "cities"
@@ -314,7 +314,7 @@ await setDoc(doc(db, "cities", "LA"), {
 
 Use the `set()` method:
 
-```
+```javascript
 // Add a new document in collection "cities"
 db.collection("cities").doc("LA").set({
     name: "Los Angeles",
@@ -335,7 +335,7 @@ Use the `setData()` method:
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Add a new document in collection "cities"
 do {
   try await db.collection("cities").document("LA").setData([
@@ -355,7 +355,7 @@ Use the `setData:` method:
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Add a new document in collection "cities"
 [[[self.db collectionWithPath:@"cities"] documentWithPath:@"LA"] setData:@{
   @"name": @"Los Angeles",
@@ -374,7 +374,7 @@ Use the `setData:` method:
 
 Use the `set()` method:
 
-```
+```kotlin
 val city = hashMapOf(
     "name" to "Los Angeles",
     "state" to "CA",
@@ -391,7 +391,7 @@ db.collection("cities").document("LA")
 
 Use the `set()` method:
 
-```
+```java
 Map<String, Object> city = new HashMap<>();
 city.put("name", "Los Angeles");
 city.put("state", "CA");
@@ -417,7 +417,7 @@ db.collection("cities").document("LA")
 
 Use the `set()` method:
 
-```
+```dart
 final city = <String, String>{
   "name": "Los Angeles",
   "state": "CA",
@@ -435,7 +435,7 @@ db
 
 Use the `set()` method:
 
-```
+```java
 // Create a Map to store the data we want to set
 Map<String, Object> docData = new HashMap<>();
 docData.put("name", "Los Angeles");
@@ -453,7 +453,7 @@ System.out.println("Update time : " + future.get().getUpdateTime());
 
 Use the `set()` method:
 
-```
+```python
 data = {"name": "Los Angeles", "state": "CA", "country": "USA"}
 
 # Add a new doc in collection 'cities' with ID 'LA'
@@ -464,7 +464,7 @@ db.collection("cities").document("LA").set(data)
 
 Use the `set()` method:
 
-```
+```python
 data = {"name": "Los Angeles", "state": "CA", "country": "USA"}
 
 # Add a new doc in collection 'cities' with ID 'LA'
@@ -475,7 +475,7 @@ await db.collection("cities").document("LA").set(data)
 
 Use the `Set()` method:
 
-```
+```c++
 // Add a new document in collection 'cities'
 db->Collection("cities")
     .Document("LA")
@@ -496,7 +496,7 @@ db->Collection("cities")
 
 Use the `set()` method:
 
-```
+```javascript
 const data = {
   name: 'Los Angeles',
   state: 'CA',
@@ -511,7 +511,7 @@ const res = await db.collection('cities').doc('LA').set(data);
 
 Use the `Set()` method:
 
-```
+```go
 import (
     "context"
     "log"
@@ -555,7 +555,7 @@ $db->collection('samples/php/cities')->document('LA')->set($data);
 
 Use the `SetAsync()` method:
 
-```
+```c#
 DocumentReference docRef = db.Collection("cities").Document("LA");
 Dictionary<string, object> city = new Dictionary<string, object>
 {
@@ -587,7 +587,7 @@ await docRef.SetAsync(city);
 
 Use the `set()` method:
 
-```
+```ruby
 city_ref = firestore.doc "#{collection_path}/LA"
 
 data = {
@@ -603,7 +603,7 @@ If the document does not exist, it will be created. If the document does exist, 
 
 ### Web version 9
 
-```
+```javascript
 import { doc, setDoc } from "firebase/firestore"; 
 
 const cityRef = doc(db, 'cities', 'BJ');
@@ -614,7 +614,7 @@ await setDoc(cityRef, { capital: true }, { merge: true });
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var cityRef = db.collection('cities').doc('BJ');
 
 var setWithMerge = cityRef.set({
@@ -626,7 +626,7 @@ var setWithMerge = cityRef.set({
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Update one field, creating the document if it does not exist.
 db.collection("cities").document("BJ").setData([ "capital": true ], merge: true)
 ```
@@ -635,7 +635,7 @@ db.collection("cities").document("BJ").setData([ "capital": true ], merge: true)
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Write to the document reference, merging data with existing
 // if the document already exists
 [[[self.db collectionWithPath:@"cities"] documentWithPath:@"BJ"]
@@ -648,7 +648,7 @@ db.collection("cities").document("BJ").setData([ "capital": true ], merge: true)
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Update one field, creating the document if it does not already exist.
 val data = hashMapOf("capital" to true)
 
@@ -658,7 +658,7 @@ db.collection("cities").document("BJ")
 
 ##### Java Android
 
-```
+```java
 // Update one field, creating the document if it does not already exist.
 Map<String, Object> data = new HashMap<>();
 data.put("capital", true);
@@ -669,7 +669,7 @@ db.collection("cities").document("BJ")
 
 ### Dart
 
-```
+```dart
 // Update one field, creating the document if it does not already exist.
 final data = {"capital": true};
 
@@ -678,7 +678,7 @@ db.collection("cities").doc("BJ").set(data, SetOptions(merge: true));
 
 ##### Java
 
-```
+```java
 // asynchronously update doc, create the document if missing
 Map<String, Object> update = new HashMap<>();
 update.put("capital", true);
@@ -691,7 +691,7 @@ System.out.println("Update time : " + writeResult.get().getUpdateTime());
 
 ##### Python
 
-```
+```python
 city_ref = db.collection("cities").document("BJ")
 
 city_ref.set({"capital": True}, merge=True)
@@ -699,7 +699,7 @@ city_ref.set({"capital": True}, merge=True)
 
 ##### Python (Async)
 
-```
+```python
 city_ref = db.collection("cities").document("BJ")
 
 await city_ref.set({"capital": True}, merge=True)
@@ -707,14 +707,14 @@ await city_ref.set({"capital": True}, merge=True)
 
 ##### C++
 
-```
+```c++
 db->Collection("cities").Document("BJ").Set(
     {{"capital", FieldValue::Boolean(true)}}, SetOptions::Merge());
 ```
 
 ##### Node.js
 
-```
+```javascript
 const cityRef = db.collection('cities').doc('BJ');
 
 const res = await cityRef.set({
@@ -724,7 +724,7 @@ const res = await cityRef.set({
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "log"
@@ -761,7 +761,7 @@ $cityRef->set([
 
 ##### Unity
 
-```
+```c#
 DocumentReference docRef = db.Collection("cities").Document("LA");
 Dictionary<string, object> update = new Dictionary<string, object>
 {
@@ -783,7 +783,7 @@ await docRef.SetAsync(update, SetOptions.MergeAll);
 
 ##### Ruby
 
-```
+```ruby
 city_ref = firestore.doc "#{collection_path}/LA"
 city_ref.set({ capital: false }, merge: true)
 ```
@@ -796,7 +796,7 @@ Firestore lets you write a variety of data types inside a document, including st
 
 ### Web version 9
 
-```
+```javascript
 import { doc, setDoc, Timestamp } from "firebase/firestore"; 
 
 const docData = {
@@ -820,7 +820,7 @@ await setDoc(doc(db, "data", "one"), docData);
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var docData = {
     stringExample: "Hello world!",
     booleanExample: true,
@@ -844,7 +844,7 @@ db.collection("data").doc("one").set(docData).then(() => {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let docData: [String: Any] = [
   "stringExample": "Hello world!",
   "booleanExample": true,
@@ -871,7 +871,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 NSDictionary *docData = @{
   @"stringExample": @"Hello world!",
   @"booleanExample": @YES,
@@ -899,7 +899,7 @@ NSDictionary *docData = @{
 
 ##### Kotlin Android
 
-```
+```kotlin
 val docData = hashMapOf(
     "stringExample" to "Hello world!",
     "booleanExample" to true,
@@ -924,7 +924,7 @@ db.collection("data").document("one")
 
 ##### Java Android
 
-```
+```java
 Map<String, Object> docData = new HashMap<>();
 docData.put("stringExample", "Hello world!");
 docData.put("booleanExample", true);
@@ -957,7 +957,7 @@ db.collection("data").document("one")
 
 ### Dart
 
-```
+```dart
 final docData = {
   "stringExample": "Hello world!",
   "booleanExample": true,
@@ -983,7 +983,7 @@ db
 
 ##### Java
 
-```
+```java
 Map<String, Object> docData = new HashMap<>();
 docData.put("stringExample", "Hello, World");
 docData.put("booleanExample", false);
@@ -1006,7 +1006,7 @@ System.out.println("Update time : " + future.get().getUpdateTime());
 
 ##### Python
 
-```
+```python
 data = {
     "stringExample": "Hello, World!",
     "booleanExample": True,
@@ -1022,7 +1022,7 @@ db.collection("data").document("one").set(data)
 
 ##### Python (Async)
 
-```
+```python
 data = {
     "stringExample": "Hello, World!",
     "booleanExample": True,
@@ -1038,7 +1038,7 @@ await db.collection("data").document("one").set(data)
 
 ##### C++
 
-```
+```c++
 MapFieldValue doc_data{
     {"stringExample", FieldValue::String("Hello world!")},
     {"booleanExample", FieldValue::Boolean(true)},
@@ -1068,7 +1068,7 @@ db->Collection("data").Document("one").Set(doc_data).OnCompletion(
 
 ##### Node.js
 
-```
+```javascript
 const data = {
   stringExample: 'Hello, World!',
   booleanExample: true,
@@ -1087,7 +1087,7 @@ const res = await db.collection('data').doc('one').set(data);
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "log"
@@ -1142,7 +1142,7 @@ printf('Set multiple data-type data for the one document in the data collection.
 
 ##### Unity
 
-```
+```c#
 DocumentReference docRef = db.Collection("data").Document("one");
 Dictionary<string, object> docData = new Dictionary<string, object>
 {
@@ -1186,7 +1186,7 @@ await docRef.SetAsync(docData);
 
 ##### Ruby
 
-```
+```ruby
 doc_ref = firestore.doc "#{collection_path}/one"
 
 data = {
@@ -1213,7 +1213,7 @@ Using custom classes, you can rewrite the initial example in the following way:
 
 ### Web version 9
 
-```
+```javascript
 class City {
     constructor (name, state, country ) {
         this.name = name;
@@ -1245,7 +1245,7 @@ const cityConverter = {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 class City {
     constructor (name, state, country ) {
         this.name = name;
@@ -1277,7 +1277,7 @@ var cityConverter = {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 public struct City: Codable, Sendable {
 
   let name: String
@@ -1301,13 +1301,13 @@ public struct City: Codable, Sendable {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // This isn't supported in Objective-C.
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 data class City(
     val name: String? = null,
     val state: String? = null,
@@ -1323,7 +1323,7 @@ data class City(
 
 Each custom class must have a public constructor that takes no arguments. In addition, the class must include a public getter for each property.
 
-```
+```java
 public class City {
 
 
@@ -1369,7 +1369,7 @@ public class City {
 
 ### Dart
 
-```
+```dart
 class City {
   final String? name;
   final String? state;
@@ -1418,7 +1418,7 @@ class City {
 
 ##### Java
 
-```
+```java
 public City() {
   // Must have a public no-argument constructor
 }
@@ -1442,7 +1442,7 @@ public City(
 
 ##### Python
 
-```
+```python
 class City:
     def __init__(self, name, state, country, capital=False, population=0, regions=[]):
         self.name = name
@@ -1471,7 +1471,7 @@ class City:
 
 ##### Python (Async)
 
-```
+```python
 class City:
     def __init__(self, name, state, country, capital=False, population=0, regions=[]):
         self.name = name
@@ -1500,19 +1500,19 @@ class City:
 
 ##### C++
 
-```
+```c++
 // This is not yet supported.
 ```
 
 ##### Node.js
 
-```
+```javascript
 // Node.js uses JavaScript objects
 ```
 
 ##### Go
 
-```
+```go
 // City represents a city.
 type City struct {
     Name       string   `firestore:"name,omitempty"`
@@ -1594,7 +1594,7 @@ class City
 
 ##### Unity
 
-```
+```c#
 [FirestoreData]
 public class City
 {
@@ -1640,13 +1640,13 @@ public class City
 
 ##### Ruby
 
-```
+```ruby
 // This isn't supported in Ruby
 ```
 
 ### Web version 9
 
-```
+```javascript
 import { doc, setDoc } from "firebase/firestore"; 
 
 // Set with cityConverter
@@ -1658,7 +1658,7 @@ await setDoc(ref, new City("Los Angeles", "CA", "USA"));
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 // Set with cityConverter
 db.collection("cities").doc("LA")
   .withConverter(cityConverter)
@@ -1669,7 +1669,7 @@ db.collection("cities").doc("LA")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let city = City(name: "Los Angeles",
                 state: "CA",
                 country: "USA",
@@ -1687,13 +1687,13 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // This isn't supported in Objective-C.
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 val city = City(
     "Los Angeles",
     "CA",
@@ -1707,7 +1707,7 @@ db.collection("cities").document("LA").set(city)
 
 ##### Java Android
 
-```
+```java
 City city = new City("Los Angeles", "CA", "USA",
         false, 5000000L, Arrays.asList("west_coast", "sorcal"));
 db.collection("cities").document("LA").set(city);
@@ -1715,7 +1715,7 @@ db.collection("cities").document("LA").set(city);
 
 ### Dart
 
-```
+```dart
 final city = City(
   name: "Los Angeles",
   state: "CA",
@@ -1736,7 +1736,7 @@ await docRef.set(city);
 
 ##### Java
 
-```
+```java
 City city =
     new City("Los Angeles", "CA", "USA", false, 3900000L, Arrays.asList("west_coast", "socal"));
 ApiFuture<WriteResult> future = db.collection("cities").document("LA").set(city);
@@ -1746,33 +1746,33 @@ System.out.println("Update time : " + future.get().getUpdateTime());
 
 ##### Python
 
-```
+```python
 city = City(name="Los Angeles", state="CA", country="USA")
 db.collection("cities").document("LA").set(city.to_dict())
 ```
 
 ##### Python (Async)
 
-```
+```python
 city = City(name="Los Angeles", state="CA", country="USA")
 await db.collection("cities").document("LA").set(city.to_dict())
 ```
 
 ##### C++
 
-```
+```c++
 // This is not yet supported.
 ```
 
 ##### Node.js
 
-```
+```javascript
 // Node.js uses JavaScript objects
 ```
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "log"
@@ -1797,13 +1797,13 @@ func addDocAsEntity(ctx context.Context, client *firestore.Client) error {
 
 ##### PHP
 
-```
+```php
 // This isn't supported in PHP.
 ```
 
 ##### Unity
 
-```
+```c#
 DocumentReference docRef = db.Collection("cities").Document("LA");
 City city = new City
 {
@@ -1833,7 +1833,7 @@ await docRef.SetAsync(city);
 
 ##### Ruby
 
-```
+```ruby
 // This isn't supported in Ruby.
 ```
 
@@ -1843,7 +1843,7 @@ When you use `set()` to create a document, you must specify an ID for the docume
 
 ### Web version 9
 
-```
+```javascript
 import { doc, setDoc } from "firebase/firestore"; 
 
 await setDoc(doc(db, "cities", "new-city-id"), data);
@@ -1853,7 +1853,7 @@ await setDoc(doc(db, "cities", "new-city-id"), data);
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 db.collection("cities").doc("new-city-id").set(data);
 ```
 
@@ -1861,7 +1861,7 @@ db.collection("cities").doc("new-city-id").set(data);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 db.collection("cities").document("new-city-id").setData(data)
 ```
 
@@ -1869,62 +1869,62 @@ db.collection("cities").document("new-city-id").setData(data)
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[[self.db collectionWithPath:@"cities"] documentWithPath:@"new-city-id"]
     setData:data];
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 db.collection("cities").document("new-city-id").set(data)
 ```
 
 ##### Java Android
 
-```
+```java
 db.collection("cities").document("new-city-id").set(data);
 ```
 
 ### Dart
 
-```
+```dart
 db.collection("cities").doc("new-city-id").set({"name": "Chicago"});
 ```
 
 ##### Java
 
-```
+```java
 db.collection("cities").document("new-city-id").set(data);
 ```
 
 ##### Python
 
-```
+```python
 db.collection("cities").document("new-city-id").set(data)
 ```
 
 ##### Python (Async)
 
-```
+```python
 await db.collection("cities").document("new-city-id").set(data)
 ```
 
 ##### C++
 
-```
+```c++
 db->Collection("cities").Document("SF").Set({/*some data*/});
 ```
 
 ##### Node.js
 
-```
+```javascript
 await db.collection('cities').doc('new-city-id').set(data);
 ```
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "log"
@@ -1957,7 +1957,7 @@ $db->collection('samples/php/cities')->document('new-city-id')->set($data);
 
 ##### Unity
 
-```
+```c#
 db.Collection("cities").Document("new-city-id").SetAsync(city);
 ```
 
@@ -1969,7 +1969,7 @@ await db.Collection("cities").Document("new-city-id").SetAsync(city);
 
 ##### Ruby
 
-```
+```ruby
 city_ref = firestore.doc "#{collection_path}/new-city-id"
 city_ref.set data
 ```
@@ -1980,7 +1980,7 @@ If there isn't a meaningful ID for the document, Firestore can auto-generate an 
 
 Use the `addDoc()` method:
 
-```
+```javascript
 import { collection, addDoc } from "firebase/firestore"; 
 
 // Add a new document with a generated id.
@@ -1995,7 +1995,7 @@ console.log("Document written with ID: ", docRef.id);
 
 Use the `add()` method:
 
-```
+```javascript
 // Add a new document with a generated id.
 db.collection("cities").add({
     name: "Tokyo",
@@ -2015,7 +2015,7 @@ Use the `addDocument()` method:
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Add a new document with a generated id.
 do {
   let ref = try await db.collection("cities").addDocument(data: [
@@ -2034,7 +2034,7 @@ Use the `addDocumentWithData:` method:
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Add a new document with a generated id.
 __block FIRDocumentReference *ref =
     [[self.db collectionWithPath:@"cities"] addDocumentWithData:@{
@@ -2053,7 +2053,7 @@ __block FIRDocumentReference *ref =
 
 Use the `add()` method:
 
-```
+```kotlin
 // Add a new document with a generated id.
 val data = hashMapOf(
     "name" to "Tokyo",
@@ -2074,7 +2074,7 @@ db.collection("cities")
 
 Use the `add()` method:
 
-```
+```java
 // Add a new document with a generated id.
 Map<String, Object> data = new HashMap<>();
 data.put("name", "Tokyo");
@@ -2100,7 +2100,7 @@ db.collection("cities")
 
 Use the `add()` method:
 
-```
+```dart
 // Add a new document with a generated id.
 final data = {"name": "Tokyo", "country": "Japan"};
 
@@ -2112,7 +2112,7 @@ db.collection("cities").add(data).then((documentSnapshot) =>
 
 Use the `add()` method:
 
-```
+```java
 // Add document data with auto-generated id.
 Map<String, Object> data = new HashMap<>();
 data.put("name", "Tokyo");
@@ -2125,7 +2125,7 @@ System.out.println("Added document with ID: " + addedDocRef.get().getId());
 
 Use the `add()` method:
 
-```
+```python
 city = {"name": "Tokyo", "country": "Japan"}
 update_time, city_ref = db.collection("cities").add(city)
 print(f"Added document with id {city_ref.id}")
@@ -2135,7 +2135,7 @@ print(f"Added document with id {city_ref.id}")
 
 Use the `add()` method:
 
-```
+```python
 city = City(name="Tokyo", state=None, country="Japan")
 await db.collection("cities").add(city.to_dict())
 ```
@@ -2144,7 +2144,7 @@ await db.collection("cities").add(city.to_dict())
 
 Use the `Add()` method:
 
-```
+```c++
 db->Collection("cities").Add({/*some data*/});
 ```
 
@@ -2152,7 +2152,7 @@ db->Collection("cities").Add({/*some data*/});
 
 Use the `add()` method:
 
-```
+```javascript
 // Add a new document with a generated id.
 const res = await db.collection('cities').add({
   name: 'Tokyo',
@@ -2166,7 +2166,7 @@ console.log('Added document with ID: ', res.id);
 
 Use the `Add()` method:
 
-```
+```go
 import (
     "context"
     "log"
@@ -2209,7 +2209,7 @@ printf('Added document with ID: %s' . PHP_EOL, $addedDocRef->id());
 
 Use the `AddAsync()` method:
 
-```
+```c#
 Dictionary<string, object> city = new Dictionary<string, object>
 {
     { "Name", "Tokyo" },
@@ -2239,7 +2239,7 @@ Console.WriteLine("Added document with ID: {0}.", addedDocRef.Id);
 
 Use the `add()` method:
 
-```
+```ruby
 data = {
   name:    "Tokyo",
   country: "Japan"
@@ -2259,7 +2259,7 @@ In some cases, it can be useful to create a document reference with an auto-gene
 
 ### Web version 9
 
-```
+```javascript
 import { collection, doc, setDoc } from "firebase/firestore"; 
 
 // Add a new document with a generated id
@@ -2273,7 +2273,7 @@ await setDoc(newCityRef, data);
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 // Add a new document with a generated id.
 var newCityRef = db.collection("cities").doc();
 
@@ -2285,7 +2285,7 @@ newCityRef.set(data);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let newCityRef = db.collection("cities").document()
 
 // later...
@@ -2298,7 +2298,7 @@ newCityRef.setData([
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRDocumentReference *newCityRef = [[self.db collectionWithPath:@"cities"] documentWithAutoID];
 // later...
 [newCityRef setData:@{ /* ... */ }];
@@ -2306,7 +2306,7 @@ FIRDocumentReference *newCityRef = [[self.db collectionWithPath:@"cities"] docum
 
 ##### Kotlin Android
 
-```
+```kotlin
 val data = HashMap<String, Any>()
 
 val newCityRef = db.collection("cities").document()
@@ -2317,7 +2317,7 @@ newCityRef.set(data)
 
 ##### Java Android
 
-```
+```java
 Map<String, Object> data = new HashMap<>();
 
 DocumentReference newCityRef = db.collection("cities").document();
@@ -2328,7 +2328,7 @@ newCityRef.set(data);
 
 ### Dart
 
-```
+```dart
 // Add a new document with a generated id.
 final data = <String, dynamic>{};
 
@@ -2340,7 +2340,7 @@ newCityRef.set(data);
 
 ##### Java
 
-```
+```java
 // Add document data after generating an id.
 DocumentReference addedDocRef = db.collection("cities").document();
 System.out.println("Added document with ID: " + addedDocRef.getId());
@@ -2351,7 +2351,7 @@ ApiFuture<WriteResult> writeResult = addedDocRef.set(data);
 
 ##### Python
 
-```
+```python
 new_city_ref = db.collection("cities").document()
 
 # later...
@@ -2364,7 +2364,7 @@ new_city_ref.set(
 
 ##### Python (Async)
 
-```
+```python
 new_city_ref = db.collection("cities").document()
 
 # later...
@@ -2377,13 +2377,13 @@ await new_city_ref.set(
 
 ##### C++
 
-```
+```c++
 DocumentReference new_city_ref = db->Collection("cities").Document();
 ```
 
 ##### Node.js
 
-```
+```javascript
 const newCityRef = db.collection('cities').doc();
 
 // Later...
@@ -2394,7 +2394,7 @@ const res = await newCityRef.set({
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "log"
@@ -2435,7 +2435,7 @@ $addedDocRef->set($data);
 
 ##### Unity
 
-```
+```c#
 DocumentReference addedDocRef = db.Collection("cities").Document();
 Debug.Log(String.Format("Added document with ID: {0}.", addedDocRef.Id));
 addedDocRef.SetAsync(city).ContinueWithOnMainThread(task => {
@@ -2454,7 +2454,7 @@ await addedDocRef.SetAsync(city);
 
 ##### Ruby
 
-```
+```ruby
 cities_ref = firestore.col collection_path
 
 added_doc_ref = cities_ref.doc
@@ -2473,7 +2473,7 @@ To update some fields of a document without overwriting the entire document, use
 
 Use the `updateDoc()` method:
 
-```
+```javascript
 import { doc, updateDoc } from "firebase/firestore";
 
 const washingtonRef = doc(db, "cities", "DC");
@@ -2488,7 +2488,7 @@ await updateDoc(washingtonRef, {
 
 Use the `update()` method:
 
-```
+```javascript
 var washingtonRef = db.collection("cities").doc("DC");
 
 // Set the "capital" field of the city 'DC'
@@ -2510,7 +2510,7 @@ Use the `updateData()` method:
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let washingtonRef = db.collection("cities").document("DC")
 
 // Set the "capital" field of the city 'DC'
@@ -2530,7 +2530,7 @@ Use the `updateData:` method:
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRDocumentReference *washingtonRef =
     [[self.db collectionWithPath:@"cities"] documentWithPath:@"DC"];
 // Set the "capital" field of the city
@@ -2549,7 +2549,7 @@ FIRDocumentReference *washingtonRef =
 
 Use the `update()` method:
 
-```
+```kotlin
 val washingtonRef = db.collection("cities").document("DC")
 
 // Set the "isCapital" field of the city 'DC'
@@ -2563,7 +2563,7 @@ washingtonRef
 
 Use the `update()` method:
 
-```
+```java
 DocumentReference washingtonRef = db.collection("cities").document("DC");
 
 // Set the "isCapital" field of the city 'DC'
@@ -2587,7 +2587,7 @@ washingtonRef
 
 Use the `update()` method:
 
-```
+```dart
 final washingtonRef = db.collection("cites").doc("DC");
 washingtonRef.update({"capital": true}).then(
     (value) => print("DocumentSnapshot successfully updated!"),
@@ -2598,7 +2598,7 @@ washingtonRef.update({"capital": true}).then(
 
 Use the `update()` method:
 
-```
+```java
 // Update an existing document
 DocumentReference docRef = db.collection("cities").document("DC");
 
@@ -2614,7 +2614,7 @@ System.out.println("Write result: " + result);
 
 Use the `update()` method:
 
-```
+```python
 city_ref = db.collection("cities").document("DC")
 
 # Set the capital field
@@ -2625,7 +2625,7 @@ city_ref.update({"capital": True})
 
 Use the `update()` method:
 
-```
+```python
 city_ref = db.collection("cities").document("DC")
 
 # Set the capital field
@@ -2636,7 +2636,7 @@ await city_ref.update({"capital": True})
 
 Use the `Update()` method:
 
-```
+```c++
 DocumentReference washington_ref = db->Collection("cities").Document("DC");
 // Set the "capital" field of the city "DC".
 washington_ref.Update({{"capital", FieldValue::Boolean(true)}});
@@ -2646,7 +2646,7 @@ washington_ref.Update({{"capital", FieldValue::Boolean(true)}});
 
 Use the `update()` method:
 
-```
+```javascript
 const cityRef = db.collection('cities').doc('DC');
 
 // Set the 'capital' field of the city
@@ -2657,7 +2657,7 @@ const res = await cityRef.update({capital: true});
 
 Use the `Update()` method:
 
-```
+```go
 import (
     "context"
     "log"
@@ -2702,7 +2702,7 @@ $cityRef->update([
 
 Use the `UpdateAsync()` method:
 
-```
+```c#
 DocumentReference cityRef = db.Collection("cities").Document("new-city-id");
 Dictionary<string, object> updates = new Dictionary<string, object>
 {
@@ -2735,7 +2735,7 @@ await cityRef.UpdateAsync(updates);
 
 Use the `update()` method:
 
-```
+```ruby
 city_ref = firestore.doc "#{collection_path}/DC"
 city_ref.update({ capital: true })
 ```
@@ -2746,7 +2746,7 @@ You can set a field in your document to a server timestamp which tracks when the
 
 ### Web version 9
 
-```
+```javascript
 import { updateDoc, serverTimestamp } from "firebase/firestore";
 
 const docRef = doc(db, 'objects', 'some-id');
@@ -2761,7 +2761,7 @@ const updateTimestamp = await updateDoc(docRef, {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var docRef = db.collection('objects').doc('some-id');
 
 // Update the timestamp field with the value from the server
@@ -2774,7 +2774,7 @@ var updateTimestamp = docRef.update({
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 do {
   try await db.collection("objects").document("some-id").updateData([
     "lastUpdated": FieldValue.serverTimestamp(),
@@ -2789,7 +2789,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[[self.db collectionWithPath:@"objects"] documentWithPath:@"some-id"] updateData:@{
   @"lastUpdated": [FIRFieldValue fieldValueForServerTimestamp]
 } completion:^(NSError * _Nullable error) {
@@ -2803,7 +2803,7 @@ do {
 
 ##### Kotlin Android
 
-```
+```kotlin
 // If you're using custom Kotlin objects in Android, add an @ServerTimestamp
 // annotation to a Date field for your custom object classes. This indicates
 // that the Date field should be treated as a server timestamp by the object mapper.
@@ -2819,7 +2819,7 @@ docRef.update(updates).addOnCompleteListener { }
 
 ##### Java Android
 
-```
+```java
 // If you're using custom Java objects in Android, add an @ServerTimestamp
 // annotation to a Date field for your custom object classes. This indicates
 // that the Date field should be treated as a server timestamp by the object mapper.
@@ -2836,7 +2836,7 @@ docRef.update(updates).addOnCompleteListener(new OnCompleteListener<Void>() {
 
 ### Dart
 
-```
+```dart
 final docRef = db.collection("objects").doc("some-id");
 final updates = <String, dynamic>{
   "timestamp": FieldValue.serverTimestamp(),
@@ -2849,7 +2849,7 @@ docRef.update(updates).then(
 
 ##### Java
 
-```
+```java
 DocumentReference docRef = db.collection("objects").document("some-id");
 // Update the timestamp field with the value from the server
 ApiFuture<WriteResult> writeResult = docRef.update("timestamp", FieldValue.serverTimestamp());
@@ -2858,21 +2858,21 @@ System.out.println("Update time : " + writeResult.get());
 
 ##### Python
 
-```
+```python
 city_ref = db.collection("objects").document("some-id")
 city_ref.update({"timestamp": firestore.SERVER_TIMESTAMP})
 ```
 
 ##### Python (Async)
 
-```
+```python
 city_ref = db.collection("objects").document("some-id")
 await city_ref.update({"timestamp": firestore.SERVER_TIMESTAMP})
 ```
 
 ##### C++
 
-```
+```c++
 DocumentReference doc_ref = db->Collection("objects").Document("some-id");
 doc_ref.Update({{"timestamp", FieldValue::ServerTimestamp()}})
     .OnCompletion([](const Future<void>& future) {
@@ -2882,7 +2882,7 @@ doc_ref.Update({{"timestamp", FieldValue::ServerTimestamp()}})
 
 ##### Node.js
 
-```
+```javascript
 // Create a document reference
 const docRef = db.collection('objects').doc('some-id');
 
@@ -2894,7 +2894,7 @@ const res = await docRef.update({
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "log"
@@ -2932,7 +2932,7 @@ $docRef->update([
 
 ##### Unity
 
-```
+```c#
 DocumentReference cityRef = db.Collection("cities").Document("new-city-id");
 cityRef.UpdateAsync("Timestamp", FieldValue.ServerTimestamp)
     .ContinueWithOnMainThread(task => {
@@ -2951,7 +2951,7 @@ await cityRef.UpdateAsync("Timestamp", Timestamp.GetCurrentTimestamp());
 
 ##### Ruby
 
-```
+```ruby
 city_ref = firestore.doc "#{collection_path}/new-city-id"
 city_ref.update({ timestamp: firestore.field_server_time })
 ```
@@ -2964,7 +2964,7 @@ If your document contains nested objects, you can use the *dot notation* to refe
 
 ### Web version 9
 
-```
+```javascript
 import { doc, setDoc, updateDoc } from "firebase/firestore"; 
 
 // Create an initial document to update.
@@ -2986,7 +2986,7 @@ await updateDoc(frankDocRef, {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 // Create an initial document to update.
 var frankDocRef = db.collection("users").doc("frank");
 frankDocRef.set({
@@ -3009,7 +3009,7 @@ db.collection("users").doc("frank").update({
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Create an initial document to update.
 let frankDocRef = db.collection("users").document("frank")
 do {
@@ -3034,7 +3034,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Create an initial document to update.
 FIRDocumentReference *frankDocRef =
     [[self.db collectionWithPath:@"users"] documentWithPath:@"frank"];
@@ -3062,7 +3062,7 @@ FIRDocumentReference *frankDocRef =
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Assume the document contains:
 // {
 //   name: "Frank",
@@ -3082,7 +3082,7 @@ db.collection("users").document("frank")
 
 ##### Java Android
 
-```
+```java
 // Assume the document contains:
 // {
 //   name: "Frank",
@@ -3100,7 +3100,7 @@ db.collection("users").document("frank")
 
 ### Dart
 
-```
+```dart
 // Assume the document contains:
 // {
 //   name: "Frank",
@@ -3115,7 +3115,7 @@ db
 
 ##### Java
 
-```
+```java
 // Create an initial document to update
 DocumentReference frankDocRef = db.collection("users").document("frank");
 Map<String, Object> initialData = new HashMap<>();
@@ -3145,7 +3145,7 @@ System.out.println("Update time : " + writeResult.get().getUpdateTime());
 
 ##### Python
 
-```
+```python
 # Create an initial document to update
 frank_ref = db.collection("users").document("frank")
 frank_ref.set(
@@ -3162,7 +3162,7 @@ frank_ref.update({"age": 13, "favorites.color": "Red"})
 
 ##### Python (Async)
 
-```
+```python
 # Create an initial document to update
 frank_ref = db.collection("users").document("frank")
 await frank_ref.set(
@@ -3179,7 +3179,7 @@ await frank_ref.update({"age": 13, "favorites.color": "Red"})
 
 ##### C++
 
-```
+```c++
 // Assume the document contains:
 // {
 //   name: "Frank",
@@ -3196,7 +3196,7 @@ db->Collection("users").Document("frank").Update({
 
 ##### Node.js
 
-```
+```javascript
 const initialData = {
   name: 'Frank',
   age: 12,
@@ -3216,7 +3216,7 @@ const res = await db.collection('users').doc('Frank').update({
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "log"
@@ -3277,7 +3277,7 @@ $frankRef->update([
 
 ##### Unity
 
-```
+```c#
 DocumentReference frankDocRef = db.Collection("users").Document("frank");
 Dictionary<string, object> initialData = new Dictionary<string, object>
 {
@@ -3342,7 +3342,7 @@ await frankDocRef.UpdateAsync(updates);
 
 ##### Ruby
 
-```
+```ruby
 # Create an initial document to update
 frank_ref = firestore.doc "#{collection_path}/frank"
 frank_ref.set(
@@ -3409,7 +3409,7 @@ If your document contains an array field, you can use `arrayUnion()` and `arrayR
 
 ### Web version 9
 
-```
+```javascript
 import { doc, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
 
 const washingtonRef = doc(db, "cities", "DC");
@@ -3429,7 +3429,7 @@ await updateDoc(washingtonRef, {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var washingtonRef = db.collection("cities").doc("DC");
 
 // Atomically add a new region to the "regions" array field.
@@ -3447,7 +3447,7 @@ washingtonRef.update({
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let washingtonRef = db.collection("cities").document("DC")
 
 // Atomically add a new region to the "regions" array field.
@@ -3465,7 +3465,7 @@ washingtonRef.updateData([
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRDocumentReference *washingtonRef =
     [[self.db collectionWithPath:@"cities"] documentWithPath:@"DC"];
 
@@ -3482,7 +3482,7 @@ FIRDocumentReference *washingtonRef =
 
 ##### Kotlin Android
 
-```
+```kotlin
 val washingtonRef = db.collection("cities").document("DC")
 
 // Atomically add a new region to the "regions" array field.
@@ -3494,7 +3494,7 @@ washingtonRef.update("regions", FieldValue.arrayRemove("east_coast"))
 
 ##### Java Android
 
-```
+```java
 DocumentReference washingtonRef = db.collection("cities").document("DC");
 
 // Atomically add a new region to the "regions" array field.
@@ -3506,7 +3506,7 @@ washingtonRef.update("regions", FieldValue.arrayRemove("east_coast"));
 
 ### Dart
 
-```
+```dart
 final washingtonRef = db.collection("cities").doc("DC");
 
 // Atomically add a new region to the "regions" array field.
@@ -3522,7 +3522,7 @@ washingtonRef.update({
 
 ##### Java
 
-```
+```java
 DocumentReference washingtonRef = db.collection("cities").document("DC");
 
 // Atomically add a new region to the "regions" array field.
@@ -3538,7 +3538,7 @@ System.out.println("Update time : " + arrayRm.get());
 
 ##### Python
 
-```
+```python
 city_ref = db.collection("cities").document("DC")
 
 # Atomically add a new region to the 'regions' array field.
@@ -3550,7 +3550,7 @@ city_ref.update({"regions": firestore.ArrayRemove(["east_coast"])})
 
 ##### Python (Async)
 
-```
+```python
 city_ref = db.collection("cities").document("DC")
 
 # Atomically add a new region to the 'regions' array field.
@@ -3562,13 +3562,13 @@ await city_ref.update({"regions": firestore.ArrayRemove(["east_coast"])})
 
 ##### C++
 
-```
+```c++
 // This is not yet supported.
 ```
 
 ##### Node.js
 
-```
+```javascript
 // ...
 const washingtonRef = db.collection('cities').doc('DC');
 
@@ -3592,7 +3592,7 @@ const multipleUnionRes = await washingtonRef.update({
 
 ##### Go
 
-```
+```go
 // Not supported yet
 ```
 
@@ -3618,7 +3618,7 @@ $cityRef->update([
 
 ##### Unity
 
-```
+```c#
 // This is not yet supported in the Unity SDK
 ```
 
@@ -3636,7 +3636,7 @@ await washingtonRef.UpdateAsync("Regions", FieldValue.ArrayRemove("east_coast"))
 
 ##### Ruby
 
-```
+```ruby
 // Not supported yet
 ```
 
@@ -3648,7 +3648,7 @@ You can increment or decrement a numeric field value as shown in the following e
 
 ### Web version 9
 
-```
+```javascript
 import { doc, updateDoc, increment } from "firebase/firestore";
 
 const washingtonRef = doc(db, "cities", "DC");
@@ -3663,7 +3663,7 @@ await updateDoc(washingtonRef, {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var washingtonRef = db.collection('cities').doc('DC');
 
 // Atomically increment the population of the city by 50.
@@ -3676,7 +3676,7 @@ washingtonRef.update({
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let washingtonRef = db.collection("cities").document("DC")
 
 // Atomically increment the population of the city by 50.
@@ -3690,7 +3690,7 @@ washingtonRef.updateData([
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRDocumentReference *washingtonRef =
     [[self.db collectionWithPath:@"cities"] documentWithPath:@"DC"];
 
@@ -3703,7 +3703,7 @@ FIRDocumentReference *washingtonRef =
 
 ##### Kotlin Android
 
-```
+```kotlin
 val washingtonRef = db.collection("cities").document("DC")
 
 // Atomically increment the population of the city by 50.
@@ -3712,7 +3712,7 @@ washingtonRef.update("population", FieldValue.increment(50))
 
 ##### Java Android
 
-```
+```java
 DocumentReference washingtonRef = db.collection("cities").document("DC");
 
 // Atomically increment the population of the city by 50.
@@ -3721,7 +3721,7 @@ washingtonRef.update("population", FieldValue.increment(50));
 
 ### Dart
 
-```
+```dart
 var washingtonRef = db.collection('cities').doc('DC');
 
 // Atomically increment the population of the city by 50.
@@ -3732,7 +3732,7 @@ washingtonRef.update(
 
 ##### Java
 
-```
+```java
 DocumentReference washingtonRef = db.collection("cities").document("DC");
 
 // Atomically increment the population of the city by 50.
@@ -3742,7 +3742,7 @@ final ApiFuture<WriteResult> updateFuture =
 
 ##### Python
 
-```
+```python
 washington_ref = db.collection("cities").document("DC")
 
 washington_ref.update({"population": firestore.Increment(50)})
@@ -3750,7 +3750,7 @@ washington_ref.update({"population": firestore.Increment(50)})
 
 ##### Python (Async)
 
-```
+```python
 washington_ref = db.collection("cities").document("DC")
 
 await washington_ref.update({"population": firestore.Increment(50)})
@@ -3758,13 +3758,13 @@ await washington_ref.update({"population": firestore.Increment(50)})
 
 ##### C++
 
-```
+```c++
 // This is not yet supported.
 ```
 
 ##### Node.js
 
-```
+```javascript
 // ...
 const washingtonRef = db.collection('cities').doc('DC');
 
@@ -3776,7 +3776,7 @@ const res = await washingtonRef.update({
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -3826,7 +3826,7 @@ $cityRef->update([
 
 ##### Unity
 
-```
+```c#
 // This is not yet supported in the Unity SDK.
 ```
 
@@ -3841,7 +3841,7 @@ await washingtonRef.UpdateAsync("Regions", FieldValue.Increment(50));
 
 ##### Ruby
 
-```
+```ruby
 city_ref = firestore.doc "#{collection_path}/DC"
 city_ref.update({ population: firestore.field_increment(50) })
 ```

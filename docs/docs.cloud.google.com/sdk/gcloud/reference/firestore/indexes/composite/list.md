@@ -24,17 +24,17 @@ EXAMPLES
 
 The following command lists all composite indexes in the database:
 
-```
+```bash
 gcloud firestore indexes composite list
 ```
 
-```
+```bash
 gcloud firestore indexes composite list --database=(default)
 ```
 
 The following command lists composite indexes in the `Events` collection group:
 
-```
+```bash
 gcloud firestore indexes composite list --filter=COLLECTION_GROUP:Events
 ```
 
@@ -91,10 +91,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore indexes composite list
 ```
 
-```
+```bash
 gcloud beta firestore indexes composite list
 ```

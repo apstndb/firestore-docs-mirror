@@ -16,7 +16,7 @@ Limits the number of documents returned by the pipeline.
 
 ### Web
 
-```
+```javascript
 const pipeline = db.pipeline()
   // Step 1: Start a query with collection scope
   .collection("cities")
@@ -31,7 +31,7 @@ const pipeline = db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let pipeline = db.pipeline()
   // Step 1: Start a query with collection scope
   .collection("cities")
@@ -46,7 +46,7 @@ let pipeline = db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val pipeline = db.pipeline()
     // Step 1: Start a query with collection scope
     .collection("cities")
@@ -61,7 +61,7 @@ val pipeline = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Pipeline pipeline = db.pipeline()
     // Step 1: Start a query with collection scope
     .collection("cities")
@@ -76,7 +76,7 @@ Pipeline pipeline = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 pipeline = (
@@ -90,7 +90,7 @@ pipeline = (
 
 ##### Java
 
-```
+```java
 Pipeline pipeline =
     firestore
         .pipeline()
@@ -102,7 +102,7 @@ Pipeline pipeline =
 
 ##### Go
 
-```
+```go
 pipeline := client.Pipeline().
     Collection("cities").
     Where(firestore.FieldOf("population").GreaterThan(100000)).

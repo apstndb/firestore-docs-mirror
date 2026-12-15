@@ -22,19 +22,19 @@ EXAMPLES
 
 To import all data exported to the output URL `gs://exampleBucket/exampleExport/exampleExport.overall_export_metadata` , run:
 
-```
+```bash
 gcloud datastore import gs://exampleBucket/exampleExport/exampleExport.overall_export_metadata
 ```
 
 To import all data exported to the output URL `gs://exampleBucket/exampleExport/exampleExport.overall_export_metadata` without waiting for the operation to complete, run:
 
-```
+```bash
 gcloud datastore import gs://exampleBucket/exampleExport/exampleExport.overall_export_metadata --async
 ```
 
 To import only the `exampleKind` from the data exported to the output URL `gs://exampleBucket/exampleExport/exampleExport.overall_export_metadata` , run:
 
-```
+```bash
 gcloud datastore import gs://exampleBucket/exampleExport/exampleExport.overall_export_metadata --kinds='exampleKind'
 ```
 
@@ -53,21 +53,21 @@ Return immediately, without waiting for the operation in progress to complete.
 `--kinds` =\[ `KIND` ,…\]  
 A list specifying what kinds will be included in the operation. When omitted, all Kinds are included. For example, to operate on only the 'Customer' and 'Order' Kinds:
 
-```
+```bash
 gcloud datastore import --kinds='Customer','Order'
 ```
 
 `--namespaces` =\[ `NAMESPACE` ,…\]  
 A list specifying what namespaces will be included in the operation. When omitted, all namespaces are included in the operation, including the default namespace. To specify that `only` the default namespace should be operated on, use the special symbol '(default)'. For example, to operate on entities from both the 'customers' and default namespaces:
 
-```
+```bash
 gcloud datastore import --namespaces='(default)','customers'
 ```
 
 `--operation-labels` =\[ `OPERATION_LABEL` ,…\]  
 A string:string map of custom labels to associate with this operation. For example:
 
-```
+```bash
 gcloud datastore import --operation-labels=comment='customer orders','sales rep'=pending
 ```
 
@@ -81,10 +81,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha datastore import
 ```
 
-```
+```bash
 gcloud beta datastore import
 ```

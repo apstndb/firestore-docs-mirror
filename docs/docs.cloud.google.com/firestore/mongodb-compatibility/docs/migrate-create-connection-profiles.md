@@ -19,7 +19,7 @@ At this stage, you do the following:
 
 The migration procedure described in the subsequent sections uses the gcloud CLI to configure and actuate the migration steps. Begin by logging into Google Cloud and selecting the project that will host the migration pipeline.
 
-```
+```bash
 gcloud auth login
 gcloud config set project "$PROJECT_ID"
 ```
@@ -33,7 +33,7 @@ Run the following command to create a Datastream connection profile to the Mongo
 - Omit the `--mongodb-replica-set` flag from the following command when connecting to a sharded cluster.
 - Omit the `--mongodb-additional-options=readPreference=secondary` flag only when connecting to a standalone instance without replica set secondaries.
 
-```
+```bash
 gcloud datastream connection-profiles create "$SRC_CONNECTION_PROFILE_NAME" \
 --display-name="$SRC_CONNECTION_PROFILE_NAME" \
 --location="$LOCATION" \
@@ -59,7 +59,7 @@ Run the following command to create a Datastream connection profile to the Mongo
 
 If you want to connect with an SSH password, pass the `--forward-ssh-password` flag instead of the `--forward-ssh-private-key` flag.
 
-```
+```bash
 gcloud datastream connection-profiles create "$SRC_CONNECTION_PROFILE_NAME" \
 --display-name="$SRC_CONNECTION_PROFILE_NAME" \
 --location="$LOCATION" \
@@ -85,7 +85,7 @@ Prior to creating a connection profile, explicitly enable change streams in the 
 
 Run the following command to create a Datastream connection profile to your DocumentDB database:
 
-```
+```bash
 gcloud datastream connection-profiles create "$SRC_CONNECTION_PROFILE_NAME" \
 --display-name="$SRC_CONNECTION_PROFILE_NAME" \
 --location="$LOCATION" \
@@ -110,7 +110,7 @@ Explicitly enable change streams for MongoDB in Azure Cosmos DB's API to enable 
 
 This step requires [installing Azure CLI](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-configure-resources#install-source-specific-tools) .
 
-```
+```bash
 az resource patch --ids "/subscriptions/subscription_id/resourceGroups/resource_group_name/providers/Microsoft.DocumentDB/mongoClusters/vCore_cluster_name" \
 --api-version 2024-10-01-preview \
 --properties "{\"previewFeatures\": [ \"ChangeStreams\"]}"
@@ -122,7 +122,7 @@ Run the following command to create a Datastream connection profile to the sourc
 
 This example assumes that the source is accessible through a public DNS or IP address that can be expressed in the [MongoDB SRV connection format](https://www.mongodb.com/docs/manual/reference/connection-string/) . The instructions also assume the Azure Cosmos DB server uses a combination of a username and password for authentication.
 
-```
+```bash
 gcloud datastream connection-profiles create "$SRC_CONNECTION_PROFILE_NAME" \
 --display-name="$SRC_CONNECTION_PROFILE_NAME" \
 --location="$LOCATION" \
@@ -141,7 +141,7 @@ Run the following command to create a Datastream connection profile to the sourc
 
 This example assumes that the source is accessible through a public DNS or IP address that can be expressed in the [MongoDB SRV connection format](https://www.mongodb.com/docs/manual/reference/connection-string/) . The instructions also assume that MongoDB Atlas server uses a combination of a username and password for authentication.
 
-```
+```bash
 gcloud datastream connection-profiles create "$SRC_CONNECTION_PROFILE_NAME" \
 --display-name="$SRC_CONNECTION_PROFILE_NAME" \
 --location="$LOCATION" \
@@ -160,7 +160,7 @@ For more information about monitoring the connection profile creation, see [Trou
 
 Configure the Datastream connection profile for the Cloud Storage destination, which is the bucket that you've created earlier.
 
-```
+```bash
 gcloud datastream connection-profiles create "$DST_CONNECTION_PROFILE_NAME" \
 --display-name="$DST_CONNECTION_PROFILE_NAME" \
 --location="$LOCATION" \

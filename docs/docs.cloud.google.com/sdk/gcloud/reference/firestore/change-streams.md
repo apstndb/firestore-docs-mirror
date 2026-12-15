@@ -44,10 +44,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore change-streams
 ```
 
-```
+```bash
 gcloud beta firestore change-streams
 ```

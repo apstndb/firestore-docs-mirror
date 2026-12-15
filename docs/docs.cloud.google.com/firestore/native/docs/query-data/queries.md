@@ -18,7 +18,7 @@ To get started, write some data about cities so we can look at different ways to
 
 ### Web version 9
 
-```
+```javascript
 import { collection, doc, setDoc } from "firebase/firestore"; 
 
 const citiesRef = collection(db, "cities");
@@ -49,7 +49,7 @@ await setDoc(doc(citiesRef, "BJ"), {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var citiesRef = db.collection("cities");
 
 citiesRef.doc("SF").set({
@@ -78,7 +78,7 @@ citiesRef.doc("BJ").set({
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let citiesRef = db.collection("cities")
 
 citiesRef.document("SF").setData([
@@ -124,7 +124,7 @@ citiesRef.document("BJ").setData([
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRCollectionReference *citiesRef = [self.db collectionWithPath:@"cities"];
 [[citiesRef documentWithPath:@"SF"] setData:@{
   @"name": @"San Francisco",
@@ -167,7 +167,7 @@ FIRCollectionReference *citiesRef = [self.db collectionWithPath:@"cities"];
 
 ##### Kotlin Android
 
-```
+```kotlin
 val cities = db.collection("cities")
 
 val data1 = hashMapOf(
@@ -223,7 +223,7 @@ cities.document("BJ").set(data5)
 
 ##### Java Android
 
-```
+```java
 CollectionReference cities = db.collection("cities");
 
 Map<String, Object> data1 = new HashMap<>();
@@ -274,7 +274,7 @@ cities.document("BJ").set(data5);
 
 ### Dart
 
-```
+```dart
 final cities = db.collection("cities");
 final data1 = <String, dynamic>{
   "name": "San Francisco",
@@ -329,7 +329,7 @@ cities.doc("BJ").set(data5);
 
 ##### Java
 
-```
+```java
 CollectionReference cities = db.collection("cities");
 List<ApiFuture<WriteResult>> futures = new ArrayList<>();
 futures.add(
@@ -383,7 +383,7 @@ ApiFutures.allAsList(futures).get();
 
 ##### Python
 
-```
+```python
 class City:
     def __init__(self, name, state, country, capital=False, population=0, regions=[]):
         self.name = name
@@ -410,7 +410,7 @@ class City:
             )"
 ```
 
-```
+```python
 cities_ref = db.collection("cities")
 cities_ref.document("BJ").set(
     City("Beijing", None, "China", True, 21500000, ["hebei"]).to_dict()
@@ -435,7 +435,7 @@ cities_ref.document("TOK").set(
 
 ##### Python (Async)
 
-```
+```python
 class City:
     def __init__(self, name, state, country, capital=False, population=0, regions=[]):
         self.name = name
@@ -462,7 +462,7 @@ class City:
             )"
 ```
 
-```
+```python
 cities_ref = db.collection("cities")
 await cities_ref.document("BJ").set(
     City("Beijing", None, "China", True, 21500000, ["hebei"]).to_dict()
@@ -487,7 +487,7 @@ await cities_ref.document("TOK").set(
 
 ##### C++
 
-```
+```c++
 CollectionReference cities = db->Collection("cities");
 
 cities.Document("SF").Set({
@@ -672,7 +672,7 @@ printf('Added example cities data to the cities collection.' . PHP_EOL);
 
 ##### Unity
 
-```
+```c#
 CollectionReference citiesRef = db.Collection("cities");
 citiesRef.Document("SF").SetAsync(new Dictionary<string, object>(){
     { "Name", "San Francisco" },
@@ -840,7 +840,7 @@ The following query returns all cities with state `CA` :
 
 ### Web version 9
 
-```
+```javascript
 // Create a reference to the cities collection
 import { collection, query, where } from "firebase/firestore";
 const citiesRef = collection(db, "cities");
@@ -853,7 +853,7 @@ const q = query(citiesRef, where("state", "==", "CA"));
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 // Create a reference to the cities collection
 var citiesRef = db.collection("cities");
 
@@ -865,7 +865,7 @@ var query = citiesRef.where("state", "==", "CA");
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Create a reference to the cities collection
 let citiesRef = db.collection("cities")
 
@@ -877,7 +877,7 @@ let query = citiesRef.whereField("state", isEqualTo: "CA")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Create a reference to the cities collection
 FIRCollectionReference *citiesRef = [self.db collectionWithPath:@"cities"];
 // Create a query against the collection.
@@ -886,7 +886,7 @@ FIRQuery *query = [citiesRef queryWhereField:@"state" isEqualTo:@"CA"];
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Create a reference to the cities collection
 val citiesRef = db.collection("cities")
 
@@ -896,7 +896,7 @@ val query = citiesRef.whereEqualTo("state", "CA")
 
 ##### Java Android
 
-```
+```java
 // Create a reference to the cities collection
 CollectionReference citiesRef = db.collection("cities");
 
@@ -906,7 +906,7 @@ Query query = citiesRef.whereEqualTo("state", "CA");
 
 ### Dart
 
-```
+```dart
 // Create a reference to the cities collection
 final citiesRef = db.collection("cities");
 
@@ -916,7 +916,7 @@ final query = citiesRef.where("state", isEqualTo: "CA");
 
 ##### Java
 
-```
+```java
 // Create a reference to the cities collection
 CollectionReference cities = db.collection("cities");
 // Create a query against the collection.
@@ -931,7 +931,7 @@ for (DocumentSnapshot document : querySnapshot.get().getDocuments()) {
 
 ##### Python
 
-```
+```python
 # Create a reference to the cities collection
 cities_ref = db.collection("cities")
 
@@ -941,7 +941,7 @@ query_ref = cities_ref.where(filter=FieldFilter("state", "==", "CA"))
 
 ##### Python (Async)
 
-```
+```python
 # Create a reference to the cities collection
 cities_ref = db.collection("cities")
 
@@ -951,7 +951,7 @@ query_ref = cities_ref.where(filter=FieldFilter("state", "==", "CA"))
 
 ##### C++
 
-```
+```c++
 CollectionReference cities_ref = db->Collection("cities");
 // Create a query against the collection.
 Query query_ca =
@@ -960,7 +960,7 @@ Query query_ca =
 
 ##### Node.js
 
-```
+```javascript
 // Create a reference to the cities collection
 const citiesRef = db.collection('cities');
 
@@ -970,7 +970,7 @@ const queryRef = citiesRef.where('state', '==', 'CA');
 
 ##### Go
 
-```
+```go
 query := client.Collection("cities").Where("state", "==", "CA")
 ```
 
@@ -987,7 +987,7 @@ foreach ($snapshot as $document) {
 
 ##### Unity
 
-```
+```c#
 CollectionReference citiesRef = db.Collection("cities");
 Query query = citiesRef.WhereEqualTo("State", "CA");
 query.GetSnapshotAsync().ContinueWithOnMainThread((querySnapshotTask) =>
@@ -1013,7 +1013,7 @@ foreach (DocumentSnapshot documentSnapshot in querySnapshot.Documents)
 
 ##### Ruby
 
-```
+```ruby
 cities_ref = firestore.col collection_path
 
 query = cities_ref.where "state", "=", "CA"
@@ -1027,7 +1027,7 @@ The following query returns all the capital cities:
 
 ### Web version 9
 
-```
+```javascript
 import { collection, query, where } from "firebase/firestore";
 const citiesRef = collection(db, "cities");
 
@@ -1038,7 +1038,7 @@ const q = query(citiesRef, where("capital", "==", true));
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var citiesRef = db.collection("cities");
 
 var query = citiesRef.where("capital", "==", true);
@@ -1048,7 +1048,7 @@ var query = citiesRef.where("capital", "==", true);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let capitalCities = db.collection("cities").whereField("capital", isEqualTo: true)
 ```
 
@@ -1056,33 +1056,33 @@ let capitalCities = db.collection("cities").whereField("capital", isEqualTo: tru
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRQuery *capitalCities =
     [[self.db collectionWithPath:@"cities"] queryWhereField:@"capital" isEqualTo:@YES];
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 val capitalCities = db.collection("cities").whereEqualTo("capital", true)
 ```
 
 ##### Java Android
 
-```
+```java
 Query capitalCities = db.collection("cities").whereEqualTo("capital", true);
 ```
 
 ### Dart
 
-```
+```dart
 final capitalcities =
     db.collection("cities").where("capital", isEqualTo: true);
 ```
 
 ##### Java
 
-```
+```java
 // Create a reference to the cities collection
 CollectionReference cities = db.collection("cities");
 // Create a query against the collection.
@@ -1097,7 +1097,7 @@ for (DocumentSnapshot document : querySnapshot.get().getDocuments()) {
 
 ##### Python
 
-```
+```python
 cities_ref = db.collection("cities")
 
 query = cities_ref.where(filter=FieldFilter("capital", "==", True))
@@ -1105,7 +1105,7 @@ query = cities_ref.where(filter=FieldFilter("capital", "==", True))
 
 ##### Python (Async)
 
-```
+```python
 cities_ref = db.collection("cities")
 
 query = cities_ref.where(filter=FieldFilter("capital", "==", True))
@@ -1113,14 +1113,14 @@ query = cities_ref.where(filter=FieldFilter("capital", "==", True))
 
 ##### C++
 
-```
+```c++
 Query capital_cities = db->Collection("cities").WhereEqualTo(
     "capital", FieldValue::Boolean(true));
 ```
 
 ##### Node.js
 
-```
+```javascript
 // Create a reference to the cities collection
 const citiesRef = db.collection('cities');
 
@@ -1130,7 +1130,7 @@ const allCapitalsRes = citiesRef.where('capital', '==', true);
 
 ##### Go
 
-```
+```go
 query := client.Collection("cities").Where("capital", "==", true)
 ```
 
@@ -1147,7 +1147,7 @@ foreach ($snapshot as $document) {
 
 ##### Unity
 
-```
+```c#
 CollectionReference citiesRef = db.Collection("cities");
 Query query = citiesRef.WhereEqualTo("Capital", true);
 query.GetSnapshotAsync().ContinueWithOnMainThread((querySnapshotTask) =>
@@ -1173,7 +1173,7 @@ foreach (DocumentSnapshot documentSnapshot in querySnapshot.Documents)
 
 ##### Ruby
 
-```
+```ruby
 cities_ref = firestore.col collection_path
 
 query = cities_ref.where "capital", "=", true
@@ -1189,7 +1189,7 @@ After creating a query object, use the `get()` function to retrieve the results:
 
 ### Web version 9
 
-```
+```javascript
 import { collection, query, where, getDocs } from "firebase/firestore";
 
 const q = query(collection(db, "cities"), where("capital", "==", true));
@@ -1205,7 +1205,7 @@ querySnapshot.forEach((doc) => {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 db.collection("cities").where("capital", "==", true)
     .get()
     .then((querySnapshot) => {
@@ -1223,7 +1223,7 @@ db.collection("cities").where("capital", "==", true)
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 do {
   let querySnapshot = try await db.collection("cities").whereField("capital", isEqualTo: true)
     .getDocuments()
@@ -1239,7 +1239,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[[self.db collectionWithPath:@"cities"] queryWhereField:@"capital" isEqualTo:@(YES)]
     getDocumentsWithCompletion:^(FIRQuerySnapshot *snapshot, NSError *error) {
       if (error != nil) {
@@ -1254,7 +1254,7 @@ do {
 
 ##### Kotlin Android
 
-```
+```kotlin
 db.collection("cities")
     .whereEqualTo("capital", true)
     .get()
@@ -1270,7 +1270,7 @@ db.collection("cities")
 
 ##### Java Android
 
-```
+```java
 db.collection("cities")
         .whereEqualTo("capital", true)
         .get()
@@ -1290,7 +1290,7 @@ db.collection("cities")
 
 ### Dart
 
-```
+```dart
 db.collection("cities").where("capital", isEqualTo: true).get().then(
   (querySnapshot) {
     print("Successfully completed");
@@ -1304,7 +1304,7 @@ db.collection("cities").where("capital", isEqualTo: true).get().then(
 
 ##### Java
 
-```
+```java
 // asynchronously retrieve multiple documents
 ApiFuture<QuerySnapshot> future = db.collection("cities").whereEqualTo("capital", true).get();
 // future.get() blocks on response
@@ -1316,7 +1316,7 @@ for (DocumentSnapshot document : documents) {
 
 ##### Python
 
-```
+```python
 # Note: Use of CollectionRef stream() is prefered to get()
 docs = (
     db.collection("cities")
@@ -1330,7 +1330,7 @@ for doc in docs:
 
 ##### Python (Async)
 
-```
+```python
 # Note: Use of CollectionRef stream() is prefered to get()
 docs = (
     db.collection("cities")
@@ -1344,7 +1344,7 @@ async for doc in docs:
 
 ##### C++
 
-```
+```c++
 db->Collection("cities")
     .WhereEqualTo("capital", FieldValue::Boolean(true))
     .Get()
@@ -1363,7 +1363,7 @@ db->Collection("cities")
 
 ##### Node.js
 
-```
+```javascript
 const citiesRef = db.collection('cities');
 const snapshot = await citiesRef.where('capital', '==', true).get();
 if (snapshot.empty) {
@@ -1378,7 +1378,7 @@ snapshot.forEach(doc => {
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1427,7 +1427,7 @@ foreach ($documents as $document) {
 
 ##### Unity
 
-```
+```c#
 Query capitalQuery = db.Collection("cities").WhereEqualTo("Capital", true);
 capitalQuery.GetSnapshotAsync().ContinueWithOnMainThread(task => {
   QuerySnapshot capitalQuerySnapshot = task.Result;
@@ -1463,7 +1463,7 @@ foreach (DocumentSnapshot documentSnapshot in capitalQuerySnapshot.Documents)
 
 ##### Ruby
 
-```
+```ruby
 cities_ref = firestore.col collection_path
 
 query = cities_ref.where "capital", "=", true
@@ -1496,7 +1496,7 @@ For example:
 
 ### Web version 9
 
-```
+```javascript
 const stateQuery = query(citiesRef, where("state", "==", "CA"));
 const populationQuery = query(citiesRef, where("population", "<", 100000));
 const nameQuery = query(citiesRef, where("name", ">=", "San Francisco"));
@@ -1506,7 +1506,7 @@ const nameQuery = query(citiesRef, where("name", ">=", "San Francisco"));
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 const stateQuery = citiesRef.where("state", "==", "CA");
 const populationQuery = citiesRef.where("population", "<", 100000);
 const nameQuery = citiesRef.where("name", ">=", "San Francisco");
@@ -1516,7 +1516,7 @@ const nameQuery = citiesRef.where("name", ">=", "San Francisco");
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let stateQuery = citiesRef.whereField("state", isEqualTo: "CA")
 let populationQuery = citiesRef.whereField("population", isLessThan: 100000)
 let nameQuery = citiesRef.whereField("name", isGreaterThanOrEqualTo: "San Francisco")
@@ -1526,7 +1526,7 @@ let nameQuery = citiesRef.whereField("name", isGreaterThanOrEqualTo: "San Franci
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRQuery *stateQuery = [citiesRef queryWhereField:@"state" isEqualTo:@"CA"];
 FIRQuery *populationQuery = [citiesRef queryWhereField:@"population" isLessThan:@100000];
 FIRQuery *nameQuery = [citiesRef queryWhereField:@"name" isGreaterThanOrEqualTo:@"San Francisco"];
@@ -1534,7 +1534,7 @@ FIRQuery *nameQuery = [citiesRef queryWhereField:@"name" isGreaterThanOrEqualTo:
 
 ##### Kotlin Android
 
-```
+```kotlin
 val stateQuery = citiesRef.whereEqualTo("state", "CA")
 val populationQuery = citiesRef.whereLessThan("population", 100000)
 val nameQuery = citiesRef.whereGreaterThanOrEqualTo("name", "San Francisco")
@@ -1542,7 +1542,7 @@ val nameQuery = citiesRef.whereGreaterThanOrEqualTo("name", "San Francisco")
 
 ##### Java Android
 
-```
+```java
 Query stateQuery = citiesRef.whereEqualTo("state", "CA");
 Query populationQuery = citiesRef.whereLessThan("population", 100000);
 Query nameQuery = citiesRef.whereGreaterThanOrEqualTo("name", "San Francisco");
@@ -1550,7 +1550,7 @@ Query nameQuery = citiesRef.whereGreaterThanOrEqualTo("name", "San Francisco");
 
 ### Dart
 
-```
+```dart
 final citiesRef = db.collection("cities");
 final stateQuery = citiesRef.where("state", isEqualTo: "CA");
 final populationQuery = citiesRef.where("population", isLessThan: 100000);
@@ -1559,7 +1559,7 @@ final nameQuery = citiesRef.where("name", isEqualTo: "San Francisco");
 
 ##### Java
 
-```
+```java
 Query stateQuery = cities.whereEqualTo("state", "CA");
 Query populationQuery = cities.whereLessThan("population", 1000000L);
 Query nameQuery = cities.whereGreaterThanOrEqualTo("name", "San Francisco");
@@ -1567,7 +1567,7 @@ Query nameQuery = cities.whereGreaterThanOrEqualTo("name", "San Francisco");
 
 ##### Python
 
-```
+```python
 cities_ref = db.collection("cities")
 
 cities_ref.where(filter=FieldFilter("state", "==", "CA"))
@@ -1577,7 +1577,7 @@ cities_ref.where(filter=FieldFilter("name", ">=", "San Francisco"))
 
 ##### Python (Async)
 
-```
+```python
 cities_ref = db.collection("cities")
 
 cities_ref.where(filter=FieldFilter("state", "==", "CA"))
@@ -1587,7 +1587,7 @@ cities_ref.where(filter=FieldFilter("name", ">=", "San Francisco"))
 
 ##### C++
 
-```
+```c++
 cities_ref.WhereEqualTo("state", FieldValue::String("CA"));
 cities_ref.WhereLessThan("population", FieldValue::Integer(100000));
 cities_ref.WhereGreaterThanOrEqualTo("name",
@@ -1596,7 +1596,7 @@ cities_ref.WhereGreaterThanOrEqualTo("name",
 
 ##### Node.js
 
-```
+```javascript
 const stateQueryRes = await citiesRef.where('state', '==', 'CA').get();
 const populationQueryRes = await citiesRef.where('population', '<', 1000000).get();
 const nameQueryRes = await citiesRef.where('name', '>=', 'San Francisco').get();
@@ -1604,7 +1604,7 @@ const nameQueryRes = await citiesRef.where('name', '>=', 'San Francisco').get();
 
 ##### Go
 
-```
+```go
 countryQuery := cities.Where("state", "==", "CA")
 popQuery := cities.Where("population", "<", 1000000)
 cityQuery := cities.Where("name", ">=", "San Francisco")
@@ -1620,7 +1620,7 @@ $nameQuery = $citiesRef->where('name', '>=', 'San Francisco');
 
 ##### Unity
 
-```
+```c#
 Query stateQuery = citiesRef.WhereEqualTo("State", "CA");
 Query populationQuery = citiesRef.WhereGreaterThan("Population", 1000000);
 Query nameQuery = citiesRef.WhereGreaterThanOrEqualTo("Name", "San Francisco");
@@ -1637,7 +1637,7 @@ Query nameQuery = citiesRef.WhereGreaterThanOrEqualTo("Name", "San Francisco");
 
 ##### Ruby
 
-```
+```ruby
 state_query      = cities_ref.where "state", "=", "CA"
 population_query = cities_ref.where "population", ">", 1_000_000
 name_query       = cities_ref.where "name", ">=", "San Francisco"
@@ -1649,7 +1649,7 @@ Use the not equal ( `!=` ) operator to return documents where the given field ex
 
 ### Web version 9
 
-```
+```javascript
 const notCapitalQuery = query(citiesRef, where("capital", "!=", false));
 ```
 
@@ -1657,7 +1657,7 @@ const notCapitalQuery = query(citiesRef, where("capital", "!=", false));
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 citiesRef.where("capital", "!=", false);
 ```
 
@@ -1665,7 +1665,7 @@ citiesRef.where("capital", "!=", false);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let notEqualQuery = citiesRef.whereField("capital", isNotEqualTo: false)
 ```
 
@@ -1673,32 +1673,32 @@ let notEqualQuery = citiesRef.whereField("capital", isNotEqualTo: false)
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 query = [citiesRef queryWhereField:@"capital" isNotEqualTo:@NO];
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 val notCapitalQuery = citiesRef.whereNotEqualTo("capital", false)
 ```
 
 ##### Java Android
 
-```
+```java
 Query notCapitalQuery = citiesRef.whereNotEqualTo("capital", false);
 ```
 
 ### Dart
 
-```
+```dart
 final citiesRef = db.collection("cities");
 final notCapitals = citiesRef.where("capital", isNotEqualTo: true);
 ```
 
 ##### Java
 
-```
+```java
 CollectionReference citiesRef = db.collection("cities");
 
 Query query = citiesRef.whereNotEqualTo("capital", false);
@@ -1706,50 +1706,50 @@ Query query = citiesRef.whereNotEqualTo("capital", false);
 
 ##### Python
 
-```
+```python
 // Snippet not yet available
 ```
 
 ##### C++
 
-```
+```c++
 cities_ref.WhereNotEqualTo("capital", FieldValue::Boolean(false));
 ```
 
 ##### Node.js
 
-```
+```javascript
 const capitalNotFalseRes = await citiesRef.where('capital', '!=', false).get();
 ```
 
 ##### Go
 
-```
+```go
 // Snippet not yet available
 ```
 
 ##### PHP
 
-```
+```php
 $stateQuery = $citiesRef->where('capital', '!=', false);
 ```
 
 ##### Unity
 
-```
+```c#
 Query query = citiesRef.WhereNotEqualTo("capital", false);
 Query query = citiesRef.WhereNotEqualTo("capital", false);
 ```
 
 ##### C#
 
-```
+```c#
 // Snippet not yet available
 ```
 
 ##### Ruby
 
-```
+```ruby
 cities_ref = firestore.col collection_path
 query = cities_ref.where "capital", "!=", false
 ```
@@ -1775,7 +1775,7 @@ You can use the `array-contains` operator to filter based on array values. For e
 
 ### Web version 9
 
-```
+```javascript
 import { query, where } from "firebase/firestore";  
 const q = query(citiesRef, where("regions", "array-contains", "west_coast"));
 ```
@@ -1784,7 +1784,7 @@ const q = query(citiesRef, where("regions", "array-contains", "west_coast"));
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 citiesRef.where("regions", "array-contains", "west_coast");
 ```
 
@@ -1792,7 +1792,7 @@ citiesRef.where("regions", "array-contains", "west_coast");
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 citiesRef
   .whereField("regions", arrayContains: "west_coast")
 ```
@@ -1801,13 +1801,13 @@ citiesRef
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [citiesRef queryWhereField:@"state" arrayContains:@"west_coast"];
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 val citiesRef = db.collection("cities")
 
 citiesRef.whereArrayContains("regions", "west_coast")
@@ -1815,7 +1815,7 @@ citiesRef.whereArrayContains("regions", "west_coast")
 
 ##### Java Android
 
-```
+```java
 CollectionReference citiesRef = db.collection("cities");
 
 citiesRef.whereArrayContains("regions", "west_coast");
@@ -1823,7 +1823,7 @@ citiesRef.whereArrayContains("regions", "west_coast");
 
 ### Dart
 
-```
+```dart
 final citiesRef = db.collection("cities");
 final westCoastcities =
     citiesRef.where("regions", arrayContains: "west_coast");
@@ -1831,14 +1831,14 @@ final westCoastcities =
 
 ##### Java
 
-```
+```java
 CollectionReference citiesRef = db.collection("cities");
 Query westCoastQuery = citiesRef.whereArrayContains("regions", "west_coast");
 ```
 
 ##### Python
 
-```
+```python
 cities_ref = db.collection("cities")
 
 query = cities_ref.where(
@@ -1848,7 +1848,7 @@ query = cities_ref.where(
 
 ##### Python (Async)
 
-```
+```python
 cities_ref = db.collection("cities")
 
 query = cities_ref.where(
@@ -1858,7 +1858,7 @@ query = cities_ref.where(
 
 ##### C++
 
-```
+```c++
 CollectionReference cities_ref = db->Collection("cities");
 
 cities_ref.WhereArrayContains("region", FieldValue::String("west_coast"));
@@ -1866,14 +1866,14 @@ cities_ref.WhereArrayContains("region", FieldValue::String("west_coast"));
 
 ##### Node.js
 
-```
+```javascript
 const westCoastCities = citiesRef.where('regions', 'array-contains',
   'west_coast').get();
 ```
 
 ##### Go
 
-```
+```go
 query := cities.Where("regions", "array-contains", "west_coast").Documents(ctx)
 ```
 
@@ -1885,7 +1885,7 @@ $containsQuery = $citiesRef->where('regions', 'array-contains', 'west_coast');
 
 ##### Unity
 
-```
+```c#
 CollectionReference citiesRef = db.Collection("cities");
 Query arrayContainsQuery = citiesRef.WhereArrayContains("region", "west_coast");
 ```
@@ -1899,7 +1899,7 @@ Query query = citiesRef.WhereArrayContains("Regions", "west_coast");
 
 ##### Ruby
 
-```
+```ruby
 cities_ref = firestore.col collection_path
 cities = cities_ref.where "regions", "array-contains", "west_coast"
 ```
@@ -1914,7 +1914,7 @@ Use the `in` operator to combine [up to 30](https://docs.cloud.google.com/firest
 
 ### Web version 9
 
-```
+```javascript
 import { query, where } from "firebase/firestore";
 
 const q = query(citiesRef, where('country', 'in', ['USA', 'Japan']));
@@ -1924,7 +1924,7 @@ const q = query(citiesRef, where('country', 'in', ['USA', 'Japan']));
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 citiesRef.where('country', 'in', ['USA', 'Japan']);
 ```
 
@@ -1932,7 +1932,7 @@ citiesRef.where('country', 'in', ['USA', 'Japan']);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let citiesRef = db.collection("cities")
 
 citiesRef.whereField("country", in: ["USA", "Japan"])
@@ -1942,7 +1942,7 @@ citiesRef.whereField("country", in: ["USA", "Japan"])
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRCollectionReference *citiesRef = [self.db collectionWithPath:@"cities"];
 
 [citiesRef queryWhereField:@"country" in:@[@"USA", @"Japan"]];
@@ -1950,7 +1950,7 @@ FIRCollectionReference *citiesRef = [self.db collectionWithPath:@"cities"];
 
 ##### Kotlin Android
 
-```
+```kotlin
 val citiesRef = db.collection("cities")
 
 citiesRef.whereIn("country", listOf("USA", "Japan"))
@@ -1958,7 +1958,7 @@ citiesRef.whereIn("country", listOf("USA", "Japan"))
 
 ##### Java Android
 
-```
+```java
 CollectionReference citiesRef = db.collection("cities");
 
 citiesRef.whereIn("country", Arrays.asList("USA", "Japan"));
@@ -1966,14 +1966,14 @@ citiesRef.whereIn("country", Arrays.asList("USA", "Japan"));
 
 ### Dart
 
-```
+```dart
 final citiesRef = db.collection("cities");
 final cities = citiesRef.where("country", whereIn: ["USA", "Japan"]);
 ```
 
 ##### Java
 
-```
+```java
 CollectionReference citiesRef = db.collection("cities");
 
 Query query = citiesRef.whereIn("country", Arrays.asList("USA", "Japan"));
@@ -1981,7 +1981,7 @@ Query query = citiesRef.whereIn("country", Arrays.asList("USA", "Japan"));
 
 ##### Python
 
-```
+```python
 cities_ref = db.collection("cities")
 
 query = cities_ref.where(filter=FieldFilter("country", "in", ["USA", "Japan"]))
@@ -1990,7 +1990,7 @@ return query
 
 ##### Python (Async)
 
-```
+```python
 cities_ref = db.collection("cities")
 
 query = cities_ref.where(filter=FieldFilter("country", "in", ["USA", "Japan"]))
@@ -1999,7 +1999,7 @@ return query
 
 ##### C++
 
-```
+```c++
 CollectionReference cities_ref = db->Collection("cities");
 
 cities_ref.WhereIn("country", std::vector<FieldValue> {
@@ -2010,26 +2010,26 @@ cities_ref.WhereIn("country", std::vector<FieldValue> {
 
 ##### Node.js
 
-```
+```javascript
 const usaOrJapan = await citiesRef.where('country', 'in', ['USA', 'Japan']).get();
 ```
 
 ##### Go
 
-```
+```go
 cities := client.Collection("cities")
 query := cities.Where("country", "in", []string{"USA", "Japan"}).Documents(ctx)
 ```
 
 ##### PHP
 
-```
+```php
 $rangeQuery = $citiesRef->where('country', 'in', ['USA', 'Japan']);
 ```
 
 ##### Unity
 
-```
+```c#
 CollectionReference citiesRef = db.Collection("cities");
 List countriesList = new List<object>() {"USA", "Japan"};
 
@@ -2045,7 +2045,7 @@ Query query = citiesRef.WhereIn("Country", new[] { "USA", "Japan" });
 
 ##### Ruby
 
-```
+```ruby
 cities_ref = firestore.col collection_path
 usr_or_japan = cities_ref.where "country", "in", ["USA", "Japan"]
 ```
@@ -2058,7 +2058,7 @@ Use the `not-in` operator to combine up to 10 not equal ( `!=` ) clauses on the 
 
 ### Web version 9
 
-```
+```javascript
 import { query, where } from "firebase/firestore";
 
 const q = query(citiesRef, where('country', 'not-in', ['USA', 'Japan']));
@@ -2068,7 +2068,7 @@ const q = query(citiesRef, where('country', 'not-in', ['USA', 'Japan']));
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 citiesRef.where('country', 'not-in', ['USA', 'Japan']);
 ```
 
@@ -2076,7 +2076,7 @@ citiesRef.where('country', 'not-in', ['USA', 'Japan']);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 citiesRef.whereField("country", notIn: ["USA", "Japan"])
 ```
 
@@ -2084,32 +2084,32 @@ citiesRef.whereField("country", notIn: ["USA", "Japan"])
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [citiesRef queryWhereField:@"country" notIn:@[@"USA", @"Japan"]];
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 citiesRef.whereNotIn("country", listOf("USA", "Japan"))
 ```
 
 ##### Java Android
 
-```
+```java
 citiesRef.whereNotIn("country", Arrays.asList("USA", "Japan"));
 ```
 
 ### Dart
 
-```
+```dart
 final citiesRef = db.collection("cities");
 final cities = citiesRef.where("country", whereNotIn: ["USA", "Japan"]);
 ```
 
 ##### Java
 
-```
+```java
 CollectionReference citiesRef = db.collection("cities");
 
 Query query = citiesRef.whereNotIn("country", Arrays.asList("USA", "Japan"));
@@ -2117,13 +2117,13 @@ Query query = citiesRef.whereNotIn("country", Arrays.asList("USA", "Japan"));
 
 ##### Python
 
-```
+```python
 // Snippet not yet available
 ```
 
 ##### C++
 
-```
+```c++
 cities_ref.WhereNotIn("country", std::vector<FieldValue> {
   FieldValue::String("USA"),
   FieldValue::String("Japan")
@@ -2132,19 +2132,19 @@ cities_ref.WhereNotIn("country", std::vector<FieldValue> {
 
 ##### Node.js
 
-```
+```javascript
 const notUsaOrJapan = await citiesRef.where('country', 'not-in', ['USA', 'Japan']).get();
 ```
 
 ##### Go
 
-```
+```go
 // Snippet not yet available
 ```
 
 ##### PHP
 
-```
+```php
 $stateQuery = $citiesRef->where(
     'country',
     \Google\Cloud\Firestore\V1\StructuredQuery\FieldFilter\Operator::NOT_IN,
@@ -2154,20 +2154,20 @@ $stateQuery = $citiesRef->where(
 
 ##### Unity
 
-```
+```c#
 Query query = citiesRef.WhereNotIn(new FieldPath("country"), new List<string>{"USA", "Japan"});
 Query query = citiesRef.WhereNotIn("country", new List<object>(){"USA", "Japan"});
 ```
 
 ##### C#
 
-```
+```c#
 // Snippet not yet available
 ```
 
 ##### Ruby
 
-```
+```ruby
 cities_ref = firestore.col collection_path
 usr_or_japan = cities_ref.where "country", "not_in", ["USA", "Japan"]
 ```
@@ -2184,7 +2184,7 @@ Use the `array-contains-any` operator to combine [up to 30](https://docs.cloud.g
 
 ### Web version 9
 
-```
+```javascript
 import { query, where } from "firebase/firestore";  
 
 const q = query(citiesRef, 
@@ -2195,7 +2195,7 @@ const q = query(citiesRef,
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 citiesRef.where('regions', 'array-contains-any',
     [['west_coast'], ['east_coast']]);
 ```
@@ -2204,7 +2204,7 @@ citiesRef.where('regions', 'array-contains-any',
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let citiesRef = db.collection("cities")
 citiesRef.whereField("regions", arrayContainsAny: ["west_coast", "east_coast"])
 ```
@@ -2213,7 +2213,7 @@ citiesRef.whereField("regions", arrayContainsAny: ["west_coast", "east_coast"])
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRCollectionReference *citiesRef = [self.db collectionWithPath:@"cities"];
 
 [citiesRef queryWhereField:@"regions" arrayContainsAny:@[@"west_coast", @"east_coast"]];
@@ -2221,7 +2221,7 @@ FIRCollectionReference *citiesRef = [self.db collectionWithPath:@"cities"];
 
 ##### Kotlin Android
 
-```
+```kotlin
 val citiesRef = db.collection("cities")
 
 citiesRef.whereArrayContainsAny("regions", listOf("west_coast", "east_coast"))
@@ -2229,7 +2229,7 @@ citiesRef.whereArrayContainsAny("regions", listOf("west_coast", "east_coast"))
 
 ##### Java Android
 
-```
+```java
 CollectionReference citiesRef = db.collection("cities");
 
 citiesRef.whereArrayContainsAny("regions", Arrays.asList("west_coast", "east_coast"));
@@ -2237,7 +2237,7 @@ citiesRef.whereArrayContainsAny("regions", Arrays.asList("west_coast", "east_coa
 
 ### Dart
 
-```
+```dart
 final citiesRef = db.collection("cities");
 final cities = citiesRef
     .where("regions", arrayContainsAny: ["west_coast", "east_coast"]);
@@ -2245,7 +2245,7 @@ final cities = citiesRef
 
 ##### Java
 
-```
+```java
 CollectionReference citiesRef = db.collection("cities");
 
 Query query =
@@ -2254,7 +2254,7 @@ Query query =
 
 ##### Python
 
-```
+```python
 cities_ref = db.collection("cities")
 
 query = cities_ref.where(
@@ -2267,7 +2267,7 @@ return query
 
 ##### Python (Async)
 
-```
+```python
 cities_ref = db.collection("cities")
 
 query = cities_ref.where(
@@ -2280,7 +2280,7 @@ return query
 
 ##### C++
 
-```
+```c++
 CollectionReference cities_ref = db->Collection("cities");
 
 cities_ref.WhereArrayContainsAny("region", std::vector<FieldValue> {
@@ -2291,27 +2291,27 @@ cities_ref.WhereArrayContainsAny("region", std::vector<FieldValue> {
 
 ##### Node.js
 
-```
+```javascript
 const coastalCities = await citiesRef.where('regions', 'array-contains-any',
     ['west_coast', 'east_coast']).get();
 ```
 
 ##### Go
 
-```
+```go
 cities := client.Collection("cities")
 query := cities.Where("regions", "array-contains-any", []string{"west_coast", "east_coast"}).Documents(ctx)
 ```
 
 ##### PHP
 
-```
+```php
 $containsQuery = $citiesRef->where('regions', 'array-contains-any', ['west_coast', 'east_coast']);
 ```
 
 ##### Unity
 
-```
+```c#
 Query query = citiesRef.WhereArrayContainsAny(
                          "regions",
                          new List<object>()
@@ -2329,7 +2329,7 @@ Query query = citiesRef.WhereArrayContainsAny("Regions", new[] { "west_coast", "
 
 ##### Ruby
 
-```
+```ruby
 cities_ref = firestore.col collection_path
 costal_cities = cities_ref.where "regions", "array-contains-any", ["west_coast", "east_coast"]
 ```
@@ -2344,7 +2344,7 @@ You can use an array value as a comparison value for `in` , but unlike `array-co
 
 ### Web version 9
 
-```
+```javascript
 import { query, where } from "firebase/firestore";  
 
 const q = query(citiesRef, where('regions', 'in', [['west_coast'], ['east_coast']]));
@@ -2354,7 +2354,7 @@ const q = query(citiesRef, where('regions', 'in', [['west_coast'], ['east_coast'
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 citiesRef.where('regions', 'in',
     [['west_coast'], ['east_coast']]);
 ```
@@ -2363,7 +2363,7 @@ citiesRef.where('regions', 'in',
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 citiesRef.whereField("regions", in: [["west_coast"], ["east_coast"]])
 ```
 
@@ -2371,25 +2371,25 @@ citiesRef.whereField("regions", in: [["west_coast"], ["east_coast"]])
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [citiesRef queryWhereField:@"regions" in:@[@[@"west_coast"], @[@"east_coast"]]];
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 citiesRef.whereIn("regions", listOf(arrayOf("west_coast"), arrayOf("east_coast")))
 ```
 
 ##### Java Android
 
-```
+```java
 citiesRef.whereIn("regions", Arrays.asList(new String[]{"west_coast"}, new String[]{"east_coast"}));
 ```
 
 ### Dart
 
-```
+```dart
 final citiesRef = db.collection("cities");
 final cities = citiesRef.where("regions", whereIn: [
   ["west_coast"],
@@ -2399,7 +2399,7 @@ final cities = citiesRef.where("regions", whereIn: [
 
 ##### Java
 
-```
+```java
 CollectionReference citiesRef = db.collection("cities");
 
 Query query =
@@ -2409,7 +2409,7 @@ Query query =
 
 ##### Python
 
-```
+```python
 cities_ref = db.collection("cities")
 
 query = cities_ref.where(
@@ -2420,7 +2420,7 @@ return query
 
 ##### Python (Async)
 
-```
+```python
 cities_ref = db.collection("cities")
 
 query = cities_ref.where(
@@ -2431,7 +2431,7 @@ return query
 
 ##### C++
 
-```
+```c++
 cities_ref.WhereIn("region", std::vector<FieldValue> {
   FieldValue::String("west_coast"),
   FieldValue::String("east_coast")
@@ -2440,27 +2440,27 @@ cities_ref.WhereIn("region", std::vector<FieldValue> {
 
 ##### Node.js
 
-```
+```javascript
 const exactlyOneCoast = await citiesRef.where('regions', 'in',
     [['west_coast', 'east_coast']]).get();
 ```
 
 ##### Go
 
-```
+```go
 cities := client.Collection("cities")
 query := cities.Where("regions", "in", [][]string{{"west_coast"}, {"east_coast"}}).Documents(ctx)
 ```
 
 ##### PHP
 
-```
+```php
 $rangeQuery = $citiesRef->where('regions', 'in', [['west_coast'], ['east_coast']]);
 ```
 
 ##### Unity
 
-```
+```c#
 Query query = citiesRef.WhereIn(new FieldPath("regions"), new List<string>{"west_coast", "east_coast"});
 ```
 
@@ -2474,7 +2474,7 @@ Query query = citiesRef.WhereIn("Regions",
 
 ##### Ruby
 
-```
+```ruby
 cities_ref = firestore.col collection_path
 exactly_one_cost = cities_ref.where "regions", "in", [["west_coast"], ["east_coast"]]
 ```
@@ -2496,7 +2496,7 @@ You can combine constraints with a logical `AND` by chaining multiple equality o
 
 ### Web version 9
 
-```
+```javascript
 import { query, where } from "firebase/firestore";  
 
 const q1 = query(citiesRef, where("state", "==", "CO"), where("name", "==", "Denver"));
@@ -2507,7 +2507,7 @@ const q2 = query(citiesRef, where("state", "==", "CA"), where("population", "<",
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 const q1 = citiesRef.where("state", "==", "CO").where("name", "==", "Denver");
 const q2 = citiesRef.where("state", "==", "CA").where("population", "<", 1000000);
 ```
@@ -2516,7 +2516,7 @@ const q2 = citiesRef.where("state", "==", "CA").where("population", "<", 1000000
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 citiesRef
   .whereField("state", isEqualTo: "CO")
   .whereField("name", isEqualTo: "Denver")
@@ -2529,7 +2529,7 @@ citiesRef
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[citiesRef queryWhereField:@"state" isEqualTo:@"CO"]
     queryWhereField:@"name" isGreaterThanOrEqualTo:@"Denver"];
 [[citiesRef queryWhereField:@"state" isEqualTo:@"CA"]
@@ -2538,21 +2538,21 @@ citiesRef
 
 ##### Kotlin Android
 
-```
+```kotlin
 citiesRef.whereEqualTo("state", "CO").whereEqualTo("name", "Denver")
 citiesRef.whereEqualTo("state", "CA").whereLessThan("population", 1000000)
 ```
 
 ##### Java Android
 
-```
+```java
 citiesRef.whereEqualTo("state", "CO").whereEqualTo("name", "Denver");
 citiesRef.whereEqualTo("state", "CA").whereLessThan("population", 1000000);
 ```
 
 ### Dart
 
-```
+```dart
 final citiesRef = db.collection("cities");
 citiesRef
     .where("state", isEqualTo: "CO")
@@ -2564,13 +2564,13 @@ citiesRef
 
 ##### Java
 
-```
+```java
 Query chainedQuery1 = cities.whereEqualTo("state", "CO").whereEqualTo("name", "Denver");
 ```
 
 ##### Python
 
-```
+```python
 cities_ref = db.collection("cities")
 
 denver_query = cities_ref.where(filter=FieldFilter("state", "==", "CO")).where(
@@ -2583,7 +2583,7 @@ large_us_cities_query = cities_ref.where(
 
 ##### Python (Async)
 
-```
+```python
 cities_ref = db.collection("cities")
 
 denver_query = cities_ref.where(filter=FieldFilter("state", "==", "CO")).where(
@@ -2596,7 +2596,7 @@ large_us_cities_query = cities_ref.where(
 
 ##### C++
 
-```
+```c++
 cities_ref.WhereEqualTo("state", FieldValue::String("CO"))
     .WhereEqualTo("name", FieldValue::String("Denver"));
 cities_ref.WhereEqualTo("state", FieldValue::String("CA"))
@@ -2605,14 +2605,14 @@ cities_ref.WhereEqualTo("state", FieldValue::String("CA"))
 
 ##### Node.js
 
-```
+```javascript
 citiesRef.where('state', '==', 'CO').where('name', '==', 'Denver');
 citiesRef.where('state', '==', 'CA').where('population', '<', 1000000);
 ```
 
 ##### Go
 
-```
+```go
 denverQuery := cities.Where("name", "==", "Denver").Where("state", "==", "CO")
 caliQuery := cities.Where("state", "==", "CA").Where("population", "<=", 1000000)
 query := cities.Where("country", "==", "USA").Where("population", ">", 5000000)
@@ -2628,7 +2628,7 @@ $chainedQuery = $citiesRef
 
 ##### Unity
 
-```
+```c#
 Query chainedQuery = citiesRef
     .WhereEqualTo("State", "CA")
     .WhereEqualTo("Name", "San Francisco");
@@ -2645,7 +2645,7 @@ Query chainedQuery = citiesRef
 
 ##### Ruby
 
-```
+```ruby
 chained_query = cities_ref.where("state", "=", "CA").where("name", "=", "San Francisco")
 ```
 
@@ -2669,7 +2669,7 @@ Not available.
 
 ##### Swift
 
-```
+```swift
 let query = db.collection("cities").whereFilter(Filter.orFilter([
                 Filter.whereField("capital", isEqualTo: true),
                 Filter.whereField("population", isGreaterThanOrEqualTo: 1000000);
@@ -2678,7 +2678,7 @@ let query = db.collection("cities").whereFilter(Filter.orFilter([
 
 ##### Objective-C
 
-```
+```objective-c
 FIRCollectionReference *collection = [self.db collectionWithPath:@"cities"];
   FIRQuery *query = [collection queryWhereFilter:[FIRFilter orFilterWithFilters:@[
       [FIRFilter filterWhereField:@"capital" isEqualTo:@YES],
@@ -2688,7 +2688,7 @@ FIRCollectionReference *collection = [self.db collectionWithPath:@"cities"];
 
 ##### Kotlin Android
 
-```
+```kotlin
 val query = collection.where(Filter.or(
         Filter.equalTo("capital", true),
         Filter.greaterThanOrEqualTo("population", 1000000)
@@ -2697,7 +2697,7 @@ val query = collection.where(Filter.or(
 
 ##### Java Android
 
-```
+```java
 Query query = collection.where(Filter.or(
         Filter.equalTo("capital", true),
         Filter.greaterThanOrEqualTo("population", 1000000)
@@ -2706,7 +2706,7 @@ Query query = collection.where(Filter.or(
 
 ### Dart
 
-```
+```dart
 var query = db.collection("cities").where(
       Filter.or(
         Filter("capital", isEqualTo: true),
@@ -2721,7 +2721,7 @@ Snippet not available.
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.base_query import FieldFilter, Or
 
 col_ref = client.collection("cities")
@@ -2747,7 +2747,7 @@ Snippet not available.
 
 ##### Node.js
 
-```
+```javascript
 const bigCities = await citiesRef
   .where(
     Filter.or(
@@ -2760,7 +2760,7 @@ const bigCities = await citiesRef
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -2824,7 +2824,7 @@ Snippet not available.
 
 ##### Unity
 
-```
+```c#
 Query query = citiesRef.Where(Filter.Or(
         Filter.EqualTo("State", "CA"),
         Filter.GreaterThanOrEqualTo("population", 1000000)
@@ -2852,7 +2852,7 @@ You can combine `OR` queries with compound queries to filter on combinations of 
 
 ### Web version 9
 
-```
+```javascript
 const q = query(collection(db, "cities"), and(
   where('state', '==', 'CA'),   
   or(
@@ -2870,7 +2870,7 @@ Not available.
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let query = db.collection("cities").whereFilter(Filter.andFilter([
   Filter.whereField("state", isEqualTo: "CA"),
   Filter.orFilter([
@@ -2884,7 +2884,7 @@ let query = db.collection("cities").whereFilter(Filter.andFilter([
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRCollectionReference *collection = [self.db collectionWithPath:@"cities"];
 FIRQuery *query = [collection queryWhereFilter:[FIRFilter andFilterWithFilters:@[
   [FIRFilter filterWhereField:@"state" isEqualTo:@"CA"],
@@ -2897,7 +2897,7 @@ FIRQuery *query = [collection queryWhereFilter:[FIRFilter andFilterWithFilters:@
 
 ##### Kotlin Android
 
-```
+```kotlin
 val query = collection.where(Filter.and(
     Filter.equalTo("state", "CA"),
     Filter.or(
@@ -2909,7 +2909,7 @@ val query = collection.where(Filter.and(
 
 ##### Java Android
 
-```
+```java
 Query query = collection.where(Filter.and(
     Filter.equalTo("state", "CA"),
     Filter.or(
@@ -2921,7 +2921,7 @@ Query query = collection.where(Filter.and(
 
 ### Dart
 
-```
+```dart
 var query = db.collection("cities").where(
       Filter.and(
         Filter("state", isEqualTo: "CA"),
@@ -2951,7 +2951,7 @@ Snippet not available.
 
 ##### Node.js
 
-```
+```javascript
 const bigCitiesInCalifornia = await citiesRef
   .where('state', '==', 'CA')
   .where(
@@ -2973,7 +2973,7 @@ Snippet not available.
 
 ##### Unity
 
-```
+```c#
 Query query = citiesRef.Where(Filter.And(
     Filter.EqualTo("state", "CA"),
     Filter.Or(
@@ -3009,7 +3009,7 @@ For example, you can create a `landmarks` collection group by adding a landmarks
 
 ### Web version 9
 
-```
+```javascript
 import { collection, addDoc } from "firebase/firestore";  
 
 const citiesRef = collection(db, 'cities');
@@ -3062,7 +3062,7 @@ await Promise.all([
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var citiesRef = db.collection('cities');
 
 var landmarks = Promise.all([
@@ -3113,7 +3113,7 @@ var landmarks = Promise.all([
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let citiesRef = db.collection("cities")
 
 var data = ["name": "Golden Gate Bridge", "type": "bridge"]
@@ -3151,7 +3151,7 @@ citiesRef.document("BJ").collection("landmarks").addDocument(data: data)
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRCollectionReference *citiesRef = [self.db collectionWithPath:@"cities"];
 
 NSDictionary *data = @{@"name": @"Golden Gate Bridge", @"type": @"bridge"};
@@ -3187,7 +3187,7 @@ data = @{@"name": @"Beijing Ancient Observatory", @"type": @"museum"};
 
 ##### Kotlin Android
 
-```
+```kotlin
 val citiesRef = db.collection("cities")
 
 val ggbData = mapOf(
@@ -3253,7 +3253,7 @@ citiesRef.document("BJ").collection("landmarks").add(baoData)
 
 ##### Java Android
 
-```
+```java
 CollectionReference citiesRef = db.collection("cities");
 
 Map<String, Object> ggbData = new HashMap<>();
@@ -3309,7 +3309,7 @@ citiesRef.document("BJ").collection("landmarks").add(baoData);
 
 ### Dart
 
-```
+```dart
 final citiesRef = db.collection("cities");
 
 final ggbData = {"name": "Golden Gate Bridge", "type": "bridge"};
@@ -3351,7 +3351,7 @@ citiesRef.doc("BJ").collection("landmarks").add(baoData);
 
 ##### Java
 
-```
+```java
 CollectionReference cities = db.collection("cities");
 
 final List<ApiFuture<WriteResult>> futures =
@@ -3471,7 +3471,7 @@ final List<WriteResult> landmarks = ApiFutures.allAsList(futures).get();
 
 ##### Python
 
-```
+```python
 cities = db.collection("cities")
 
 sf_landmarks = cities.document("SF").collection("landmarks")
@@ -3499,7 +3499,7 @@ bj_landmarks.document().set(
 
 ##### Python (Async)
 
-```
+```python
 cities = db.collection("cities")
 
 sf_landmarks = cities.document("SF").collection("landmarks")
@@ -3527,7 +3527,7 @@ await bj_landmarks.document().set(
 
 ##### C++
 
-```
+```c++
 // Get a new write batch
 WriteBatch batch = db->batch();
 
@@ -3563,7 +3563,7 @@ batch.Commit().OnCompletion([](const Future<void>& future) {
 
 ##### Node.js
 
-```
+```javascript
 const citiesRef = db.collection('cities');
 
 await citiesRef.doc('SF').collection('landmarks').doc().set({
@@ -3610,7 +3610,7 @@ await citiesRef.doc('BJ').collection('landmarks').doc().set({
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -3659,7 +3659,7 @@ func collectionGroupSetup(projectID, cityCollection string) error {
 
 ##### PHP
 
-```
+```php
 $citiesRef = $db->collection('samples/php/cities');
 $citiesRef->document('SF')->collection('landmarks')->newDocument()->set([
     'name' => 'Golden Gate Bridge',
@@ -3706,7 +3706,7 @@ print('Added example landmarks collections to the cities collection.' . PHP_EOL)
 
 ##### Unity
 
-```
+```c#
 List<Task<DocumentReference>> futures =
     new List<Task<DocumentReference>>(){
         citiesRef
@@ -4223,7 +4223,7 @@ Where command is one of
 
 ##### Ruby
 
-```
+```ruby
 cities_ref = firestore.col collection_path
 
 sf_landmarks = cities_ref.document("SF").collection("landmarks")
@@ -4303,7 +4303,7 @@ The `landmarks` collection group consists of all collections with the ID `landma
 
 ### Web version 9
 
-```
+```javascript
 import { collectionGroup, query, where, getDocs } from "firebase/firestore";  
 
 const museums = query(collectionGroup(db, 'landmarks'), where('type', '==', 'museum'));
@@ -4317,7 +4317,7 @@ querySnapshot.forEach((doc) => {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var museums = db.collectionGroup('landmarks').where('type', '==', 'museum');
 museums.get().then((querySnapshot) => {
     querySnapshot.forEach((doc) => {
@@ -4330,7 +4330,7 @@ museums.get().then((querySnapshot) => {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 db.collectionGroup("landmarks").whereField("type", isEqualTo: "museum").getDocuments { (snapshot, error) in
   // ...
 }
@@ -4340,7 +4340,7 @@ db.collectionGroup("landmarks").whereField("type", isEqualTo: "museum").getDocum
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[[self.db collectionGroupWithID:@"landmarks"] queryWhereField:@"type" isEqualTo:@"museum"]
     getDocumentsWithCompletion:^(FIRQuerySnapshot *snapshot, NSError *error) {
     // ...
@@ -4349,7 +4349,7 @@ db.collectionGroup("landmarks").whereField("type", isEqualTo: "museum").getDocum
 
 ##### Kotlin Android
 
-```
+```kotlin
 db.collectionGroup("landmarks").whereEqualTo("type", "museum").get()
     .addOnSuccessListener { queryDocumentSnapshots ->
         // ...
@@ -4358,7 +4358,7 @@ db.collectionGroup("landmarks").whereEqualTo("type", "museum").get()
 
 ##### Java Android
 
-```
+```java
 db.collectionGroup("landmarks").whereEqualTo("type", "museum").get()
         .addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
             @Override
@@ -4370,7 +4370,7 @@ db.collectionGroup("landmarks").whereEqualTo("type", "museum").get()
 
 ### Dart
 
-```
+```dart
 db
     .collectionGroup("landmarks")
     .where("type", isEqualTo: "museum")
@@ -4383,7 +4383,7 @@ db
 
 ##### Java
 
-```
+```java
 final Query museums = db.collectionGroup("landmarks").whereEqualTo("type", "museum");
 final ApiFuture<QuerySnapshot> querySnapshot = museums.get();
 for (DocumentSnapshot document : querySnapshot.get().getDocuments()) {
@@ -4393,7 +4393,7 @@ for (DocumentSnapshot document : querySnapshot.get().getDocuments()) {
 
 ##### Python
 
-```
+```python
 museums = db.collection_group("landmarks").where(
     filter=FieldFilter("type", "==", "museum")
 )
@@ -4404,7 +4404,7 @@ for doc in docs:
 
 ##### Python (Async)
 
-```
+```python
 museums = db.collection_group("landmarks").where(
     filter=FieldFilter("type", "==", "museum")
 )
@@ -4415,7 +4415,7 @@ async for doc in docs:
 
 ##### C++
 
-```
+```c++
 db->CollectionGroup("landmarks")
 .WhereEqualTo("type", FieldValue::String("museum")).Get()
 .OnCompletion([](const firebase::Future<QuerySnapshot>& future) {
@@ -4432,7 +4432,7 @@ db->CollectionGroup("landmarks")
 
 ##### Node.js
 
-```
+```javascript
 const querySnapshot = await db.collectionGroup('landmarks').where('type', '==', 'museum').get();
 querySnapshot.forEach((doc) => {
   console.log(doc.id, ' => ', doc.data());
@@ -4441,7 +4441,7 @@ querySnapshot.forEach((doc) => {
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -4480,7 +4480,7 @@ func collectionGroupQuery(w io.Writer, projectID string) error {
 
 ##### PHP
 
-```
+```php
 $museums = $db->collectionGroup('landmarks')->where('type', '==', 'museum');
 foreach ($museums->documents() as $document) {
     printf('%s => %s' . PHP_EOL, $document->id(), $document->data()['name']);
@@ -4489,7 +4489,7 @@ foreach ($museums->documents() as $document) {
 
 ##### Unity
 
-```
+```c#
 Query museums = db.CollectionGroup("landmarks").WhereEqualTo("type", "museum");
 museums.GetSnapshotAsync().ContinueWithOnMainThread((querySnapshotTask) =>
 {
@@ -4513,7 +4513,7 @@ foreach (DocumentSnapshot document in querySnapshot.Documents)
 
 ##### Ruby
 
-```
+```ruby
 museums = firestore.collection_group("landmarks").where("type", "==", "museum")
 museums.get do |museum|
   puts "#{museum[:type]} name is #{museum[:name]}."
@@ -4659,7 +4659,7 @@ For example, the following query would not return any documents where the `popul
 
 ##### Java
 
-```
+```java
 db.collection("cities").whereEqualTo("country", “USA”).orderBy(“population”);
 ```
 
@@ -4667,7 +4667,7 @@ A related effect applies to inequalities. A query with an inequality filter on a
 
 ##### Java
 
-```
+```java
 db.collection(“cities”).where(or(“country”, USA”), greaterThan(“population”, 250000));
 ```
 
@@ -4675,7 +4675,7 @@ The query above includes an implied order-by on the inequality and is equivalent
 
 ##### Java
 
-```
+```java
 db.collection(“cities”).where(or(“country”, USA”), greaterThan(“population”, 250000)).orderBy(“population”);
 ```
 

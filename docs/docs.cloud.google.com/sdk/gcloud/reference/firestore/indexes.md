@@ -38,10 +38,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore indexes
 ```
 
-```
+```bash
 gcloud beta firestore indexes
 ```

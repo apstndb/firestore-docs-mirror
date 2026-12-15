@@ -12,6 +12,20 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/fs-release-notes.xml) directly.
 
+## December 14, 2026
+
+Feature
+
+The maximum document size for Firestore Enterprise edition databases has been increased to 16 MiB.
+
+Feature
+
+Firestore Enterprise edition databases can now enable both the Firestore API and the MongoDB compatibility API. For more information, see [Update database configuration](https://docs.cloud.google.com/firestore/native/docs/manage-databases#update_database_configuration) .
+
+Feature
+
+Firestore databases using the Firestore API can now enable or disable real-time updates. For more information, see [Enable or disable real-time updates](https://docs.cloud.google.com/firestore/native/docs/manage-databases#update-realtime-updates) .
+
 ## December 09, 2026
 
 Feature

@@ -12,12 +12,13 @@ You can *listen* to a document with the `onSnapshot()` method. An initial call u
 
 > **Note:**
 >
+> - To use real-time listeners or read data using mobile and web client SDKs, [real-time updates](https://docs.cloud.google.com/firestore/native/docs/manage-databases#realtime-updates) must be enabled on your database. Real-time updates are enabled by default for Standard edition databases in Native mode and disabled by default for Enterprise edition databases. You can [enable or disable real-time updates](https://docs.cloud.google.com/firestore/native/docs/manage-databases#update-realtime-updates) when creating or updating a database.
 > - [Pipeline operations](https://docs.cloud.google.com/firestore/native/docs/query-data/understanding-core-pipelines) don't support realtime listeners. To use Real-time Listen queries with Enterprise edition databases, use Core operations as described on this page.
 > - Realtime listeners are not supported in the PHP client library.
 
 ### Web version 9
 
-```
+```javascript
 import { doc, onSnapshot } from "firebase/firestore";
 
 const unsub = onSnapshot(doc(db, "cities", "SF"), (doc) => {
@@ -29,7 +30,7 @@ const unsub = onSnapshot(doc(db, "cities", "SF"), (doc) => {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 db.collection("cities").doc("SF")
     .onSnapshot((doc) => {
         console.log("Current data: ", doc.data());
@@ -40,7 +41,7 @@ db.collection("cities").doc("SF")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 db.collection("cities").document("SF")
   .addSnapshotListener { documentSnapshot, error in
     guard let document = documentSnapshot else {
@@ -59,7 +60,7 @@ db.collection("cities").document("SF")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[[self.db collectionWithPath:@"cities"] documentWithPath:@"SF"]
     addSnapshotListener:^(FIRDocumentSnapshot *snapshot, NSError *error) {
       if (snapshot == nil) {
@@ -72,7 +73,7 @@ db.collection("cities").document("SF")
 
 ##### Kotlin Android
 
-```
+```kotlin
 val docRef = db.collection("cities").document("SF")
 docRef.addSnapshotListener { snapshot, e ->
     if (e != null) {
@@ -90,7 +91,7 @@ docRef.addSnapshotListener { snapshot, e ->
 
 ##### Java Android
 
-```
+```java
 final DocumentReference docRef = db.collection("cities").document("SF");
 docRef.addSnapshotListener(new EventListener<DocumentSnapshot>() {
     @Override
@@ -112,7 +113,7 @@ docRef.addSnapshotListener(new EventListener<DocumentSnapshot>() {
 
 ### Dart
 
-```
+```dart
 final docRef = db.collection("cities").doc("SF");
 docRef.snapshots().listen(
       (event) => print("current data: ${event.data()}"),
@@ -122,7 +123,7 @@ docRef.snapshots().listen(
 
 Often, you want your UI to react to changes in the contents of a Firestore document or collection. You can do so with a `StreamBuilder` widget that consumes the Firestore snapshot stream:
 
-```
+```dart
 class UserInformation extends StatefulWidget {
   @override
   _UserInformationState createState() => _UserInformationState();
@@ -166,7 +167,7 @@ class _UserInformationState extends State<UserInformation> {
 
 ##### Java
 
-```
+```java
 DocumentReference docRef = db.collection("cities").document("SF");
 docRef.addSnapshotListener(
     new EventListener<DocumentSnapshot>() {
@@ -188,7 +189,7 @@ docRef.addSnapshotListener(
 
 ##### Python
 
-```
+```python
 # Create an Event for notifying main thread.
 callback_done = threading.Event()
 
@@ -206,7 +207,7 @@ doc_watch = doc_ref.on_snapshot(on_snapshot)
 
 ##### C++
 
-```
+```c++
 DocumentReference doc_ref = db->Collection("cities").Document("SF");
 doc_ref.AddSnapshotListener(
     [](const DocumentSnapshot& snapshot, Error error, const std::string& errorMsg) {
@@ -224,7 +225,7 @@ doc_ref.AddSnapshotListener(
 
 ##### Node.js
 
-```
+```javascript
 const doc = db.collection('cities').doc('SF');
 
 const observer = doc.onSnapshot(docSnapshot => {
@@ -237,7 +238,7 @@ const observer = doc.onSnapshot(docSnapshot => {
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -283,13 +284,13 @@ func listenDocument(ctx context.Context, w io.Writer, projectID, collection stri
 
 ##### PHP
 
-```
+```php
 // Not supported in the PHP client library
 ```
 
 ##### Unity
 
-```
+```c#
 DocumentReference docRef = db.Collection("cities").Document("SF");
 docRef.Listen(snapshot => {
     Debug.Log("Callback received document snapshot.");
@@ -323,7 +324,7 @@ FirestoreChangeListener listener = docRef.Listen(snapshot =>
 
 ##### Ruby
 
-```
+```ruby
 doc_ref = firestore.col(collection_path).doc document_path
 snapshots = []
 
@@ -342,7 +343,7 @@ Retrieved documents have a `metadata.hasPendingWrites` property that indicates w
 
 ### Web version 9
 
-```
+```javascript
 import { doc, onSnapshot } from "firebase/firestore";
 
 const unsub = onSnapshot(doc(db, "cities", "SF"), (doc) => {
@@ -355,7 +356,7 @@ const unsub = onSnapshot(doc(db, "cities", "SF"), (doc) => {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 db.collection("cities").doc("SF")
     .onSnapshot((doc) => {
         var source = doc.metadata.hasPendingWrites ? "Local" : "Server";
@@ -367,7 +368,7 @@ db.collection("cities").doc("SF")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 db.collection("cities").document("SF")
   .addSnapshotListener { documentSnapshot, error in
     guard let document = documentSnapshot else {
@@ -383,7 +384,7 @@ db.collection("cities").document("SF")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[[self.db collectionWithPath:@"cities"] documentWithPath:@"SF"]
     addSnapshotListener:^(FIRDocumentSnapshot *snapshot, NSError *error) {
       if (snapshot == nil) {
@@ -397,7 +398,7 @@ db.collection("cities").document("SF")
 
 ##### Kotlin Android
 
-```
+```kotlin
 val docRef = db.collection("cities").document("SF")
 docRef.addSnapshotListener { snapshot, e ->
     if (e != null) {
@@ -421,7 +422,7 @@ docRef.addSnapshotListener { snapshot, e ->
 
 ##### Java Android
 
-```
+```java
 final DocumentReference docRef = db.collection("cities").document("SF");
 docRef.addSnapshotListener(new EventListener<DocumentSnapshot>() {
     @Override
@@ -446,7 +447,7 @@ docRef.addSnapshotListener(new EventListener<DocumentSnapshot>() {
 
 ### Dart
 
-```
+```dart
 final docRef = db.collection("cities").doc("SF");
 docRef.snapshots().listen(
   (event) {
@@ -459,19 +460,19 @@ docRef.snapshots().listen(
 
 ##### Java
 
-```
+```java
 # Not yet supported in the Java client library
 ```
 
 ##### Python
 
-```
+```python
 // Not yet supported in Python client library
 ```
 
 ##### C++
 
-```
+```c++
 DocumentReference doc_ref = db->Collection("cities").Document("SF");
 doc_ref.AddSnapshotListener([](const DocumentSnapshot& snapshot,
                                Error error, const std::string& errorMsg) {
@@ -492,25 +493,25 @@ doc_ref.AddSnapshotListener([](const DocumentSnapshot& snapshot,
 
 ##### Node.js
 
-```
+```javascript
 // Not yet supported in the Node.js client library
 ```
 
 ##### Go
 
-```
+```go
 // Not yet supported in the Go client library
 ```
 
 ##### PHP
 
-```
+```php
 // Not supported in the PHP client library
 ```
 
 ##### Unity
 
-```
+```c#
 DocumentReference docRef = db.Collection("cities").Document("SF");
 docRef.Listen(
   snapshot =>
@@ -533,13 +534,13 @@ docRef.Listen(
 
 ##### C#
 
-```
+```c#
 // Not yet supported in the C# client library
 ```
 
 ##### Ruby
 
-```
+```ruby
 // Not yet supported in the Ruby client library
 ```
 
@@ -559,7 +560,7 @@ If you want to receive snapshot events when the document or query metadata chang
 
 ### Web version 9
 
-```
+```javascript
 import { doc, onSnapshot } from "firebase/firestore";
 
 const unsub = onSnapshot(
@@ -574,7 +575,7 @@ const unsub = onSnapshot(
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 db.collection("cities").doc("SF")
     .onSnapshot({
         // Listen for document metadata changes
@@ -588,7 +589,7 @@ db.collection("cities").doc("SF")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Listen to document metadata.
 db.collection("cities").document("SF")
   .addSnapshotListener(includeMetadataChanges: true) { documentSnapshot, error in
@@ -600,7 +601,7 @@ db.collection("cities").document("SF")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Listen for metadata changes.
 [[[self.db collectionWithPath:@"cities"] documentWithPath:@"SF"]
     addSnapshotListenerWithIncludeMetadataChanges:YES
@@ -611,7 +612,7 @@ db.collection("cities").document("SF")
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Listen for metadata changes to the document.
 val docRef = db.collection("cities").document("SF")
 docRef.addSnapshotListener(MetadataChanges.INCLUDE) { snapshot, e ->
@@ -621,7 +622,7 @@ docRef.addSnapshotListener(MetadataChanges.INCLUDE) { snapshot, e ->
 
 ##### Java Android
 
-```
+```java
 // Listen for metadata changes to the document.
 DocumentReference docRef = db.collection("cities").document("SF");
 docRef.addSnapshotListener(MetadataChanges.INCLUDE, new EventListener<DocumentSnapshot>() {
@@ -635,7 +636,7 @@ docRef.addSnapshotListener(MetadataChanges.INCLUDE, new EventListener<DocumentSn
 
 ### Dart
 
-```
+```dart
 final docRef = db.collection("cities").doc("SF");
 docRef.snapshots(includeMetadataChanges: true).listen((event) {
   // ...
@@ -644,19 +645,19 @@ docRef.snapshots(includeMetadataChanges: true).listen((event) {
 
 ##### Java
 
-```
+```java
 // Not yet supported in the Java client library
 ```
 
 ##### Python
 
-```
+```python
 // Not yet supported in Python client library
 ```
 
 ##### C++
 
-```
+```c++
 DocumentReference doc_ref = db->Collection("cities").Document("SF");
 doc_ref.AddSnapshotListener(
     MetadataChanges::kInclude,
@@ -665,25 +666,25 @@ doc_ref.AddSnapshotListener(
 
 ##### Node.js
 
-```
+```javascript
 // Not yet supported the Node.js client library
 ```
 
 ##### Go
 
-```
+```go
 // Not yet supported in the Go client library
 ```
 
 ##### PHP
 
-```
+```php
 // Not supported in the PHP client library
 ```
 
 ##### Unity
 
-```
+```c#
 DocumentReference docRef = db.Collection("cities").Document("SF");
 docRef.Listen(MetadataChanges.Include, snapshot =>
 {
@@ -693,13 +694,13 @@ docRef.Listen(MetadataChanges.Include, snapshot =>
 
 ##### C#
 
-```
+```c#
 // Not yet supported in the C# client library
 ```
 
 ##### Ruby
 
-```
+```ruby
 // Not yet supported in the Ruby client library
 ```
 
@@ -718,7 +719,7 @@ Here, snapshot options are set in client code to allow listening for local chang
 ```
 const unsubscribe = onSnapshot(
    doc(db, "cities", "SF"),
-    { 
+    {
       includeMetadataChanges: true,
       source:'cache'
      },
@@ -736,7 +737,7 @@ const unsubscribe = onSnapshot(
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Set up listener options
 let options = SnapshotListenOptions()
     .withSource(ListenSource.cache)
@@ -751,11 +752,11 @@ db.collection("cities").document("SF")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Set up listener options
 FIRSnapshotListenOptions *options = [[FIRSnapshotListenOptions alloc] init];
-FIRSnapshotListenOptions *optionsWithSourceAndMetadata = 
-                    [[options optionsWithIncludeMetadataChanges:YES] 
+FIRSnapshotListenOptions *optionsWithSourceAndMetadata =
+                    [[options optionsWithIncludeMetadataChanges:YES]
                       optionsWithSource:FIRListenSourceCache];
 [[[self.db collectionWithPath:@"cities"] documentWithPath:@"SF"]
   addSnapshotListenerWithOptions:optionsWithSourceAndMetadata
@@ -767,7 +768,7 @@ FIRSnapshotListenOptions *optionsWithSourceAndMetadata =
 
 ##### Kotlin Android
 
-```
+```kotlin
 // Set up listener options
 val options = SnapshotListenOptions.Builder()
   .setMetadataChanges(MetadataChanges.INCLUDE)
@@ -781,7 +782,7 @@ db.collection("cities").document("SF")
 
 ##### Java Android
 
-```
+```java
 // Set up listener options
 SnapshotListenOptions options = new SnapshotListenOptions.Builder()
   .setMetadataChanges(MetadataChanges.INCLUDE)
@@ -794,61 +795,61 @@ db.collection("cities").document("SF").addSnapshotListener(options, new EventLis
 
 ### Dart
 
-```
+```dart
 // Not yet supported in this client library
 ```
 
 ##### Java
 
-```
+```java
 # Not yet supported in the Java client library
 ```
 
 ##### Python
 
-```
+```python
 // Not yet supported in Python client library
 ```
 
 ##### C++
 
-```
+```c++
 // Not yet supported in the C++ client library
 ```
 
 ##### Node.js
 
-```
+```javascript
 // Not yet supported in the Node.js client library
 ```
 
 ##### Go
 
-```
+```go
 // Not yet supported in the Go client library
 ```
 
 ##### PHP
 
-```
+```php
 // Not yet supported in the PHP client library
 ```
 
 ##### Unity
 
-```
+```c#
 // Not yet supported in the Unity client library
 ```
 
 ##### C#
 
-```
+```c#
 // Not yet supported in the C# client library
 ```
 
 ##### Ruby
 
-```
+```ruby
 // Not yet supported in the Ruby client library
 ```
 
@@ -858,7 +859,7 @@ As with documents, you can use `onSnapshot()` instead of `get()` to listen to th
 
 ### Web version 9
 
-```
+```javascript
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 
 const q = query(collection(db, "cities"), where("state", "==", "CA"));
@@ -875,7 +876,7 @@ const unsubscribe = onSnapshot(q, (querySnapshot) => {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 db.collection("cities").where("state", "==", "CA")
     .onSnapshot((querySnapshot) => {
         var cities = [];
@@ -890,7 +891,7 @@ db.collection("cities").where("state", "==", "CA")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 db.collection("cities").whereField("state", isEqualTo: "CA")
   .addSnapshotListener { querySnapshot, error in
     guard let documents = querySnapshot?.documents else {
@@ -906,7 +907,7 @@ db.collection("cities").whereField("state", isEqualTo: "CA")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[[self.db collectionWithPath:@"cities"] queryWhereField:@"state" isEqualTo:@"CA"]
     addSnapshotListener:^(FIRQuerySnapshot *snapshot, NSError *error) {
       if (snapshot == nil) {
@@ -923,7 +924,7 @@ db.collection("cities").whereField("state", isEqualTo: "CA")
 
 ##### Kotlin Android
 
-```
+```kotlin
 db.collection("cities")
     .whereEqualTo("state", "CA")
     .addSnapshotListener { value, e ->
@@ -944,7 +945,7 @@ db.collection("cities")
 
 ##### Java Android
 
-```
+```java
 db.collection("cities")
         .whereEqualTo("state", "CA")
         .addSnapshotListener(new EventListener<QuerySnapshot>() {
@@ -969,7 +970,7 @@ db.collection("cities")
 
 ### Dart
 
-```
+```dart
 db
     .collection("cities")
     .where("state", isEqualTo: "CA")
@@ -985,7 +986,7 @@ db
 
 ##### Java
 
-```
+```java
 db.collection("cities")
     .whereEqualTo("state", "CA")
     .addSnapshotListener(
@@ -1011,7 +1012,7 @@ db.collection("cities")
 
 ##### Python
 
-```
+```python
 # Create an Event for notifying main thread.
 callback_done = threading.Event()
 
@@ -1031,7 +1032,7 @@ query_watch = col_query.on_snapshot(on_snapshot)
 
 ##### C++
 
-```
+```c++
 db->Collection("cities")
     .WhereEqualTo("state", FieldValue::String("CA"))
     .AddSnapshotListener([](const QuerySnapshot& snapshot, Error error, const std::string& errorMsg) {
@@ -1050,7 +1051,7 @@ db->Collection("cities")
 
 ##### Node.js
 
-```
+```javascript
 const query = db.collection('cities').where('state', '==', 'CA');
 
 const observer = query.onSnapshot(querySnapshot => {
@@ -1063,7 +1064,7 @@ const observer = query.onSnapshot(querySnapshot => {
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1117,13 +1118,13 @@ func listenMultiple(ctx context.Context, w io.Writer, projectID, collection stri
 
 ##### PHP
 
-```
+```php
 // Not supported in the PHP client library
 ```
 
 ##### Unity
 
-```
+```c#
 Query query = db.Collection("cities").WhereEqualTo("State", "CA");
 
 ListenerRegistration listener = query.Listen(snapshot => {
@@ -1154,7 +1155,7 @@ FirestoreChangeListener listener = query.Listen(snapshot =>
 
 ##### Ruby
 
-```
+```ruby
 query = firestore.col(collection_path).where :state, :==, "CA"
 docs = []
 
@@ -1171,15 +1172,15 @@ end
 
 The snapshot handler will receive a new query snapshot every time the query results change (that is, when a document is added, removed, or modified).
 
-> **Important:** As explained above under [Events for local changes](https://docs.cloud.google.com/firestore/native/docs/query-data/listen#events-local-changes) , you will receive events *immediately* for your local writes. Your listener can use the `metadata.hasPendingWrites` field on each document to determine whether the document has local changes that have not yet been written to the backend.
+> **Important:** As explained earlier in [Events for local changes](https://docs.cloud.google.com/firestore/native/docs/query-data/listen#events-local-changes) , you will receive events *immediately* for your local writes. Your listener can use the `metadata.hasPendingWrites` field on each document to determine whether the document has local changes that have not yet been written to the backend.
 
 ## View changes between snapshots
 
-It is often useful to see the actual changes to query results between query snapshots, instead of simply using the entire query snapshot. For example, you may want to maintain a cache as individual documents are added, removed, and modified.
+It is often useful to see the actual changes to query results between query snapshots, instead of using the entire query snapshot. For example, you may want to maintain a cache as individual documents are added, removed, and modified.
 
 ### Web version 9
 
-```
+```javascript
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 
 const q = query(collection(db, "cities"), where("state", "==", "CA"));
@@ -1202,7 +1203,7 @@ const unsubscribe = onSnapshot(q, (snapshot) => {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 db.collection("cities").where("state", "==", "CA")
     .onSnapshot((snapshot) => {
         snapshot.docChanges().forEach((change) => {
@@ -1223,7 +1224,7 @@ db.collection("cities").where("state", "==", "CA")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 db.collection("cities").whereField("state", isEqualTo: "CA")
   .addSnapshotListener { querySnapshot, error in
     guard let snapshot = querySnapshot else {
@@ -1248,7 +1249,7 @@ db.collection("cities").whereField("state", isEqualTo: "CA")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[[self.db collectionWithPath:@"cities"] queryWhereField:@"state" isEqualTo:@"CA"]
     addSnapshotListener:^(FIRQuerySnapshot *snapshot, NSError *error) {
       if (snapshot == nil) {
@@ -1271,7 +1272,7 @@ db.collection("cities").whereField("state", isEqualTo: "CA")
 
 ##### Kotlin Android
 
-```
+```kotlin
 db.collection("cities")
     .whereEqualTo("state", "CA")
     .addSnapshotListener { snapshots, e ->
@@ -1292,7 +1293,7 @@ db.collection("cities")
 
 ##### Java Android
 
-```
+```java
 db.collection("cities")
         .whereEqualTo("state", "CA")
         .addSnapshotListener(new EventListener<QuerySnapshot>() {
@@ -1324,7 +1325,7 @@ db.collection("cities")
 
 ### Dart
 
-```
+```dart
 db
     .collection("cities")
     .where("state", isEqualTo: "CA")
@@ -1348,7 +1349,7 @@ db
 
 ##### Java
 
-```
+```java
 db.collection("cities")
     .whereEqualTo("state", "CA")
     .addSnapshotListener(
@@ -1382,7 +1383,7 @@ db.collection("cities")
 
 ##### C++
 
-```
+```c++
 db->Collection("cities")
     .WhereEqualTo("state", FieldValue::String("CA"))
     .AddSnapshotListener([](const QuerySnapshot& snapshot, Error error, const std::string& errorMsg) {
@@ -1411,7 +1412,7 @@ db->Collection("cities")
 
 ##### Python
 
-```
+```python
 # Create an Event for notifying main thread.
 delete_done = threading.Event()
 
@@ -1436,7 +1437,7 @@ query_watch = col_query.on_snapshot(on_snapshot)
 
 ##### Node.js
 
-```
+```javascript
 const observer = db.collection('cities').where('state', '==', 'CA')
   .onSnapshot(querySnapshot => {
     querySnapshot.docChanges().forEach(change => {
@@ -1455,7 +1456,7 @@ const observer = db.collection('cities').where('state', '==', 'CA')
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1507,13 +1508,13 @@ func listenChanges(ctx context.Context, w io.Writer, projectID, collection strin
 
 ##### PHP
 
-```
+```php
 // Not supported in the PHP client library
 ```
 
 ##### Unity
 
-```
+```c#
 Query query = db.Collection("cities").WhereEqualTo("State", "CA");
 
 ListenerRegistration listener = query.Listen(snapshot =>
@@ -1564,7 +1565,7 @@ FirestoreChangeListener listener = query.Listen(snapshot =>
 
 ##### Ruby
 
-```
+```ruby
 query = firestore.col(collection_path).where :state, :==, "CA"
 added = []
 modified = []
@@ -1589,7 +1590,7 @@ listener = query.listen do |snapshot|
 end
 ```
 
-> **Important:** The first query snapshot contains `added` events for all existing documents that match the query. This is because you're getting a set of changes that bring your query snapshot current with the initial state of the query. This allows you, for instance, to directly populate your UI from the changes you receive in the first query snapshot, without needing to add special logic for handling the initial state.
+> **Important:** The first query snapshot contains `added` events for all existing documents that match the query. This is because you're getting a set of changes that bring your query snapshot current with the initial state of the query. This lets you, for example, directly populate your UI from the changes you receive in the first query snapshot, without needing to add special logic for handling the initial state.
 
 The initial state can come from the server directly, or from a local cache. If there is state available in a local cache, the query snapshot will be initially populated with the cached data, then updated with the server's data when the client has caught up with the server's state.
 
@@ -1599,7 +1600,7 @@ When you are no longer interested in listening to your data, you must detach you
 
 ### Web version 9
 
-```
+```javascript
 import { collection, onSnapshot } from "firebase/firestore";
 
 const unsubscribe = onSnapshot(collection(db, "cities"), () => {
@@ -1617,7 +1618,7 @@ unsubscribe();
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 var unsubscribe = db.collection("cities")
     .onSnapshot(() => {
       // Respond to data
@@ -1634,7 +1635,7 @@ unsubscribe();
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let listener = db.collection("cities").addSnapshotListener { querySnapshot, error in
   // ...
 }
@@ -1649,7 +1650,7 @@ listener.remove()
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 id<FIRListenerRegistration> listener = [[self.db collectionWithPath:@"cities"]
     addSnapshotListener:^(FIRQuerySnapshot *snapshot, NSError *error) {
       // ...
@@ -1663,7 +1664,7 @@ id<FIRListenerRegistration> listener = [[self.db collectionWithPath:@"cities"]
 
 ##### Kotlin Android
 
-```
+```kotlin
 val query = db.collection("cities")
 val registration = query.addSnapshotListener { snapshots, e ->
     // ...
@@ -1677,7 +1678,7 @@ registration.remove()
 
 ##### Java Android
 
-```
+```java
 Query query = db.collection("cities");
 ListenerRegistration registration = query.addSnapshotListener(
         new EventListener<QuerySnapshot>() {
@@ -1692,7 +1693,7 @@ registration.remove();
 
 ### Dart
 
-```
+```dart
 final collection = db.collection("cities");
 final listener = collection.snapshots().listen((event) {
   // ...
@@ -1702,7 +1703,7 @@ listener.cancel();
 
 ##### Java
 
-```
+```java
 Query query = db.collection("cities");
 ListenerRegistration registration =
     query.addSnapshotListener(
@@ -1718,14 +1719,14 @@ registration.remove();
 
 ##### Python
 
-```
+```python
 # Terminate watch on a document
 doc_watch.unsubscribe()
 ```
 
 ##### C++
 
-```
+```c++
 // Add a listener
 Query query = db->Collection("cities");
 ListenerRegistration registration = query.AddSnapshotListener(
@@ -1736,7 +1737,7 @@ registration.Remove();
 
 ##### Node.js
 
-```
+```javascript
 const unsub = db.collection('cities').onSnapshot(() => {
 });
 
@@ -1748,7 +1749,7 @@ unsub();
 
 ##### Go
 
-```
+```go
 // Сontext with timeout stops listening to changes.
 ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
 defer cancel()
@@ -1756,13 +1757,13 @@ defer cancel()
 
 ##### PHP
 
-```
+```php
 // Not supported in the PHP client library
 ```
 
 ##### Unity
 
-```
+```c#
 listener.Stop();
 ```
 
@@ -1774,17 +1775,17 @@ await listener.StopAsync();
 
 ##### Ruby
 
-```
+```ruby
 listener.stop
 ```
 
 ## Handle listen errors
 
-A listen may occasionally fail — for example, due to security permissions, or if you tried to listen on an invalid query. (Learn more about [valid and invalid queries](https://docs.cloud.google.com/firestore/native/docs/query-data/queries#compound_queries) .) To handle these failures, you can provide an error callback when you attach your snapshot listener. After an error, the listener will not receive any more events, and there is no need to detach your listener.
+A listen may occasionally fail — for example, due to security permissions, or if you tried to listen on an invalid query. (Learn more about [valid and invalid queries](https://docs.cloud.google.com/firestore/native/docs/query-data/queries#compound_queries) .) To handle these failures, you can provide an error callback when you attach your snapshot listener. After an error, the listener won't receive any more events, and there is no need to detach your listener.
 
 ### Web version 9
 
-```
+```javascript
 import { collection, onSnapshot } from "firebase/firestore";
 
 const unsubscribe = onSnapshot(
@@ -1801,7 +1802,7 @@ const unsubscribe = onSnapshot(
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 db.collection("cities")
     .onSnapshot((snapshot) => {
         // ...
@@ -1814,7 +1815,7 @@ db.collection("cities")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 db.collection("cities")
   .addSnapshotListener { querySnapshot, error in
     if let error = error {
@@ -1827,7 +1828,7 @@ db.collection("cities")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[self.db collectionWithPath:@"cities"]
     addSnapshotListener:^(FIRQuerySnapshot *snapshot, NSError *error) {
       if (error != nil) {
@@ -1838,7 +1839,7 @@ db.collection("cities")
 
 ##### Kotlin Android
 
-```
+```kotlin
 db.collection("cities")
     .addSnapshotListener { snapshots, e ->
         if (e != null) {
@@ -1856,7 +1857,7 @@ db.collection("cities")
 
 ##### Java Android
 
-```
+```java
 db.collection("cities")
         .addSnapshotListener(new EventListener<QuerySnapshot>() {
             @Override
@@ -1879,7 +1880,7 @@ db.collection("cities")
 
 ### Dart
 
-```
+```dart
 final docRef = db.collection("cities");
 docRef.snapshots().listen(
       (event) => print("listener attached"),
@@ -1889,7 +1890,7 @@ docRef.snapshots().listen(
 
 ##### Java
 
-```
+```java
 db.collection("cities")
     .addSnapshotListener(
         new EventListener<QuerySnapshot>() {
@@ -1912,19 +1913,19 @@ db.collection("cities")
 
 ##### Python
 
-```
+```python
 // Snippet coming soon
 ```
 
 ##### C++
 
-```
+```c++
 // Snippet coming soon.
 ```
 
 ##### Node.js
 
-```
+```javascript
 db.collection('cities')
   .onSnapshot((snapshot) => {
     //...
@@ -1935,7 +1936,7 @@ db.collection('cities')
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -1983,13 +1984,13 @@ func listenErrors(ctx context.Context, w io.Writer, projectID, collection string
 
 ##### PHP
 
-```
+```php
 // Not supported in the PHP client library
 ```
 
 ##### Unity
 
-```
+```c#
 ListenerRegistration registration =
 db.Collection("cities").Listen(
   querySnapshot =>
@@ -2012,13 +2013,13 @@ registration.ListenerTask.ContinueWithOnMainThread(
 
 ##### C#
 
-```
+```c#
 // Snippet coming soon
 ```
 
 ##### Ruby
 
-```
+```ruby
 listener = firestore.col(collection_path).listen do |snapshot|
   snapshot.changes.each do |change|
     puts "New city: #{change.doc.document_id}" if change.added?
@@ -2040,6 +2041,6 @@ Pricing for realtime listener operations depends on the edition of the database.
 
 ## What's next
 
-- [Combine listeners with simple and compound queries](https://docs.cloud.google.com/firestore/native/docs/query-data/queries) .
+- [Combine listeners with basic and compound queries](https://docs.cloud.google.com/firestore/native/docs/query-data/queries) .
 - [Order and limit the documents retrieved](https://docs.cloud.google.com/firestore/native/docs/query-data/order-limit-data) .
 - [Understand billing for listeners](https://docs.cloud.google.com/firestore/native/docs/pricing#operations) .

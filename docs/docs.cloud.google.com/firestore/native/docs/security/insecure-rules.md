@@ -38,7 +38,7 @@ The Firestore Security Rules you might have set up by default or as you initiall
 
 As you set up Firestore in Native Mode, you might have set your rules to allow open access during development. You might think you're the only person using your app, but if you've deployed it, it's available on the internet. If you're not authenticating users and configuring security rules, then anyone who guesses your project ID can steal, modify, or delete the data.
 
-Not recommended: Read and write access to all users.
+👎 Not recommended: Read and write access to all users.
 
 ```
 // Allow read/write access to all users under any conditions
@@ -54,7 +54,7 @@ service cloud.firestore {
 }
 ```
 
-Solution: Rules that restrict read and write access.
+👍 Solution: Rules that restrict read and write access.
 
 Build rules that make sense for your data hierarchy. One of the common solutions to this insecurity is user-based security with Firebase Authentication. Learn more about [authenticating users with rules](https://docs.cloud.google.com/firestore/native/docs/security/rules-conditions#authentication) .
 
@@ -103,7 +103,7 @@ service cloud.firestore {
 
 Sometimes, Firestore Security Rules check that a user is logged in, but don't further restrict access based on that authentication. If one of your rules includes `auth != null` , confirm that you want any logged-in user to have access to the data.
 
-Not recommended: Any logged-in user has read and write access to your entire database.
+👎 Not recommended: Any logged-in user has read and write access to your entire database.
 
 ```
 service cloud.firestore {
@@ -115,7 +115,7 @@ service cloud.firestore {
 }
 ```
 
-Solution: Narrow access using security conditions.
+👍 Solution: Narrow access using security conditions.
 
 When you're checking for authentication, you might also want to use one of the authentication properties to further restrict access to specific users for specific data sets. Learn more about [adding security conditions](https://docs.cloud.google.com/firestore/native/docs/security/rules-conditions) and [role-based access](https://docs.cloud.google.com/firestore/native/docs/solutions/role-based-access) .
 
@@ -174,7 +174,7 @@ service cloud.firestore {
 
 Sometimes, Firestore Security Rules check that a user's email belongs to a particular domain. While this is generally a good practice, emails are not always verified during sign-in until an additional step is performed by the user upon receipt of a verification email. Ensure you are validating that the email does in fact belong to the user.
 
-Not recommended: Any user can sign in with an arbitrary email address.
+👎 Not recommended: Any user can sign in with an arbitrary email address.
 
 ```
 service cloud.firestore {
@@ -188,7 +188,7 @@ service cloud.firestore {
 }
 ```
 
-Solution: Narrow access to verified emails only.
+👍 Solution: Narrow access to verified emails only.
 
 #### Verify emails
 

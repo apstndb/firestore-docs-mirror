@@ -18,7 +18,7 @@ Variables created in the `let(...)` stage are not included in the final results 
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection("/awards")
   // `let(...)` referred to as `define(...)` in the Web SDK.
@@ -48,11 +48,11 @@ While **fields** represent data stored within documents, **variables** are tempo
 
 While fields are scoped to the local document, variables are defined in a separate scope and remain accessible across stages until the first occurrence of a stage that "merges" multiple documents together (like [`aggregate(...)`](https://docs.cloud.google.com/firestore/native/docs/pipeline/stages/transformation/aggregate) or [`distinct(...)`](https://docs.cloud.google.com/firestore/native/docs/pipeline/stages/transformation/distinct) ). Stages that "merges" multiple documents don't allow variable references to be used afterwards as by merging the previous stage's results together there is no longer one value for the variable.
 
-Do : Reference a variable after filtering the document's fields.
+✓ Do : Reference a variable after filtering the document's fields.
 
 ### Node.js
 
-```
+```javascript
 const results = db.pipeline()
   .collection("/awards")
   .define(min(field("score").abs(), constant(100)).as("normalized_score"))
@@ -62,11 +62,11 @@ const results = db.pipeline()
   .execute();
 ```
 
-Don't : Reference a variable **after** an aggregation.
+✗ Don't : Reference a variable **after** an aggregation.
 
 ### Node.js
 
-```
+```javascript
 const results = db.pipeline()
   .collection("/awards")
   .define(min(field("score").abs(), constant(100)).as("normalized_score"))
@@ -89,7 +89,7 @@ Variables are essential when working with nested pipelines. A sub-pipeline execu
 
 ### Node.js
 
-```
+```javascript
 // Fetch reviewers alongside their negative reviews.
 const pipeline = db.pipeline()
   .collection("/reviewers")

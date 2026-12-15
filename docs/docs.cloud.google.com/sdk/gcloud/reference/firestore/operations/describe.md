@@ -22,7 +22,7 @@ EXAMPLES
 
 To retrieve information about the `exampleOperationId` operation, run:
 
-```
+```bash
 gcloud firestore operations describe exampleOperationId
 ```
 
@@ -31,13 +31,13 @@ POSITIONAL ARGUMENTS
 `NAME`  
 The unique name of the Operation to retrieve, formatted as either the full or relative resource path:
 
-```
+```bash
 projects/my-app-id/databases/(default)/operations/foo
 ```
 
 or:
 
-```
+```bash
 foo
 ```
 
@@ -48,7 +48,7 @@ The database to operate on. The default value is `(default)` .
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore operations describe --database='foo'
 ```
 
@@ -62,10 +62,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore operations describe
 ```
 
-```
+```bash
 gcloud beta firestore operations describe
 ```

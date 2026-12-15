@@ -20,7 +20,7 @@ For example, the following operation backfills a data model change to all docume
 
 ##### Node.js
 
-```
+```javascript
 const snapshot = await db.pipeline()
    .collectionGroup("users")
    .where(not(exists(field("preferences.color"))))
@@ -32,7 +32,7 @@ const snapshot = await db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Constant, Field, Not
 
 snapshot = (
@@ -48,7 +48,7 @@ snapshot = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot snapshot = firestore.pipeline()
    .collectionGroup("users")
    .where(not(exists(field("preferences.color"))))
@@ -60,7 +60,7 @@ Pipeline.Snapshot snapshot = firestore.pipeline()
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     CollectionGroup("users").
     Where(firestore.Not(firestore.FieldExists(firestore.FieldOf("preferences.color")))).
@@ -104,7 +104,7 @@ The `update()` stage can be used with aggregation subqueries and scalar function
 
 The response includes a summary of the number of documents modified. For example, the following response confirms that the pipeline modified three documents:
 
-```
+```javascript
 {documents_modified: 3L}
 ```
 

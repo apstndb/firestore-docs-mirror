@@ -18,7 +18,7 @@ EXAMPLES
 
 To describe backup schedule 'cf9f748a-7980-4703-b1a1-d1ffff591db0' under database testdb.
 
-```
+```bash
 gcloud firestore backups schedules describe --database='testdb' --backup-schedule='cf9f748a-7980-4703-b1a1-d1ffff591db0'
 ```
 
@@ -29,7 +29,7 @@ The backup schedule to operate on.
 
 For example, to operate on backup schedule `091a49a0-223f-4c98-8c69-a284abbdb26b` :
 
-```
+```bash
 gcloud firestore backups schedules describe --backup-schedule='091a49a0-223f-4c98-8c69-a284abbdb26b'
 ```
 
@@ -38,7 +38,7 @@ The database to operate on.
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore backups schedules describe --database='foo'
 ```
 
@@ -52,10 +52,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore backups schedules describe
 ```
 
-```
+```bash
 gcloud beta firestore backups schedules describe
 ```

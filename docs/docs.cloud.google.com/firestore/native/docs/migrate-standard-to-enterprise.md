@@ -78,7 +78,7 @@ The following examples demonstrate how to run the template using the Google Clou
 
 To migrate all data, use the following command:
 
-```
+```bash
 gcloud dataflow flex-template run "JOB_NAME" \
   --project "PROJECT" \
   --template-file-gcs-location gs://dataflow-templates-REGION_NAME/VERSION/flex/Cloud_Firestore_to_Firestore \
@@ -121,7 +121,7 @@ Replace the following:
 
 To migrate only certain collection groups, use the following command:
 
-```
+```bash
 gcloud dataflow jobs run "JOB_NAME" \
   --project "PROJECT" \
   --gcs-location gs://dataflow-templates-REGION_NAME/VERSION/Cloud_Firestore_to_Firestore \

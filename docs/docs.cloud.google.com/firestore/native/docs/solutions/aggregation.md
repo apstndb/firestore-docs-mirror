@@ -30,7 +30,7 @@ Consider a local recommendations app that helps users find great restaurants. Th
 
 ### Web
 
-```
+```javascript
 db.collection("restaurants")
   .doc("arinell-pizza")
   .collection("ratings")
@@ -41,7 +41,7 @@ db.collection("restaurants")
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 do {
   let snapshot = try await db.collection("restaurants")
     .document("arinell-pizza")
@@ -57,7 +57,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRQuery *query = [[[self.db collectionWithPath:@"restaurants"]
     documentWithPath:@"arinell-pizza"] collectionWithPath:@"ratings"];
 [query getDocumentsWithCompletion:^(FIRQuerySnapshot * _Nullable snapshot,
@@ -68,7 +68,7 @@ FIRQuery *query = [[[self.db collectionWithPath:@"restaurants"]
 
 ### Kotlin Android
 
-```
+```kotlin
 db.collection("restaurants")
     .document("arinell-pizza")
     .collection("ratings")
@@ -77,7 +77,7 @@ db.collection("restaurants")
 
 ### Java Android
 
-```
+```java
 db.collection("restaurants")
         .document("arinell-pizza")
         .collection("ratings")
@@ -88,7 +88,7 @@ Rather than fetching all ratings and then computing aggregate information, we ca
 
 ### Web
 
-```
+```javascript
 var arinellDoc = {
   name: 'Arinell Pizza',
   avgRating: 4.65,
@@ -100,7 +100,7 @@ var arinellDoc = {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 struct Restaurant {
 
   let name: String
@@ -116,7 +116,7 @@ let arinell = Restaurant(name: "Arinell Pizza", avgRating: 4.65, numRatings: 683
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 @interface FIRRestaurant : NSObject
 
 @property (nonatomic, readonly) NSString *name;
@@ -148,7 +148,7 @@ let arinell = Restaurant(name: "Arinell Pizza", avgRating: 4.65, numRatings: 683
 
 ### Kotlin Android
 
-```
+```kotlin
 data class Restaurant(
     // default values required for use with "toObject"
     internal var name: String = "",
@@ -157,13 +157,13 @@ data class Restaurant(
 )
 ```
 
-```
+```kotlin
 val arinell = Restaurant("Arinell Pizza", 4.65, 683)
 ```
 
 ### Java Android
 
-```
+```java
 public class Restaurant {
     String name;
     double avgRating;
@@ -177,7 +177,7 @@ public class Restaurant {
 }
 ```
 
-```
+```java
 Restaurant arinell = new Restaurant("Arinell Pizza", 4.65, 683);
 ```
 
@@ -185,7 +185,7 @@ In order to keep these aggregations consistent, they must be updated each time a
 
 ### Web
 
-```
+```javascript
 function addRating(restaurantRef, rating) {
     // Create a reference for a new rating, for use inside the transaction
     var ratingRef = restaurantRef.collection('ratings').doc();
@@ -219,7 +219,7 @@ function addRating(restaurantRef, rating) {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 func addRatingTransaction(restaurantRef: DocumentReference, rating: Float) async {
   let ratingRef: DocumentReference = restaurantRef.collection("ratings").document()
 
@@ -262,7 +262,7 @@ func addRatingTransaction(restaurantRef: DocumentReference, rating: Float) async
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 - (void)addRatingTransactionWithRestaurantReference:(FIRDocumentReference *)restaurant
                                              rating:(float)rating {
   FIRDocumentReference *ratingReference =
@@ -307,7 +307,7 @@ func addRatingTransaction(restaurantRef: DocumentReference, rating: Float) async
 
 ### Kotlin Android
 
-```
+```kotlin
 private fun addRating(restaurantRef: DocumentReference, rating: Float): Task<Void> {
     // Create reference for new rating, for use inside the transaction
     val ratingRef = restaurantRef.collection("ratings").document()
@@ -343,7 +343,7 @@ private fun addRating(restaurantRef: DocumentReference, rating: Float): Task<Voi
 
 ### Java Android
 
-```
+```java
 private Task<Void> addRating(final DocumentReference restaurantRef, final float rating) {
     // Create reference for new rating, for use inside the transaction
     final DocumentReference ratingRef = restaurantRef.collection("ratings").document();
@@ -396,7 +396,7 @@ If client-side transactions are not suitable for your application, you can use a
 
 ### Node.js
 
-```
+```javascript
 exports.aggregateRatings = functions.firestore
     .document('restaurants/{restId}/ratings/{ratingId}')
     .onWrite(async (change, context) => {

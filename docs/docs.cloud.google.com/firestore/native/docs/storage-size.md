@@ -238,7 +238,7 @@ The size of a text search index entry in an index is the sum of:
 
 Consider an example for an insert event for a document with document ID `my_task_id` in the `tasks` collection:
 
-```
+```javascript
 {
      "type": "Personal",
      "done": false,
@@ -265,7 +265,7 @@ The size of a geospatial index entry in an index is the sum of:
 
 Consider an example for an insert event for a document with document ID `my_place` in the `places` collection:
 
-```
+```javascript
 {
      "type": "Restaurant",
      "visited": false,

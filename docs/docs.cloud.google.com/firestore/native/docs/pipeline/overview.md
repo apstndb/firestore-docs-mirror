@@ -29,7 +29,7 @@ One notable difference with Pipeline operations is the introduction of explicit 
 
 ##### Node.js
 
-```
+```javascript
 db.pipeline()
     .collection() // Step 1 (start a query with 'collection' scope)
     .where()      // Step 2 (filter collection)
@@ -42,7 +42,7 @@ db.pipeline()
 
 ### Web version 9
 
-```
+```javascript
 const pipeline = db.pipeline()
   // Step 1: Start a query with collection scope
   .collection("cities")
@@ -57,7 +57,7 @@ const pipeline = db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let pipeline = db.pipeline()
   // Step 1: Start a query with collection scope
   .collection("cities")
@@ -72,7 +72,7 @@ let pipeline = db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val pipeline = db.pipeline()
     // Step 1: Start a query with collection scope
     .collection("cities")
@@ -87,7 +87,7 @@ val pipeline = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Pipeline pipeline = db.pipeline()
     // Step 1: Start a query with collection scope
     .collection("cities")
@@ -102,7 +102,7 @@ Pipeline pipeline = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 pipeline = (
@@ -116,7 +116,7 @@ pipeline = (
 
 ##### Go
 
-```
+```go
 pipeline := client.Pipeline().
     Collection("cities").
     Where(firestore.FieldOf("population").GreaterThan(100000)).
@@ -130,14 +130,14 @@ Pipeline operations have a very familiar syntax coming from existing Firestore q
 
 ##### Node.js
 
-```
+```javascript
 const db = new Firestore({ projectId: '', databaseId: databaseId'})
   db.pipeline()
 ```
 
 ##### Java
 
-```
+```java
 Firestore db = FirestoreOptions.newBuilder().build().getService();
   db.pipeline()
 ```
@@ -173,7 +173,7 @@ While **fields** refer to data within documents, and **constants** allow specify
 
 ##### Node.js
 
-```
+```javascript
 // Here the two parameters "name" and "toronto" could represent fields or constants.
 
   db.pipeline()
@@ -196,7 +196,7 @@ While **fields** refer to data within documents, and **constants** allow specify
 
 ### Web version 9
 
-```
+```javascript
 const pipeline = db.pipeline()
   .collection("cities")
   .where(field("name").equal(constant("Toronto")));
@@ -204,7 +204,7 @@ const pipeline = db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let pipeline = db.pipeline()
   .collection("cities")
   .where(Field("name").equal(Constant("Toronto")))
@@ -212,7 +212,7 @@ let pipeline = db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val pipeline = db.pipeline()
     .collection("cities")
     .where(field("name").equal(constant("Toronto")))
@@ -220,7 +220,7 @@ val pipeline = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Pipeline pipeline = db.pipeline()
     .collection("cities")
     .where(field("name").equal(constant("Toronto")));
@@ -228,7 +228,7 @@ Pipeline pipeline = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field, Constant
 
 pipeline = (
@@ -240,7 +240,7 @@ pipeline = (
 
 ##### Go
 
-```
+```go
 pipeline := client.Pipeline().Collection("cities").
     Where(firestore.FieldOf("name").Equal(firestore.ConstantOf("Toronto")))
 ```
@@ -253,7 +253,7 @@ The input stage represents the first stage of a query. It defines the initial se
 
 ##### Node.js
 
-```
+```javascript
 // Return all restaurants in San Francisco
   const results = await db.pipeline()
     .collection("cities/sf/restaurants")
@@ -280,7 +280,7 @@ The input stage represents the first stage of a query. It defines the initial se
 
 ### Web version 9
 
-```
+```javascript
 let results;
 
 // Return all restaurants in San Francisco
@@ -302,7 +302,7 @@ results = await execute(db.pipeline().documents([
 
 ##### Swift
 
-```
+```swift
 var results: Pipeline.Snapshot
 
 // Return all restaurants in San Francisco
@@ -324,7 +324,7 @@ results = try await db.pipeline().documents([
 
 ##### Kotlin Android
 
-```
+```kotlin
 var results: Task<Pipeline.Snapshot>
 
 // Return all restaurants in San Francisco
@@ -346,7 +346,7 @@ results = db.pipeline().documents(
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results;
 
 // Return all restaurants in San Francisco
@@ -368,7 +368,7 @@ results = db.pipeline().documents(
 
 ##### Python
 
-```
+```python
 # Return all restaurants in San Francisco
 results = client.pipeline().collection("cities/sf/restaurants").execute()
 
@@ -392,7 +392,7 @@ results = (
 
 ##### Go
 
-```
+```go
 // Return all restaurants in San Francisco
 results1, err := client.Pipeline().Collection("cities/sf/restaurants").Execute(ctx).Results().GetAll()
 if err != nil {
@@ -438,7 +438,7 @@ Multiple [`where(...)`](https://docs.cloud.google.com/firestore/native/docs/pipe
 
 ##### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
     .collection("books")
     .where(eq("rating", 5.0))
@@ -455,7 +455,7 @@ const results = await db.pipeline()
 
 ### Web version 9
 
-```
+```javascript
 let results;
 
 results = await execute(db.pipeline().collection("books")
@@ -470,7 +470,7 @@ results = await execute(db.pipeline().collection("books")
 
 ##### Swift
 
-```
+```swift
 var results: Pipeline.Snapshot
 
 results = try await db.pipeline().collection("books")
@@ -485,7 +485,7 @@ results = try await db.pipeline().collection("books")
 
 ##### Kotlin Android
 
-```
+```kotlin
 var results: Task<Pipeline.Snapshot>
 
 results = db.pipeline().collection("books")
@@ -501,7 +501,7 @@ results = db.pipeline().collection("books")
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results;
 
 results = db.pipeline().collection("books")
@@ -519,7 +519,7 @@ results = db.pipeline().collection("books")
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import And, Field
 
 results = (
@@ -540,7 +540,7 @@ results = (
 
 ##### Go
 
-```
+```go
 results1, err := client.Pipeline().
     Collection("books").
     Where(firestore.FieldOf("rating").Equal(5)).
@@ -580,7 +580,7 @@ The [`aggregate(...)`](https://docs.cloud.google.com/firestore/native/docs/pipel
 
 ##### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
     .collection("books")
     .aggregate({
@@ -592,7 +592,7 @@ const results = await db.pipeline()
 
 ### Web version 9
 
-```
+```javascript
 const results = await execute(db.pipeline()
   .collection("books")
   .aggregate(
@@ -604,7 +604,7 @@ const results = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let results = try await db.pipeline()
   .collection("books")
   .aggregate([
@@ -617,7 +617,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val results = db.pipeline()
     .collection("books")
     .aggregate(
@@ -630,7 +630,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results = db.pipeline()
     .collection("books")
     .aggregate(AggregateStage
@@ -642,7 +642,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 results = (
@@ -657,7 +657,7 @@ results = (
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Aggregate(
@@ -673,7 +673,7 @@ The [`distinct(...)`](https://docs.cloud.google.com/firestore/native/docs/pipeli
 
 ##### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
     .collection("books")
     .distinct(toUppercase(Field.of("author")).as("author"), Field.of("genre"))
@@ -682,7 +682,7 @@ const results = await db.pipeline()
 
 ### Web version 9
 
-```
+```javascript
 const results = await execute(db.pipeline()
   .collection("books")
   .distinct(
@@ -694,7 +694,7 @@ const results = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let results = try await db.pipeline()
   .collection("books")
   .distinct([
@@ -706,7 +706,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val results = db.pipeline()
     .collection("books")
     .distinct(
@@ -718,7 +718,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results = db.pipeline()
     .collection("books")
     .distinct(
@@ -730,7 +730,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 results = (
@@ -743,7 +743,7 @@ results = (
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Distinct(firestore.Fields(
@@ -763,7 +763,7 @@ Many stages accept expressions which contain one or more functions. The most com
 
 ##### Node.js
 
-```
+```javascript
 // Type 1: Scalar (for use in non-aggregation stages)
   // Example: Return the min store price for each book.
 
@@ -783,7 +783,7 @@ Many stages accept expressions which contain one or more functions. The most com
 
 ### Web version 9
 
-```
+```javascript
 let results;
 
 // Type 1: Scalar (for use in non-aggregation stages)
@@ -801,7 +801,7 @@ results = await execute(db.pipeline().collection("books")
 
 ##### Swift
 
-```
+```swift
 var results: Pipeline.Snapshot
 
 // Type 1: Scalar (for use in non-aggregation stages)
@@ -821,7 +821,7 @@ results = try await db.pipeline().collection("books")
 
 ##### Kotlin Android
 
-```
+```kotlin
 var results: Task<Pipeline.Snapshot>
 
 // Type 1: Scalar (for use in non-aggregation stages)
@@ -841,7 +841,7 @@ results = db.pipeline().collection("books")
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results;
 
 // Type 1: Scalar (for use in non-aggregation stages)
@@ -861,7 +861,7 @@ results = db.pipeline().collection("books")
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 # Type 1: Scalar (for use in non-aggregation stages)
@@ -887,7 +887,7 @@ results = (
 
 ##### Go
 
-```
+```go
 // Type 1: Scalar (for use in non-aggregation stages)
 // Example: Return the min store price for each book.
 results1, err := client.Pipeline().
@@ -955,7 +955,7 @@ For example, for the following query,
 
 ##### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection('books')
   .where(lt('published', 1900))
@@ -967,7 +967,7 @@ const results = await db.pipeline()
 
 ### Web version 9
 
-```
+```javascript
 const results = await execute(db.pipeline()
   .collection("books")
   .where(field("published").lessThan(1900))
@@ -979,7 +979,7 @@ const results = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let results = try await db.pipeline()
   .collection("books")
   .where(Field("published").lessThan(1900))
@@ -991,7 +991,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val results = db.pipeline()
     .collection("books")
     .where(field("published").lessThan(1900))
@@ -1003,7 +1003,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results = db.pipeline()
     .collection("books")
     .where(field("published").lessThan(1900))
@@ -1015,7 +1015,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 results = (
@@ -1031,7 +1031,7 @@ results = (
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Where(firestore.FieldOf("published").LessThan(1900)).
@@ -1053,7 +1053,7 @@ Firestore can skip fetching the full document and just return results from the i
 
 ##### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection("books")
   .where(like(Field.of("category"), "%fantasy%"))
@@ -1065,7 +1065,7 @@ const results = await db.pipeline()
 
 ### Web version 9
 
-```
+```javascript
 const results = await execute(db.pipeline()
   .collection("books")
   .where(field("category").like("%fantasy%"))
@@ -1077,7 +1077,7 @@ const results = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let results = try await db.pipeline()
   .collection("books")
   .where(Field("category").like("%fantasy%"))
@@ -1089,7 +1089,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val results = db.pipeline()
     .collection("books")
     .where(field("category").like("%fantasy%"))
@@ -1101,7 +1101,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results = db.pipeline()
     .collection("books")
     .where(field("category").like("%fantasy%"))
@@ -1113,7 +1113,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 results = (
@@ -1129,7 +1129,7 @@ results = (
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("books").
     Where(firestore.FieldOf("category").Like("%fantasy%")).

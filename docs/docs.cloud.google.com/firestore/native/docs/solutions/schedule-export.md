@@ -40,7 +40,7 @@ Follow these steps to create a Node.js Cloud Function that initiates a Firestore
 
 2.  Replace the code in the `functions/index.js` file with the following:
 
-    ```
+    ```javascript
     const functions = require('firebase-functions');
     const firestore = require('@google-cloud/firestore');
     const client = new firestore.v1.FirestoreAdminClient();

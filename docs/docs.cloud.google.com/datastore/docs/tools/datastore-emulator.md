@@ -110,13 +110,13 @@ If your application and the emulator run on different machines, set the environm
 
 1.  Run the `env-init` command:
 
-    ```
+    ```bash
     gcloud beta emulators datastore env-init
     ```
 
 2.  On the machine that runs your application, set the environment variables and values as directed by the output of the `env-init` command. For example:
 
-    ```
+    ```bash
     export DATASTORE_DATASET=my-project-id
     export DATASTORE_EMULATOR_HOST=::1:8432
     export DATASTORE_EMULATOR_HOST_PATH=::1:8432/datastore
@@ -124,7 +124,7 @@ If your application and the emulator run on different machines, set the environm
     export DATASTORE_PROJECT_ID=my-project-id
     ```
 
-    ```
+    ```bash
     set DATASTORE_DATASET=my-project-id
     set DATASTORE_EMULATOR_HOST=::1:8432
     set DATASTORE_EMULATOR_HOST_PATH=::1:8432/datastore
@@ -170,13 +170,13 @@ If your application and the emulator run on different machines, remove the envir
 
 1.  Run the `env-unset` command:
 
-    ```
+    ```bash
     gcloud beta emulators datastore env-unset
     ```
 
 2.  On the machine that runs your application, remove the environment variables as directed by the output of the `env-unset` command. For example:
 
-    ```
+    ```bash
     unset DATASTORE_DATASET
     unset DATASTORE_EMULATOR_HOST
     unset DATASTORE_EMULATOR_HOST_PATH
@@ -184,7 +184,7 @@ If your application and the emulator run on different machines, remove the envir
     unset DATASTORE_PROJECT_ID
     ```
 
-    ```
+    ```bash
     set DATASTORE_DATASET=
     set DATASTORE_EMULATOR_HOST=
     set DATASTORE_EMULATOR_HOST_PATH=

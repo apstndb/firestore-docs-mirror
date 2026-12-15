@@ -32,7 +32,7 @@ The following example shows how to create and run a transaction:
 
 ### Web version 9
 
-```
+```javascript
 import { runTransaction } from "firebase/firestore";
 
 try {
@@ -55,7 +55,7 @@ try {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 // Create a reference to the SF doc.
 var sfDocRef = db.collection("cities").doc("SF");
 
@@ -86,7 +86,7 @@ return db.runTransaction((transaction) => {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let sfReference = db.collection("cities").document("SF")
 
 do {
@@ -126,7 +126,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRDocumentReference *sfReference =
     [[self.db collectionWithPath:@"cities"] documentWithPath:@"SF"];
 [self.db runTransactionWithBlock:^id (FIRTransaction *transaction, NSError **errorPointer) {
@@ -157,7 +157,7 @@ FIRDocumentReference *sfReference =
 
 ##### Kotlin Android
 
-```
+```kotlin
 val sfDocRef = db.collection("cities").document("SF")
 
 db.runTransaction { transaction ->
@@ -176,7 +176,7 @@ db.runTransaction { transaction ->
 
 ##### Java Android
 
-```
+```java
 final DocumentReference sfDocRef = db.collection("cities").document("SF");
 
 db.runTransaction(new Transaction.Function<Void>() {
@@ -208,7 +208,7 @@ db.runTransaction(new Transaction.Function<Void>() {
 
 ### Dart
 
-```
+```dart
 final sfDocRef = db.collection("cities").doc("SF");
 db.runTransaction((transaction) async {
   final snapshot = await transaction.get(sfDocRef);
@@ -224,7 +224,7 @@ db.runTransaction((transaction) async {
 
 ##### Java
 
-```
+```java
 // Initialize doc
 final DocumentReference docRef = db.collection("cities").document("SF");
 City city = new City("SF");
@@ -247,7 +247,7 @@ ApiFuture<Void> futureTransaction =
 
 ##### Python
 
-```
+```python
 transaction = db.transaction()
 city_ref = db.collection("cities").document("SF")
 
@@ -261,7 +261,7 @@ update_in_transaction(transaction, city_ref)
 
 ##### Python (Async)
 
-```
+```python
 transaction = db.transaction()
 city_ref = db.collection("cities").document("SF")
 
@@ -275,7 +275,7 @@ await update_in_transaction(transaction, city_ref)
 
 ##### C++
 
-```
+```c++
 DocumentReference sf_doc_ref = db->Collection("cities").Document("SF");
 db->RunTransaction([sf_doc_ref](Transaction& transaction,
                                 std::string& out_error_message) -> Error {
@@ -304,7 +304,7 @@ db->RunTransaction([sf_doc_ref](Transaction& transaction,
 
 ##### Node.js
 
-```
+```javascript
 // Initialize document
 const cityRef = db.collection('cities').doc('SF');
 await cityRef.set({
@@ -334,7 +334,7 @@ try {
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "log"
@@ -383,7 +383,7 @@ $db->runTransaction(function (Transaction $transaction) use ($cityRef) {
 
 ##### Unity
 
-```
+```c#
 DocumentReference cityRef = db.Collection("cities").Document("SF");
 db.RunTransactionAsync(transaction =>
     {
@@ -418,7 +418,7 @@ await db.RunTransactionAsync(async transaction =>
 
 ##### Ruby
 
-```
+```ruby
 city_ref = firestore.doc "#{collection_path}/SF"
 
 firestore.transaction do |tx|
@@ -434,7 +434,7 @@ Do not modify application state inside of your transaction functions. Doing so w
 
 ### Web version 9
 
-```
+```javascript
 import { doc, runTransaction } from "firebase/firestore";
 
 // Create a reference to the SF doc.
@@ -467,7 +467,7 @@ try {
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 // Create a reference to the SF doc.
 var sfDocRef = db.collection("cities").doc("SF");
 
@@ -497,7 +497,7 @@ db.runTransaction((transaction) => {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 let sfReference = db.collection("cities").document("SF")
 
 do {
@@ -548,7 +548,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 FIRDocumentReference *sfReference =
 [[self.db collectionWithPath:@"cities"] documentWithPath:@"SF"];
 [self.db runTransactionWithBlock:^id (FIRTransaction *transaction, NSError **errorPointer) {
@@ -585,7 +585,7 @@ FIRDocumentReference *sfReference =
 
 ##### Kotlin Android
 
-```
+```kotlin
 val sfDocRef = db.collection("cities").document("SF")
 
 db.runTransaction { transaction ->
@@ -609,7 +609,7 @@ db.runTransaction { transaction ->
 
 ##### Java Android
 
-```
+```java
 final DocumentReference sfDocRef = db.collection("cities").document("SF");
 
 db.runTransaction(new Transaction.Function<Double>() {
@@ -641,7 +641,7 @@ db.runTransaction(new Transaction.Function<Double>() {
 
 ### Dart
 
-```
+```dart
 final sfDocRef = db.collection("cities").doc("SF");
 db.runTransaction((transaction) {
   return transaction.get(sfDocRef).then((sfDoc) {
@@ -657,7 +657,7 @@ db.runTransaction((transaction) {
 
 ##### Java
 
-```
+```java
 final DocumentReference docRef = db.collection("cities").document("SF");
 ApiFuture<String> futureTransaction =
     db.runTransaction(
@@ -678,7 +678,7 @@ System.out.println(futureTransaction.get());
 
 ##### Python
 
-```
+```python
 transaction = db.transaction()
 city_ref = db.collection("cities").document("SF")
 
@@ -702,7 +702,7 @@ else:
 
 ##### Python (Async)
 
-```
+```python
 transaction = db.transaction()
 city_ref = db.collection("cities").document("SF")
 
@@ -726,13 +726,13 @@ else:
 
 ##### C++
 
-```
+```c++
 // This is not yet supported.
 ```
 
 ##### Node.js
 
-```
+```javascript
 const cityRef = db.collection('cities').doc('SF');
 try {
   const res = await db.runTransaction(async t => {
@@ -753,7 +753,7 @@ try {
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "errors"
@@ -820,7 +820,7 @@ if ($transactionResult) {
 
 ##### Unity
 
-```
+```c#
 DocumentReference cityRef = db.Collection("cities").Document("SF");
 db.RunTransactionAsync(transaction =>
 {
@@ -889,7 +889,7 @@ else
 
 ##### Ruby
 
-```
+```ruby
 city_ref = firestore.doc "#{collection_path}/SF"
 
 updated = firestore.transaction do |tx|
@@ -931,7 +931,7 @@ If you do not need to read any documents in your operation set, you can execute 
 
 ### Web version 9
 
-```
+```javascript
 import { writeBatch, doc } from "firebase/firestore"; 
 
 // Get a new write batch
@@ -957,7 +957,7 @@ await batch.commit();
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 // Get a new write batch
 var batch = db.batch();
 
@@ -983,7 +983,7 @@ batch.commit().then(() => {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Get new write batch
 let batch = db.batch()
 
@@ -1012,7 +1012,7 @@ do {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Get new write batch
 FIRWriteBatch *batch = [self.db batch];
 
@@ -1043,7 +1043,7 @@ FIRDocumentReference *laRef =
 
 ##### Kotlin Android
 
-```
+```kotlin
 val nycRef = db.collection("cities").document("NYC")
 val sfRef = db.collection("cities").document("SF")
 val laRef = db.collection("cities").document("LA")
@@ -1065,7 +1065,7 @@ db.runBatch { batch ->
 
 ##### Java Android
 
-```
+```java
 // Get a new write batch
 WriteBatch batch = db.batch();
 
@@ -1092,7 +1092,7 @@ batch.commit().addOnCompleteListener(new OnCompleteListener<Void>() {
 
 ### Dart
 
-```
+```dart
 // Get a new write batch
 final batch = db.batch();
 
@@ -1116,7 +1116,7 @@ batch.commit().then((_) {
 
 ##### Java
 
-```
+```java
 // Get a new write batch
 WriteBatch batch = db.batch();
 
@@ -1143,7 +1143,7 @@ for (WriteResult result : future.get()) {
 
 ##### Python
 
-```
+```python
 batch = db.batch()
 
 # Set the data for NYC
@@ -1164,7 +1164,7 @@ batch.commit()
 
 ##### Python (Async)
 
-```
+```python
 batch = db.batch()
 
 # Set the data for NYC
@@ -1185,7 +1185,7 @@ await batch.commit()
 
 ##### C++
 
-```
+```c++
 // Get a new write batch
 WriteBatch batch = db->batch();
 
@@ -1213,7 +1213,7 @@ batch.Commit().OnCompletion([](const Future<void>& future) {
 
 ##### Node.js
 
-```
+```javascript
 // Get a new write batch
 const batch = db.batch();
 
@@ -1235,7 +1235,7 @@ await batch.commit();
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "log"
@@ -1301,7 +1301,7 @@ $batch->commit();
 
 ##### Unity
 
-```
+```c#
 WriteBatch batch = db.StartBatch();
 
 // Set the data for NYC
@@ -1359,7 +1359,7 @@ await batch.CommitAsync();
 
 ##### Ruby
 
-```
+```ruby
 firestore.batch do |b|
   # Set the data for NYC
   b.set "#{collection_path}/NYC", { name: "New York City" }
@@ -1377,6 +1377,12 @@ Like transactions, batched writes are atomic. Unlike transactions, batched write
 A batched write with hundreds of documents might require many index updates and might exceed the limit on transaction size. In this case, reduce the number of documents per batch. To write a large number of documents, consider using a bulk writer or parallelized individual writes instead.
 
 > **Note:** For bulk data entry, use a [server client library](https://docs.cloud.google.com/firestore/docs/reference/libraries#server_client_libraries) with parallelized individual writes. Batched writes perform better than serialized writes but not better than parallel writes. You should use a server client library for bulk data operations and not a mobile/web SDK.
+
+### Write large documents in bulk
+
+When you write documents larger than 1 MiB (up to 16 MiB in Firestore Enterprise edition), use parallelized individual writes with bounded concurrency and exponential backoff. Alternatively, use `WriteBatch` where supported, and keep each request under 18 MiB in Firestore Enterprise edition or 10 MiB in Firestore Standard edition. In PHP version 2.0 and later, `WriteBatch` isn't available, so use individual writes or keep `bulkWriter(['greedilySend' => false])->commit()` under the request size limit.
+
+> **Caution:** Don't use `BulkWriter` for documents larger than 1 MiB. In server SDKs, `BulkWriter` batches by document count instead of byte size, so initial and retried batches can exceed the 18 MiB request payload limit.
 
 ## Data validation for atomic operations
 

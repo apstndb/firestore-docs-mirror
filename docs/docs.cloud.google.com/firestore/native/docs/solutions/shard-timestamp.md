@@ -43,7 +43,7 @@ As an example, imagine an app for near real-time analysis of financial instrumen
 
 ##### Node.js
 
-```
+```javascript
 async function insertData() {
   const instruments = [
     {
@@ -95,7 +95,7 @@ This app runs the following queries and orders by the `timestamp` field:
 
 ##### Node.js
 
-```
+```javascript
 function createQuery(fieldName, fieldOperator, fieldValue, limit = 5) {
   return fs.collection('instruments')
       .where(fieldName, fieldOperator, fieldValue)
@@ -117,7 +117,7 @@ function queryUSDInstruments() {
 }
 ```
 
-```
+```javascript
 insertData()
     .then(() => {
       const commonStock = queryCommonStock()
@@ -159,7 +159,7 @@ Add a `shard` field to your documents. Set the `shard` field to values `x` , `y`
 
 ##### Node.js
 
-```
+```javascript
 // Define our 'K' shard values
 const shards = ['x', 'y', 'z'];
 // Define a function to help 'chunk' our shards for use in queries.
@@ -184,7 +184,7 @@ function randomShard() {
 }
 ```
 
-```
+```javascript
 async function insertData() {
   const instruments = [
     {
@@ -241,7 +241,7 @@ Adding a `shard` field requires that you update your queries to aggregate sharde
 
 ##### Node.js
 
-```
+```javascript
 function createQuery(fieldName, fieldOperator, fieldValue, limit = 5) {
   // For each shard value, map it to a new query which adds an additional
   // where clause specifying the shard value.
@@ -303,7 +303,7 @@ function queryUSDInstruments() {
 }
 ```
 
-```
+```javascript
 insertData()
     .then(() => {
       const commonStock = queryCommonStock()

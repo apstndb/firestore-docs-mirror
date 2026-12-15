@@ -24,19 +24,19 @@ EXAMPLES
 
 The following command sets the `expiry` field of the `Events` collection group (kind) to be the TTL field:
 
-```
+```bash
 gcloud firestore fields ttls update expiry --collection-group=Events --enable-ttl
 ```
 
 The following command disables the `expiry` field so it is no longer the TTL for the `Events` collection group (kind):
 
-```
+```bash
 gcloud firestore fields ttls update expiry --collection-group=Events --disable-ttl
 ```
 
 The following command sets the `expiry` field of the `Events` collection group (kind) to be the TTL field, with an expiration offset of one week:
 
-```
+```bash
 gcloud firestore fields ttls update expiry --collection-group=Events --enable-ttl --expiration-offset=7d
 ```
 
@@ -111,10 +111,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore fields ttls update
 ```
 
-```
+```bash
 gcloud beta firestore fields ttls update
 ```

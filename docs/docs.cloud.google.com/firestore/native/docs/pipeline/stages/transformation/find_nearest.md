@@ -16,7 +16,7 @@ Performs a nearest neighbor vector search on the given `embedding` field using t
 
 ##### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection("cities")
   .findNearest({
@@ -29,7 +29,7 @@ const results = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const results = await execute(db.pipeline()
   .collection("cities")
   .findNearest({
@@ -41,7 +41,7 @@ const results = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let results = try await db.pipeline()
   .collection("cities")
   .findNearest(
@@ -54,7 +54,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val results = db.pipeline()
     .collection("cities")
     .findNearest(
@@ -67,7 +67,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results = db.pipeline()
         .collection("cities")
         .findNearest(
@@ -80,7 +80,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.vector import Vector
 from google.cloud.firestore_v1.base_vector_query import DistanceMeasure
 
@@ -98,7 +98,7 @@ results = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot results =
     firestore
         .pipeline()
@@ -114,7 +114,7 @@ Pipeline.Snapshot results =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().Collection("cities").
     FindNearest("embedding", []float64{1.5, 2.345}, firestore.PipelineDistanceMeasureEuclidean).
     Execute(ctx)
@@ -154,7 +154,7 @@ You can limit the number of documents returned by the query by setting the ` lim
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection("cities")
   .findNearest({
@@ -174,7 +174,7 @@ As an example, for the following collection:
 
 ### Node.js
 
-```
+```javascript
 await db.collection("cities").doc("SF").set({name: "San Francisco", embedding: vector([1.0, -1.0])});
 await db.collection("cities").doc("TO").set({name: "Toronto", embedding: vector([5.0, -10.0])});
 await db.collection("cities").doc("AT").set({name: "Atlantis", embedding: vector([2.0, -4.0])});
@@ -184,7 +184,7 @@ Perform a vector search with a requested output ` distance_field ` :
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection("cities")
   .findNearest({
@@ -198,7 +198,7 @@ const results = await db.pipeline()
 
 Which produces the following documents:
 
-```
+```javascript
 {name: "San Francisco", embedding: vector([1.0, -1.0]), computedDistance: 3.3584259705999178},
 {name: "Atlantis", embedding: vector([2.0, -4.0]), computedDistance: 6.383496299051172},
 {name: "Toronto", embedding: vector([5.0, -10.0]), computedDistance: 12.887553103673328}

@@ -65,7 +65,7 @@ The size of a document is the sum of:
 
 This example is for a document in collection `tasks` :
 
-```
+```json
 {
   "_id": "my_task_id",
   "type": "Personal",
@@ -102,7 +102,7 @@ The size of an index entry in an index is the sum of:
 
 Consider a document in the `tasks` collection:
 
-```
+```json
 {
   "_id": "my_task_id",
   "type": "Personal",
@@ -135,7 +135,7 @@ The size of a change stream event is the total of:
 
 Consider an example for an insert event for a document in the tasks collection:
 
-```
+```javascript
 {
   "_id": { <Resume Token> },
   "operationType": "insert",
@@ -174,7 +174,7 @@ The size of a text search index entry in an index is the sum of:
 
 Consider an example for an insert event for a document with `_id` `my_task_id` in the `tasks` collection:
 
-```
+```javascript
 {
     "_id": "my_place",
      "type": "Restaurant",
@@ -202,7 +202,7 @@ The size of a geospatial index entry in an index is the sum of:
 
 Consider an example for an insert event for a document with `_id` `my_place` in the `places` collection:
 
-```
+```javascript
 {
     "_id": "my_place",
      "type": "Restaurant",

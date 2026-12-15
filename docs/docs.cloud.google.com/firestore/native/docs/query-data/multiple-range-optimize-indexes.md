@@ -18,7 +18,7 @@ To determine if your query and indexes are optimal, you can use [Query Explain](
 
 ### Java
 
-```
+```java
 Query q = db.collection("employees").whereGreaterThan("salary",
 100000).whereGreaterThan("experience", 0);
 
@@ -37,7 +37,7 @@ System.out.println(stats.getDebugStats());
 
 ### Node.js
 
-```
+```javascript
 let q = db.collection("employees")
       .where("salary", ">", 100000)
       .where("experience", ">",0);
@@ -60,7 +60,7 @@ With the [earlier example](https://docs.cloud.google.com/firestore/native/docs/q
 
 ### Java
 
-```
+```java
 db.collection("employees")
   .whereGreaterThan("salary", 100000)
   .whereGreaterThan("experience", 0)
@@ -101,7 +101,7 @@ You can infer from domain expertise that most employees will have at least some 
 
 ### Java
 
-```
+```java
 db.collection("employees")
   .whereGreaterThan("salary", 100000)
   .whereGreaterThan("experience", 0)

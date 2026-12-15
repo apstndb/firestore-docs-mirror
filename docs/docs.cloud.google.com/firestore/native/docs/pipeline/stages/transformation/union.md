@@ -16,7 +16,7 @@ Merges the documents from another pipeline with those in the current pipeline.
 
 ##### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
     .collection("cities/SF/restaurants")
     .where(eq("type", "chinese"))
@@ -29,7 +29,7 @@ const results = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const results = await execute(db.pipeline()
   .collection("cities/SF/restaurants")
   .where(field("type").equal("Chinese"))
@@ -43,7 +43,7 @@ const results = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let results = try await db.pipeline()
   .collection("cities/SF/restaurants")
   .where(Field("type").equal("Chinese"))
@@ -57,7 +57,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val results = db.pipeline()
     .collection("cities/SF/restaurants")
     .where(field("type").equal("Chinese"))
@@ -71,7 +71,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results = db.pipeline()
     .collection("cities/SF/restaurants")
     .where(field("type").equal("Chinese"))
@@ -85,7 +85,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 results = (
@@ -105,7 +105,7 @@ results = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot results =
     firestore
         .pipeline()
@@ -124,7 +124,7 @@ Pipeline.Snapshot results =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("cities/SF/restaurants").
     Where(firestore.FieldOf("type").Equal("Chinese")).
@@ -148,7 +148,7 @@ The order in which results are combined between the two pipelines is non-determi
 
 ##### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
     .collection("cities/SF/restaurants")
     .where(eq("type", "chinese"))
@@ -162,7 +162,7 @@ const results = await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val results = db.pipeline()
     .collection("cities/SF/restaurants")
     .where(field("type").equal("Chinese"))
@@ -176,7 +176,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results = db.pipeline()
     .collection("cities/SF/restaurants")
     .where(field("type").equal("Chinese"))
@@ -190,7 +190,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 results = (
@@ -210,7 +210,7 @@ results = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot results =
     firestore
         .pipeline()
@@ -229,7 +229,7 @@ Pipeline.Snapshot results =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("cities/SF/restaurants").
     Where(firestore.FieldOf("type").Equal("Chinese")).

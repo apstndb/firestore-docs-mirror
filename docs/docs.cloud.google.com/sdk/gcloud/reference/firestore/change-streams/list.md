@@ -18,7 +18,7 @@ EXAMPLES
 
 To list all change streams in database `my-db` :
 
-```
+```bash
 gcloud firestore change-streams list --database=my-db
 ```
 
@@ -29,7 +29,7 @@ The database to operate on.
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore change-streams list --database='foo'
 ```
 
@@ -60,10 +60,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore change-streams list
 ```
 
-```
+```bash
 gcloud beta firestore change-streams list
 ```

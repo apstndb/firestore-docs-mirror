@@ -173,7 +173,7 @@ service cloud.firestore {
 }
 ```
 
-Denied : This rule rejects the following query because the result set can include documents where `visibility` is not `public` :
+👎 Denied : This rule rejects the following query because the result set can include documents where `visibility` is not `public` :
 
 ##### Web
 
@@ -186,7 +186,7 @@ db.collection("cities").get()
 });
 ```
 
-Allowed : This rule allows the following query because the `where("visibility", "==", "public")` clause guarantees that the result set satisfies the rule's condition:
+👍 Allowed : This rule allows the following query because the `where("visibility", "==", "public")` clause guarantees that the result set satisfies the rule's condition:
 
 ##### Web
 

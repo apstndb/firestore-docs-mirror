@@ -53,10 +53,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore user-creds
 ```
 
-```
+```bash
 gcloud beta firestore user-creds
 ```

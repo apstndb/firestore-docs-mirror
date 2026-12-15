@@ -18,7 +18,7 @@ The generated documents will contain all fields from the previous stage except f
 
 ##### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection("cities")
   .removeFields("population", "location.state")
@@ -27,7 +27,7 @@ const results = await db.pipeline()
 
 ### Web
 
-```
+```javascript
 const results = await execute(db.pipeline()
   .collection("cities")
   .removeFields("population", "location.state"));
@@ -35,7 +35,7 @@ const results = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let results = try await db.pipeline()
   .collection("cities")
   .removeFields(["population", "location.state"])
@@ -44,7 +44,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val results = db.pipeline()
     .collection("cities")
     .removeFields("population", "location.state")
@@ -53,7 +53,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results = db.pipeline()
         .collection("cities")
         .removeFields("population", "location.state")
@@ -62,7 +62,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 results = (
     client.pipeline()
     .collection("cities")
@@ -73,7 +73,7 @@ results = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot results =
     firestore
         .pipeline()
@@ -85,7 +85,7 @@ Pipeline.Snapshot results =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().Collection("cities").
     RemoveFields(firestore.Fields("population", "location.state")).
     Execute(ctx)
@@ -101,7 +101,7 @@ For example, to remove the nested state field from the dataset:
 
 ### Node.js
 
-```
+```javascript
 await db.collection("cities").doc("SF").set({name: "San Francisco", location: {country: "USA", state: "California"}});
 await db.collection("cities").doc("TO").set({name: "Toronto", location: {country: "Canada", province: "Ontario"}});
 ```
@@ -110,7 +110,7 @@ The following pipeline can be used:
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collection("/cities")
   .removeFields("location.state")
@@ -119,7 +119,7 @@ const results = await db.pipeline()
 
 Which produces the following documents:
 
-```
+```javascript
 { name: "San Francisco", location: { country: "USA" } }
 { name: "Toronto", location: { country: "Canada", province: "Ontario" } }
 ```

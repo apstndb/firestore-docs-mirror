@@ -20,7 +20,7 @@ For aggregations without group-by, the `aggregate(...)` stage takes one or more 
 
 ### Node.js
 
-```
+```javascript
 const cities = await db.pipeline()
   .collection("/cities")
   .aggregate(
@@ -34,7 +34,7 @@ For aggregations with grouping, it takes additional groups besides the aggregato
 
 ### Node.js
 
-```
+```javascript
 const result = await db.pipeline()
   .collectionGroup('citites')
   .aggregate({
@@ -55,7 +55,7 @@ Create a ` cities ` collection with the following documents:
 
 ### Node.js
 
-```
+```javascript
 await db.collection('cities').doc('SF').set({name: 'San Francisco', state: 'CA', country: 'USA', population: 870000});
 await db.collection('cities').doc('LA').set({name: 'Los Angeles', state: 'CA', country: 'USA', population: 3970000});
 await db.collection('cities').doc('NY').set({name: 'New York', state: 'NY', country: 'USA', population: 8530000});
@@ -67,7 +67,7 @@ To find out the total number of cities and the average population of them:
 
 ### Node.js
 
-```
+```javascript
 const cities = await db.pipeline()
   .collection("/cities")
   .aggregate(
@@ -91,7 +91,7 @@ For example, to find the city with the largest population in each country and ea
 
 ### Node.js
 
-```
+```javascript
 const cities = await db.pipeline()
   .collection("/cities")
   .aggregate({
@@ -121,7 +121,7 @@ For example, to group by whether the state field is null, and find out the total
 
 ### Node.js
 
-```
+```javascript
 const cities = await db.pipeline()
   .collection("/cities")
   .aggregate({

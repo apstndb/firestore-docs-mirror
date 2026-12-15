@@ -103,7 +103,7 @@ When you have entered a value into each field, the equivalent YAML configuration
 
 1.  To create a custom constraint, create a YAML file using the following format:
 
-```
+```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
 resourceTypes: RESOURCE_NAME
 methodTypes:
@@ -139,7 +139,7 @@ The deny action means that if the condition evaluates to true, the operation to 
 
 1.  After you have created the YAML file for a new custom constraint, you must set it up to make it available for organization policies in your organization. To set up a custom constraint, use the [`gcloud org-policies set-custom-constraint`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-custom-constraint) command:
 
-```
+```bash
 gcloud org-policies set-custom-constraint CONSTRAINT_PATH
 ```
 
@@ -149,7 +149,7 @@ After this operation is complete, your custom constraints are available as organ
 
 1.  To verify that the custom constraint exists, use the [`gcloud org-policies list-custom-constraints`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/list-custom-constraints) command:
 
-```
+```bash
 gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
 ```
 
@@ -179,7 +179,7 @@ You can enforce a constraint by creating an organization policy that references 
 
 1.  To create an organization policy with boolean rules, create a policy YAML file that references the constraint:
 
-```
+```yaml
 name: projects/PROJECT_ID/policies/CONSTRAINT_NAME
 spec:
   rules:
@@ -197,7 +197,7 @@ Replace the following:
 
 1.  To enforce the organization policy in [dry-run mode](https://docs.cloud.google.com/organization-policy/test-policies) , run the following command with the `dryRunSpec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=dryRunSpec
 ```
 
@@ -205,7 +205,7 @@ Replace `POLICY_PATH` with the full path to your organization policy YAML file. 
 
 1.  After you verify that the organization policy in dry-run mode works as intended, set the live policy with the `org-policies set-policy` command and the `spec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=spec
 ```
 
@@ -219,7 +219,7 @@ Before you begin, you must know the following:
 
 1.  Create the `deleteProtectionRequired.yaml` file as follows:
 
-    ```
+    ```yaml
      name: organizations/ORGANIZATION_ID/customConstraints/custom.deleteProtectionRequired
      resourceTypes:
      - firestore.googleapis.com/Database
@@ -236,7 +236,7 @@ Before you begin, you must know the following:
 
 2.  Set up the custom constraint at the organization level:
 
-    ```
+    ```bash
     gcloud org-policies set-custom-constraint deleteProtectionRequired.yaml
     ```
 
@@ -244,7 +244,7 @@ Before you begin, you must know the following:
 
 Try to create a database without setting the `--delete-protection` flag in a project in the organization:
 
-```
+```bash
 gcloud firestore database create \
    --project=PROJECT_ID \
    --database=DATABASE_ID \
@@ -282,7 +282,7 @@ This table provides syntax examples for some common custom constraints.
 <tbody>
 <tr class="odd">
 <td>Database names must follow a certain pattern. Note that the format of a database name in custom organization policies is <code>projects/ </code><var translate="no"> project-id </var><code> /databases/ </code><var translate="no"> database-id</var> while only <var translate="no"> database-id </var> is specified in database management operations.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.nameSuffixMobile
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.nameSuffixMobile
 resourceTypes:
 - firestore.googleapis.com/Database
 methodTypes:
@@ -294,7 +294,7 @@ description: Only allow the creation of database names ending with suffix &quot;
 </tr>
 <tr class="even">
 <td>Databases can only be created in specified <a href="https://docs.cloud.google.com/firestore/docs/locations">locations</a> .</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.locationUsCentral1
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.locationUsCentral1
 resourceTypes:
 - firestore.googleapis.com/Database
 methodTypes:
@@ -306,7 +306,7 @@ description: Only allow the creation of databases in region us-central1</code></
 </tr>
 <tr class="odd">
 <td>Databases must be of the specified <a href="https://docs.cloud.google.com/firestore/docs/firestore-or-datastore">type</a> .</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.typeFirestore
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.typeFirestore
 resourceTypes:
 - firestore.googleapis.com/Database
 methodTypes:
@@ -319,7 +319,7 @@ description: Only allow creation and updating of databases if the type is Firest
 </tr>
 <tr class="even">
 <td>Databases must use the specified <a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases#concurrencymode">concurrency mode</a> .</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.concurrencyNotPessimistic
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.concurrencyNotPessimistic
 resourceTypes:
 - firestore.googleapis.com/Database
 methodTypes:
@@ -332,7 +332,7 @@ description: Disallow the creation and updating of databases with pessimistic co
 </tr>
 <tr class="odd">
 <td>Databases must enable <a href="https://docs.cloud.google.com/firestore/docs/use-pitr">point-in-time-recovery</a> .</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.pitrEnforce
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.pitrEnforce
 resourceTypes:
 - firestore.googleapis.com/Database
 methodTypes:
@@ -345,7 +345,7 @@ description: Only allow the creation and updating of a databases if PiTR is enab
 </tr>
 <tr class="even">
 <td>Databases must use the specified <a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases#appengineintegrationmode">App Engine integration mode</a> .</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.enableAppEngineIntegrationMode
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.enableAppEngineIntegrationMode
 resourceTypes:
 - firestore.googleapis.com/Database
 methodTypes:
@@ -358,7 +358,7 @@ description: Only allow the creation and updating of databases with App Engine I
 </tr>
 <tr class="odd">
 <td>Don't allow creation of databases unless delete protection is enabled.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.deleteProtectionRequired
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.deleteProtectionRequired
 resourceTypes:
 - firestore.googleapis.com/Database
 methodTypes:
@@ -371,7 +371,7 @@ description: To ensure the data security, Delete Protection is required to be en
 </tr>
 <tr class="even">
 <td>Databases must use the specified <a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases#cmekconfig">CMEK (Customer Managed Encryption Key) configuration</a> .</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.cmekKeyNotDev
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.cmekKeyNotDev
 resourceTypes:
 - firestore.googleapis.com/Database
 methodTypes:
@@ -384,7 +384,7 @@ description: Disallow the creation and updating of databases with CMEK KMS keys 
 </tr>
 <tr class="odd">
 <td>Databases must use the specified <a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases#databaseedition">Database Edition</a> .</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.standardEditionRequired
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.standardEditionRequired
 resourceTypes:
 - firestore.googleapis.com/Database
 methodTypes:
@@ -397,7 +397,7 @@ description: Only allow the creation and updating of databases with Standard Edi
 </tr>
 <tr class="even">
 <td>Database resource creation must be associated a specific tag.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.requireTagAtDbCreation
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.requireTagAtDbCreation
 resourceTypes:
 - firestore.googleapis.com/Database
 methodTypes:

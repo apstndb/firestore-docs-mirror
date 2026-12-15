@@ -32,7 +32,7 @@ The following example shows how to store a vector embedding in a Firestore docum
 
 ##### Python
 
-```
+```python
 from google.cloud import firestore
 from google.cloud.firestore_v1.vector import Vector
 
@@ -49,7 +49,7 @@ collection.add(doc)
 
 ##### Node.js
 
-```
+```javascript
 import {
   Firestore,
   FieldValue,
@@ -66,7 +66,7 @@ await coll.add({
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -111,7 +111,7 @@ func storeVectors(w io.Writer, projectID string) error {
 
 ##### Java
 
-```
+```java
 import com.google.cloud.firestore.CollectionReference;
 import com.google.cloud.firestore.DocumentReference;
 import com.google.cloud.firestore.FieldValue;
@@ -134,7 +134,7 @@ To calculate and store vector embeddings whenever a document is updated or creat
 
 ##### Python
 
-```
+```python
 @functions_framework.cloud_event
 def store_embedding(cloud_event) -> None:
   """Triggers by a change to a Firestore document.
@@ -152,7 +152,7 @@ def store_embedding(cloud_event) -> None:
 
 ##### Node.js
 
-```
+```javascript
 /**
  * A vector embedding will be computed from the
  * value of the `content` field. The vector value
@@ -187,13 +187,13 @@ async function storeEmbedding(event: FirestoreEvent<any>): Promise<void> {
 
 ##### Go
 
-```
+```go
 // Not yet supported in the Go client library
 ```
 
 ##### Java
 
-```
+```java
 // Not yet supported in the Java client library
 ```
 
@@ -227,7 +227,7 @@ Your new index will show up in the list of manual indexes and Firestore will beg
 
 Before you create a vector index, upgrade to the latest version of the Google Cloud CLI:
 
-```
+```bash
 gcloud components update
 ```
 
@@ -327,7 +327,7 @@ The following example finds 10 nearest neighbors of the query vector.
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.base_vector_query import DistanceMeasure
 from google.cloud.firestore_v1.vector import Vector
 
@@ -344,7 +344,7 @@ vector_query = collection.find_nearest(
 
 ##### Node.js
 
-```
+```javascript
 import {
   Firestore,
   FieldValue,
@@ -365,7 +365,7 @@ const vectorQuerySnapshot: VectorQuerySnapshot = await vectorQuery.get();
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -410,7 +410,7 @@ func vectorSearchBasic(w io.Writer, projectID string) error {
 
 ##### Java
 
-```
+```java
 import com.google.cloud.firestore.VectorQuery;
 import com.google.cloud.firestore.VectorQuerySnapshot;
 
@@ -456,7 +456,7 @@ To pre-filter documents before finding the nearest neighbors, you can combine a 
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.base_vector_query import DistanceMeasure
 from google.cloud.firestore_v1.vector import Vector
 
@@ -474,7 +474,7 @@ vector_query = collection.where("color", "==", "red").find_nearest(
 
 ##### Node.js
 
-```
+```javascript
 // Similarity search with pre-filter
 // Requires composite vector index
 const preFilteredVectorQuery: VectorQuery = coll
@@ -491,7 +491,7 @@ const vectorQueryResults = await preFilteredVectorQuery.get();
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -537,7 +537,7 @@ func vectorSearchPrefilter(w io.Writer, projectID string) error {
 
 ##### Java
 
-```
+```java
 import com.google.cloud.firestore.VectorQuery;
 import com.google.cloud.firestore.VectorQuerySnapshot;
 
@@ -559,7 +559,7 @@ You can retrieve the calculated vector distance by assigning a `distance_result_
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.base_vector_query import DistanceMeasure
 from google.cloud.firestore_v1.vector import Vector
 
@@ -581,7 +581,7 @@ for doc in docs:
 
 ##### Node.js
 
-```
+```javascript
 const vectorQuery: VectorQuery = coll.findNearest(
     {
       vectorField: 'embedding_field',
@@ -600,7 +600,7 @@ snapshot.forEach((doc) => {
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -645,7 +645,7 @@ func vectorSearchDistanceResultField(w io.Writer, projectID string) error {
 
 ##### Java
 
-```
+```java
 import com.google.cloud.firestore.VectorQuery;
 import com.google.cloud.firestore.VectorQueryOptions;
 import com.google.cloud.firestore.VectorQuerySnapshot;
@@ -669,7 +669,7 @@ If you want to use a field mask to return a subset of document fields along with
 
 ##### Python
 
-```
+```python
 vector_query = collection.select(["color", "vector_distance"]).find_nearest(
     vector_field="embedding_field",
     query_vector=Vector([0.3416704, 0.18332680, 0.24160706]),
@@ -681,7 +681,7 @@ vector_query = collection.select(["color", "vector_distance"]).find_nearest(
 
 ##### Node.js
 
-```
+```javascript
 const vectorQuery: VectorQuery = coll
     .select('name', 'description', 'vector_distance')
     .findNearest({
@@ -695,7 +695,7 @@ const vectorQuery: VectorQuery = coll
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -741,7 +741,7 @@ func vectorSearchDistanceResultFieldMasked(w io.Writer, projectID string) error 
 
 ##### Java
 
-```
+```java
 import com.google.cloud.firestore.VectorQuery;
 import com.google.cloud.firestore.VectorQueryOptions;
 import com.google.cloud.firestore.VectorQuerySnapshot;
@@ -776,7 +776,7 @@ The following example shows how to specify a distance threshold to return up to 
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.base_vector_query import DistanceMeasure
 from google.cloud.firestore_v1.vector import Vector
 
@@ -798,7 +798,7 @@ for doc in docs:
 
 ##### Node.js
 
-```
+```javascript
 const vectorQuery: VectorQuery = coll.findNearest({
   vectorField: 'embedding_field',
   queryVector: [3.0, 1.0, 2.0],
@@ -816,7 +816,7 @@ snapshot.forEach((doc) => {
 
 ##### Go
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -861,7 +861,7 @@ func vectorSearchDistanceThreshold(w io.Writer, projectID string) error {
 
 ##### Java
 
-```
+```java
 import com.google.cloud.firestore.VectorQuery;
 import com.google.cloud.firestore.VectorQueryOptions;
 import com.google.cloud.firestore.VectorQuerySnapshot;

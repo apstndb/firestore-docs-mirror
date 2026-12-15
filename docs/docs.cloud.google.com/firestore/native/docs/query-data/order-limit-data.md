@@ -24,7 +24,7 @@ For example, you could query for the first 3 cities alphabetically with:
 
 ### Web version 9
 
-```
+```javascript
 import { query, orderBy, limit } from "firebase/firestore";  
 
 const q = query(citiesRef, orderBy("name"), limit(3));
@@ -34,7 +34,7 @@ const q = query(citiesRef, orderBy("name"), limit(3));
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 citiesRef.orderBy("name").limit(3);
 ```
 
@@ -42,7 +42,7 @@ citiesRef.orderBy("name").limit(3);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 citiesRef.order(by: "name").limit(to: 3)
 ```
 
@@ -50,39 +50,39 @@ citiesRef.order(by: "name").limit(to: 3)
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[citiesRef queryOrderedByField:@"name"] queryLimitedTo:3];
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 citiesRef.orderBy("name").limit(3)
 ```
 
 ##### Java Android
 
-```
+```java
 citiesRef.orderBy("name").limit(3);
 ```
 
 ### Dart
 
-```
+```dart
 final citiesRef = db.collection("cities");
 citiesRef.orderBy("name").limit(3);
 ```
 
 ##### Java
 
-```
+```java
 Query query = cities.orderBy("name").limit(3);
 Query query = cities.orderBy("name").limitToLast(3);
 ```
 
 ##### Python
 
-```
+```python
 cities_ref = db.collection("cities")
 query = cities_ref.order_by("name").limit_to_last(2)
 results = query.get()
@@ -90,7 +90,7 @@ results = query.get()
 
 ##### Python (Async)
 
-```
+```python
 cities_ref = db.collection("cities")
 query = cities_ref.order_by("name").limit_to_last(2)
 results = await query.get()
@@ -98,19 +98,19 @@ results = await query.get()
 
 ##### C++
 
-```
+```c++
 cities_ref.OrderBy("name").Limit(3);
 ```
 
 ##### Node.js
 
-```
+```javascript
 const firstThreeRes = await citiesRef.orderBy('name').limit(3).get();
 ```
 
 ##### Go
 
-```
+```go
 query := cities.OrderBy("name", firestore.Asc).Limit(3)
 query := cities.OrderBy("name", firestore.Asc).LimitToLast(3)
 ```
@@ -127,7 +127,7 @@ $query = $citiesRef->orderBy('name')->limit(3);
 
 ##### Unity
 
-```
+```c#
 Query query = citiesRef.OrderBy("Name").Limit(3);
 ```
 
@@ -139,7 +139,7 @@ Query query = citiesRef.OrderBy("Name").Limit(3);
 
 ##### Ruby
 
-```
+```ruby
 query = cities_ref.order("name").limit(3)
 ```
 
@@ -147,7 +147,7 @@ You could also sort in descending order to get the *last* 3 cities:
 
 ### Web version 9
 
-```
+```javascript
 import { query, orderBy, limit } from "firebase/firestore";  
 
 const q = query(citiesRef, orderBy("name", "desc"), limit(3));
@@ -157,7 +157,7 @@ const q = query(citiesRef, orderBy("name", "desc"), limit(3));
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 citiesRef.orderBy("name", "desc").limit(3);
 ```
 
@@ -165,7 +165,7 @@ citiesRef.orderBy("name", "desc").limit(3);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 citiesRef.order(by: "name", descending: true).limit(to: 3)
 ```
 
@@ -173,38 +173,38 @@ citiesRef.order(by: "name", descending: true).limit(to: 3)
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[citiesRef queryOrderedByField:@"name" descending:YES] queryLimitedTo:3];
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 citiesRef.orderBy("name", Query.Direction.DESCENDING).limit(3)
 ```
 
 ##### Java Android
 
-```
+```java
 citiesRef.orderBy("name", Direction.DESCENDING).limit(3);
 ```
 
 ### Dart
 
-```
+```dart
 final citiesRef = db.collection("cities");
 citiesRef.orderBy("name", descending: true).limit(3);
 ```
 
 ##### Java
 
-```
+```java
 Query query = cities.orderBy("name", Direction.DESCENDING).limit(3);
 ```
 
 ##### Python
 
-```
+```python
 cities_ref = db.collection("cities")
 query = cities_ref.order_by("name", direction=firestore.Query.DESCENDING).limit(3)
 results = query.stream()
@@ -212,7 +212,7 @@ results = query.stream()
 
 ##### Python (Async)
 
-```
+```python
 cities_ref = db.collection("cities")
 query = cities_ref.order_by("name", direction=firestore.Query.DESCENDING).limit(3)
 results = query.stream()
@@ -220,19 +220,19 @@ results = query.stream()
 
 ##### C++
 
-```
+```c++
 cities_ref.OrderBy("name", Query::Direction::kDescending).Limit(3);
 ```
 
 ##### Node.js
 
-```
+```javascript
 const lastThreeRes = await citiesRef.orderBy('name', 'desc').limit(3).get();
 ```
 
 ##### Go
 
-```
+```go
 query := cities.OrderBy("name", firestore.Desc).Limit(3)
 ```
 
@@ -248,7 +248,7 @@ $query = $citiesRef->orderBy('name', 'DESC')->limit(3);
 
 ##### Unity
 
-```
+```c#
 Query query = citiesRef.OrderByDescending("Name").Limit(3);
 ```
 
@@ -260,7 +260,7 @@ Query query = citiesRef.OrderByDescending("Name").Limit(3);
 
 ##### Ruby
 
-```
+```ruby
 query = cities_ref.order("name", "desc").limit(3)
 ```
 
@@ -268,7 +268,7 @@ You can also order by multiple fields. For example, if you wanted to order by st
 
 ### Web version 9
 
-```
+```javascript
 import { query, orderBy } from "firebase/firestore";  
 
 const q = query(citiesRef, orderBy("state"), orderBy("population", "desc"));
@@ -278,7 +278,7 @@ const q = query(citiesRef, orderBy("state"), orderBy("population", "desc"));
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 citiesRef.orderBy("state").orderBy("population", "desc");
 ```
 
@@ -286,7 +286,7 @@ citiesRef.orderBy("state").orderBy("population", "desc");
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 citiesRef
   .order(by: "state")
   .order(by: "population", descending: true)
@@ -296,38 +296,38 @@ citiesRef
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[citiesRef queryOrderedByField:@"state"] queryOrderedByField:@"population" descending:YES];
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 citiesRef.orderBy("state").orderBy("population", Query.Direction.DESCENDING)
 ```
 
 ##### Java Android
 
-```
+```java
 citiesRef.orderBy("state").orderBy("population", Direction.DESCENDING);
 ```
 
 ### Dart
 
-```
+```dart
 final citiesRef = db.collection("cities");
 citiesRef.orderBy("state").orderBy("population", descending: true);
 ```
 
 ##### Java
 
-```
+```java
 Query query = cities.orderBy("state").orderBy("population", Direction.DESCENDING);
 ```
 
 ##### Python
 
-```
+```python
 cities_ref = db.collection("cities")
 ordered_city_ref = cities_ref.order_by("state").order_by(
     "population", direction=firestore.Query.DESCENDING
@@ -336,7 +336,7 @@ ordered_city_ref = cities_ref.order_by("state").order_by(
 
 ##### Python (Async)
 
-```
+```python
 cities_ref = db.collection("cities")
 cities_ref.order_by("state").order_by(
     "population", direction=firestore.Query.DESCENDING
@@ -345,19 +345,19 @@ cities_ref.order_by("state").order_by(
 
 ##### C++
 
-```
+```c++
 cities_ref.OrderBy("state").OrderBy("name", Query::Direction::kDescending);
 ```
 
 ##### Node.js
 
-```
+```javascript
 const byStateByPopRes = await citiesRef.orderBy('state').orderBy('population', 'desc').get();
 ```
 
 ##### Go
 
-```
+```go
 query := client.Collection("cities").OrderBy("state", firestore.Asc).OrderBy("population", firestore.Desc)
 ```
 
@@ -373,7 +373,7 @@ $query = $citiesRef->orderBy('state')->orderBy('population', 'DESC');
 
 ##### Unity
 
-```
+```c#
 Query query = citiesRef.OrderBy("State").OrderByDescending("Population");
 ```
 
@@ -385,7 +385,7 @@ Query query = citiesRef.OrderBy("State").OrderByDescending("Population");
 
 ##### Ruby
 
-```
+```ruby
 query = cities_ref.order("state").order("population", "desc")
 ```
 
@@ -393,7 +393,7 @@ You can combine `where()` filters with `orderBy()` and `limit()` . In the follow
 
 ### Web version 9
 
-```
+```javascript
 import { query, where, orderBy, limit } from "firebase/firestore";  
 
 const q = query(citiesRef, where("population", ">", 100000), orderBy("population"), limit(2));
@@ -403,7 +403,7 @@ const q = query(citiesRef, where("population", ">", 100000), orderBy("population
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 citiesRef.where("population", ">", 100000).orderBy("population").limit(2);
 ```
 
@@ -411,7 +411,7 @@ citiesRef.where("population", ">", 100000).orderBy("population").limit(2);
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 citiesRef
   .whereField("population", isGreaterThan: 100000)
   .order(by: "population")
@@ -422,7 +422,7 @@ citiesRef
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 [[[citiesRef queryWhereField:@"population" isGreaterThan:@100000]
     queryOrderedByField:@"population"]
     queryLimitedTo:2];
@@ -430,19 +430,19 @@ citiesRef
 
 ##### Kotlin Android
 
-```
+```kotlin
 citiesRef.whereGreaterThan("population", 100000).orderBy("population").limit(2)
 ```
 
 ##### Java Android
 
-```
+```java
 citiesRef.whereGreaterThan("population", 100000).orderBy("population").limit(2);
 ```
 
 ### Dart
 
-```
+```dart
 final citiesRef = db.collection("cities");
 citiesRef
     .where("population", isGreaterThan: 100000)
@@ -452,13 +452,13 @@ citiesRef
 
 ##### Java
 
-```
+```java
 Query query = cities.whereGreaterThan("population", 2500000L).orderBy("population").limit(2);
 ```
 
 ##### Python
 
-```
+```python
 cities_ref = db.collection("cities")
 query = (
     cities_ref.where(filter=FieldFilter("population", ">", 2500000))
@@ -470,7 +470,7 @@ results = query.stream()
 
 ##### Python (Async)
 
-```
+```python
 cities_ref = db.collection("cities")
 query = (
     cities_ref.where(filter=FieldFilter("population", ">", 2500000))
@@ -482,7 +482,7 @@ results = query.stream()
 
 ##### C++
 
-```
+```c++
 cities_ref.WhereGreaterThan("population", FieldValue::Integer(100000))
     .OrderBy("population")
     .Limit(2);
@@ -490,14 +490,14 @@ cities_ref.WhereGreaterThan("population", FieldValue::Integer(100000))
 
 ##### Node.js
 
-```
+```javascript
 const biggestRes = await citiesRef.where('population', '>', 2500000)
   .orderBy('population').limit(2).get();
 ```
 
 ##### Go
 
-```
+```go
 query := cities.Where("population", ">", 2500000).OrderBy("population", firestore.Desc).Limit(2)
 ```
 
@@ -516,7 +516,7 @@ $query = $citiesRef
 
 ##### Unity
 
-```
+```c#
 Query query = citiesRef
     .WhereGreaterThan("Population", 2500000)
     .OrderBy("Population")
@@ -534,7 +534,7 @@ Query query = citiesRef
 
 ##### Ruby
 
-```
+```ruby
 query = cities_ref.where("population", ">", 2_500_000).order("population").limit(2)
 ```
 
@@ -554,7 +554,7 @@ For example, the following query would not return any documents where the `popul
 
 ##### Java
 
-```
+```java
 db.collection("cities").whereEqualTo("country", “USA”).orderBy(“population”);
 ```
 
@@ -562,7 +562,7 @@ A related effect applies to inequalities. A query with an inequality filter on a
 
 ##### Java
 
-```
+```java
 db.collection(“cities”).where(or(“country”, USA”), greaterThan(“population”, 250000));
 ```
 
@@ -570,6 +570,6 @@ The query above includes an implied order-by on the inequality and is equivalent
 
 ##### Java
 
-```
+```java
 db.collection(“cities”).where(or(“country”, USA”), greaterThan(“population”, 250000)).orderBy(“population”);
 ```

@@ -433,7 +433,7 @@ When using Firestore client SDKs, you can use specialized SDK classes to represe
 
 ##### Node.js
 
-```
+```javascript
 const { RegexValue, Decimal128Value, BsonTimestamp } = require('@google-cloud/firestore');
 
 // Setting fields with BSON data types
@@ -446,7 +446,7 @@ const res = await db.collection('foo').doc('bar').set({
 
 ##### Java
 
-```
+```java
 import com.google.cloud.firestore.BsonTimestamp;
 import com.google.cloud.firestore.Decimal128Value;
 import com.google.cloud.firestore.RegexValue;
@@ -463,7 +463,7 @@ db.collection("foo").doc("bar").set(data);
 
 ##### Java Android
 
-```
+```java
 import com.google.firebase.firestore.BsonTimestamp;
 import com.google.firebase.firestore.Decimal128Value;
 import com.google.firebase.firestore.RegexValue;
@@ -480,7 +480,7 @@ db.collection("foo").doc("bar").set(data);
 
 ##### Go
 
-```
+```go
 import (
     "context"
 

@@ -74,7 +74,7 @@ The following loads a set of test data to use in all following examples.
 
 ### Node.js
 
-```
+```javascript
 // Load set of cities.
 const cities = db.collection("cities");
 
@@ -164,7 +164,7 @@ The following query on the `reviews` collection group performs a lookup into the
 
 ### Node.js
 
-```
+```javascript
 let results = await db.pipeline()
   .collectionGroup("reviews")
   .define(field("restaurant").as("restaurant_name"))
@@ -238,7 +238,7 @@ The following query fetches all pizza places from the `restaurants` collection g
 
 ### Node.js
 
-```
+```javascript
 let results = await db.pipeline()
   .collectionGroup("restaurants")
   .where(field("type").equal("pizza"))
@@ -280,7 +280,7 @@ The following query on the `restaurants` collection group uses a correlated subq
 
 ### Node.js
 
-```
+```javascript
 let results = await db.pipeline()
   .collectionGroup("restaurants")
   .where(field("type").equal("pizza"))
@@ -317,7 +317,7 @@ This ensures that the array of reviews does not grow too large and hits the quer
 
 ### Node.js
 
-```
+```javascript
 let results = await db.pipeline()
   .collectionGroup("restaurants")
   .define(field("__name__").as("restaurant_name"))
@@ -388,7 +388,7 @@ The following query scans the `cities` collection and uses the [`subcollection(.
 
 ### Node.js
 
-```
+```javascript
 let results = await db.pipeline()
   .collection("cities")
   .addFields(subcollection("restaurants")
@@ -437,7 +437,7 @@ The following query scans the `restaurants` collection group and performs a mult
 
 ### Node.js
 
-```
+```javascript
 let results = await db.pipeline()
   .collectionGroup("restaurants")
   .define(field("owner_id"), field("__name__"))
@@ -468,7 +468,7 @@ The following query scans the `restaurants` collection group and finds all resta
 
 ### Node.js
 
-```
+```javascript
 let results = await db.pipeline()
   .collectionGroup("restaurants")
   .define(field("__name__").as("restaurant_name"))
@@ -498,7 +498,7 @@ The following query flattens the relationship between each pizza place and its r
 
 ### Node.js
 
-```
+```javascript
 let results = await db.pipeline()
   .collectionGroup("restaurants")
   .where(field("type").equal("pizza"))
@@ -545,7 +545,7 @@ The following query on the `reviews` collection performs filters using a uncorre
 
 ### Node.js
 
-```
+```javascript
 let results = await db.pipeline()
   .collection("reviews")
   // Average review rating is 4.3

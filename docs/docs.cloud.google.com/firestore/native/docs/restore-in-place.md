@@ -68,7 +68,7 @@ Once a restore operation begins, you cannot cancel the operation and must wait u
 
 3.  Wait at least 5 minutes after you delete the database for the database ID to become available again. Initiate a restore operation using the [`gcloud firestore databases restore`](https://cloud.google.com/sdk/gcloud/reference/firestore/databases/restore) command:
 
-    ```
+    ```bash
     gcloud firestore databases restore \
     --source-backup=projects/PROJECT_ID/locations/LOCATION/backups/BACKUP_ID \
     --destination-database='DATABASE_ID'

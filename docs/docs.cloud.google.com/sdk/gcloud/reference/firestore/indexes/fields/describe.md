@@ -22,17 +22,17 @@ EXAMPLES
 
 The following command describes the database-wide default index settings:
 
-```
+```bash
 gcloud firestore indexes fields describe
 ```
 
-```
+```bash
 gcloud firestore indexes fields describe --database=(default)
 ```
 
 The following command describes the index configuration of the `timestamp` field in the `Events` collection group.
 
-```
+```bash
 gcloud firestore indexes fields describe timestamp --collection-group=Events
 ```
 
@@ -90,10 +90,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore indexes fields describe
 ```
 
-```
+```bash
 gcloud beta firestore indexes fields describe
 ```

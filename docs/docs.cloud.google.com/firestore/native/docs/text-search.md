@@ -26,7 +26,7 @@ The operation searches only in the fields indexed with a text index. If multiple
 
 ### Web version 9
 
-```
+```javascript
 const result = await execute(db.pipeline().collection('restaurants')
   .search({
     query: documentMatches('waffles')
@@ -35,7 +35,7 @@ const result = await execute(db.pipeline().collection('restaurants')
 
 ##### iOS
 
-```
+```swift
 let snapshot = try await db.pipeline().collection("restaurants")
   .search(query: DocumentMatches("waffles"))
   .execute()
@@ -43,21 +43,21 @@ let snapshot = try await db.pipeline().collection("restaurants")
 
 ##### Kotlin Android
 
-```
+```kotlin
 val pipeline = db.pipeline().collection("restaurants")
     .search(SearchStage.withQuery(documentMatches("waffles")))
 ```
 
 ##### Java Android
 
-```
+```java
 Pipeline pipeline = db.pipeline().collection("restaurants")
         .search(SearchStage.withQuery(documentMatches("waffles")));
 ```
 
 ##### Node.js
 
-```
+```javascript
 await db.pipeline().collection('restaurants')
   .search({
     query: documentMatches('waffles')
@@ -67,7 +67,7 @@ await db.pipeline().collection('restaurants')
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import DocumentMatches
 
 results = (
@@ -80,7 +80,7 @@ results = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot results1 =
     firestore.pipeline().collection("restaurants")
         .search(Search.withQuery(documentMatches("waffles")))
@@ -89,7 +89,7 @@ Pipeline.Snapshot results1 =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("restaurants").
     Search(firestore.WithSearchQuery(firestore.DocumentMatches("waffles"))).
@@ -102,7 +102,7 @@ To search for an exact term, enclose the term in quotes ( `"` ):
 
 ### Web version 9
 
-```
+```javascript
 const result = await execute(db.pipeline().collection('restaurants')
   .search({
     query: documentMatches('"belgian waffles"')
@@ -111,7 +111,7 @@ const result = await execute(db.pipeline().collection('restaurants')
 
 ##### iOS
 
-```
+```swift
 let snapshot = try await db.pipeline().collection("restaurants")
   .search(query: DocumentMatches("\"belgian waffles\""))
   .execute()
@@ -119,21 +119,21 @@ let snapshot = try await db.pipeline().collection("restaurants")
 
 ##### Kotlin Android
 
-```
+```kotlin
 val pipeline = db.pipeline().collection("restaurants")
     .search(SearchStage.withQuery(documentMatches("\"belgian waffles\"")))
 ```
 
 ##### Java Android
 
-```
+```java
 Pipeline pipeline = db.pipeline().collection("restaurants")
         .search(SearchStage.withQuery(documentMatches("\"belgian waffles\"")));
 ```
 
 ##### Node.js
 
-```
+```javascript
 await db.pipeline().collection('restaurants')
   .search({
     query: documentMatches('"belgian waffles"')
@@ -143,7 +143,7 @@ await db.pipeline().collection('restaurants')
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import DocumentMatches
 
 results = (
@@ -156,7 +156,7 @@ results = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot results2 =
     firestore.pipeline().collection("restaurants")
         .search(Search.withQuery(documentMatches("\"belgian waffles\"")))
@@ -165,7 +165,7 @@ Pipeline.Snapshot results2 =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("restaurants").
     Search(firestore.WithSearchQuery(firestore.DocumentMatches("\"belgian waffles\""))).
@@ -178,7 +178,7 @@ To search for combination for terms (logical `AND` ), separate the terms with sp
 
 ### Web version 9
 
-```
+```javascript
 const result = await execute(db.pipeline().collection('restaurants')
   .search({
     query: documentMatches('waffles eggs')
@@ -187,7 +187,7 @@ const result = await execute(db.pipeline().collection('restaurants')
 
 ##### iOS
 
-```
+```swift
 let snapshot = try await db.pipeline().collection("restaurants")
   .search(query: DocumentMatches("waffles eggs"))
   .execute()
@@ -195,21 +195,21 @@ let snapshot = try await db.pipeline().collection("restaurants")
 
 ##### Kotlin Android
 
-```
+```kotlin
 val pipeline = db.pipeline().collection("restaurants")
     .search(SearchStage.withQuery(documentMatches("waffles eggs")))
 ```
 
 ##### Java Android
 
-```
+```java
 Pipeline pipeline = db.pipeline().collection("restaurants")
         .search(SearchStage.withQuery(documentMatches("waffles eggs")));
 ```
 
 ##### Node.js
 
-```
+```javascript
 await db.pipeline().collection('restaurants')
   .search({
     query: documentMatches('waffles eggs')
@@ -219,7 +219,7 @@ await db.pipeline().collection('restaurants')
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import DocumentMatches
 
 results = (
@@ -232,7 +232,7 @@ results = (
 
 ##### Java
 
-```
+```java
 firestore.collection("restaurants").add(new HashMap<String, Object>() {{
   put("name", "Morning Diner");
   put("description", "Start your day with waffles and eggs.");
@@ -245,7 +245,7 @@ Pipeline.Snapshot results3 =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("restaurants").
     Search(firestore.WithSearchQuery(firestore.DocumentMatches("waffles eggs"))).
@@ -258,7 +258,7 @@ To exclude a term, prefix the term with a hyphen ( `-` ):
 
 ### Web version 9
 
-```
+```javascript
 const result = await execute(db.pipeline().collection('restaurants')
   .search({
     query: documentMatches('coffee -waffles')
@@ -267,7 +267,7 @@ const result = await execute(db.pipeline().collection('restaurants')
 
 ##### iOS
 
-```
+```swift
 let snapshot = try await db.pipeline().collection("restaurants")
   .search(query: DocumentMatches("coffee -waffles"))
   .execute()
@@ -275,21 +275,21 @@ let snapshot = try await db.pipeline().collection("restaurants")
 
 ##### Kotlin Android
 
-```
+```kotlin
 val pipeline = db.pipeline().collection("restaurants")
     .search(SearchStage.withQuery(documentMatches("waffles eggs")))
 ```
 
 ##### Java Android
 
-```
+```java
 Pipeline pipeline = db.pipeline().collection("restaurants")
         .search(SearchStage.withQuery(documentMatches("coffee -waffles")));
 ```
 
 ##### Node.js
 
-```
+```javascript
 await db.pipeline().collection('restaurants')
   .search({
     query: documentMatches('-waffles')
@@ -299,7 +299,7 @@ await db.pipeline().collection('restaurants')
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import DocumentMatches
 
 results = (
@@ -312,7 +312,7 @@ results = (
 
 ##### Java
 
-```
+```java
 firestore.collection("restaurants").add(new HashMap<String, Object>() {{
   put("name", "City Coffee");
   put("description", "Premium coffee and pastries.");
@@ -325,7 +325,7 @@ Pipeline.Snapshot results4 =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("restaurants").
     Search(firestore.WithSearchQuery(firestore.DocumentMatches("-waffles"))).
@@ -342,7 +342,7 @@ To sort results by search score:
 
 ### Web version 9
 
-```
+```javascript
 const result = await execute(db.pipeline().collection('restaurants')
   .search({
     query: documentMatches('waffles'),
@@ -363,7 +363,7 @@ let snapshot = try await db.pipeline().collection("restaurants")
 
 ##### Kotlin Android
 
-```
+```kotlin
 val pipeline = db.pipeline().collection("restaurants")
     .search(SearchStage
               .withQuery(documentMatches("waffles"))
@@ -373,7 +373,7 @@ val pipeline = db.pipeline().collection("restaurants")
 
 ##### Node.js
 
-```
+```javascript
 await db.pipeline().collection('restaurants')
   .search({
     query: documentMatches('waffles'),
@@ -390,7 +390,7 @@ The following example adds the score field to the documents returned by the sear
 
 ### Web version 9
 
-```
+```javascript
 const result = await execute(db.pipeline().collection('restaurants')
   .search({
     query: 'menu:waffles',
@@ -402,7 +402,7 @@ const result = await execute(db.pipeline().collection('restaurants')
 
 ##### iOS
 
-```
+```swift
 let snapshot = try await db.pipeline().collection("restaurants")
   .search(
     query: DocumentMatches("waffles"),
@@ -415,14 +415,14 @@ let snapshot = try await db.pipeline().collection("restaurants")
 
 ##### Kotlin Android
 
-```
+```kotlin
 val pipeline = db.pipeline().collection("restaurants")
     .search(SearchStage.withQuery(documentMatches("waffles eggs")))
 ```
 
 ##### Java Android
 
-```
+```java
 Pipeline pipeline = db.pipeline().collection("restaurants")
         .search(
                 SearchStage.withQuery(documentMatches("menu:waffles"))
@@ -431,7 +431,7 @@ Pipeline pipeline = db.pipeline().collection("restaurants")
 
 ##### Node.js
 
-```
+```javascript
 await db.pipeline().collection('restaurants')
   .search({
     query: 'menu:waffles',
@@ -443,7 +443,7 @@ await db.pipeline().collection('restaurants')
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import DocumentMatches, Score
 from google.cloud.firestore_v1.pipeline_stages import SearchOptions
 
@@ -462,7 +462,7 @@ results = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot results5 =
     firestore.pipeline().collection("restaurants")
         .search(Search.withQuery(field("menu").regexMatch("waffles"))
@@ -472,7 +472,7 @@ Pipeline.Snapshot results5 =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     Collection("restaurants").
     Search(

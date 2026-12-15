@@ -22,25 +22,25 @@ EXAMPLES
 
 To export all kinds in the `exampleNs` namespace in the `exampleProject` project to the `exampleBucket` , run:
 
-```
+```bash
 gcloud datastore export gs://exampleBucket --namespaces='exampleNs' --project='exampleProject'
 ```
 
 To export the `exampleKind` and `otherKind` kinds in the `exampleNs` namespace in the `exampleProject` project to the `exampleBucket` , run:
 
-```
+```bash
 gcloud datastore export gs://exampleBucket --kinds='exampleKind,otherKind' --namespaces='exampleNs' --project='exampleProject'
 ```
 
 To export all namespaces and kinds in the currently set project to the `exampleBucket` without waiting for the operation to complete, run:
 
-```
+```bash
 gcloud datastore export gs://exampleBucket --async
 ```
 
 To export the `exampleKind` in all namespaces in the currently set project to the `exampleBucket` , and output the result in JSON, run:
 
-```
+```bash
 gcloud datastore export gs://exampleBucket --kinds='exampleKind' --format=json
 ```
 
@@ -49,7 +49,7 @@ POSITIONAL ARGUMENTS
 `OUTPUT_URL_PREFIX`  
 Location for the export metadata and data files. Must be a valid Google Cloud Storage bucket with an optional path prefix. For example:
 
-```
+```bash
 gcloud datastore export gs://mybucket/my/path
 ```
 
@@ -63,21 +63,21 @@ Return immediately, without waiting for the operation in progress to complete.
 `--kinds` =\[ `KIND` ,…\]  
 A list specifying what kinds will be included in the operation. When omitted, all Kinds are included. For example, to operate on only the 'Customer' and 'Order' Kinds:
 
-```
+```bash
 gcloud datastore export --kinds='Customer','Order'
 ```
 
 `--namespaces` =\[ `NAMESPACE` ,…\]  
 A list specifying what namespaces will be included in the operation. When omitted, all namespaces are included in the operation, including the default namespace. To specify that `only` the default namespace should be operated on, use the special symbol '(default)'. For example, to operate on entities from both the 'customers' and default namespaces:
 
-```
+```bash
 gcloud datastore export --namespaces='(default)','customers'
 ```
 
 `--operation-labels` =\[ `OPERATION_LABEL` ,…\]  
 A string:string map of custom labels to associate with this operation. For example:
 
-```
+```bash
 gcloud datastore export --operation-labels=comment='customer orders','sales rep'=pending
 ```
 
@@ -91,10 +91,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha datastore export
 ```
 
-```
+```bash
 gcloud beta datastore export
 ```

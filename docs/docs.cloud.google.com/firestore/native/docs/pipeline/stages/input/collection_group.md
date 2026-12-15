@@ -16,7 +16,7 @@ Returns all documents from any collection with the specified collection ID, rega
 
 ### Web
 
-```
+```javascript
 const results = await execute(db.pipeline()
   .collectionGroup("games")
   .sort(field("name").ascending())
@@ -25,7 +25,7 @@ const results = await execute(db.pipeline()
 
 ##### Swift
 
-```
+```swift
 let results = try await db.pipeline()
   .collectionGroup("games")
   .sort([Field("name").ascending()])
@@ -34,7 +34,7 @@ let results = try await db.pipeline()
 
 ##### Kotlin Android
 
-```
+```kotlin
 val results = db.pipeline()
     .collectionGroup("games")
     .sort(field("name").ascending())
@@ -43,7 +43,7 @@ val results = db.pipeline()
 
 ##### Java Android
 
-```
+```java
 Task<Pipeline.Snapshot> results = db.pipeline()
     .collectionGroup("games")
     .sort(field("name").ascending())
@@ -52,7 +52,7 @@ Task<Pipeline.Snapshot> results = db.pipeline()
 
 ##### Python
 
-```
+```python
 from google.cloud.firestore_v1.pipeline_expressions import Field
 
 results = (
@@ -65,7 +65,7 @@ results = (
 
 ##### Java
 
-```
+```java
 Pipeline.Snapshot results =
     firestore
         .pipeline()
@@ -77,7 +77,7 @@ Pipeline.Snapshot results =
 
 ##### Go
 
-```
+```go
 snapshot := client.Pipeline().
     CollectionGroup("games").
     Sort(firestore.Orders(firestore.Ascending(firestore.FieldOf("name")))).
@@ -94,7 +94,7 @@ For example, for the following documents:
 
 ### Node.js
 
-```
+```javascript
 await db.collection("cities/SF/departments").doc("building").set({name: "SF Building Deparment", employees: 750});
 await db.collection("cities/NY/departments").doc("building").set({name: "NY Building Deparment", employees: 1000});
 await db.collection("cities/CHI/departments").doc("building").set({name: "CHI Building Deparment", employees: 900});
@@ -105,7 +105,7 @@ The `collection_group(...)` stage can be used to return documents from every dep
 
 ### Node.js
 
-```
+```javascript
 const results = await db.pipeline()
   .collectionGroup("departments")
   .sort(field("employees").ascending())
@@ -114,7 +114,7 @@ const results = await db.pipeline()
 
 This query produces the following documents:
 
-```
+```javascript
   { name: "SF Building Deparment", employees: 750 }
   { name: "CHI Building Deparment", employees: 900 }
   { name: "NY Building Deparment", employees: 1000 }

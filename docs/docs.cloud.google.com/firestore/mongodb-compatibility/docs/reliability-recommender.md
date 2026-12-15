@@ -56,7 +56,7 @@ You can view your recommendations by doing following:
 
 To list reliability recommendations by using `gcloud` , run the [`gcloud recommender recommendations list`](https://docs.cloud.google.com/sdk/gcloud/reference/recommender/recommendations/list) command as follows:
 
-```
+```bash
   gcloud recommender recommendations list \
   --project=PROJECT_ID \
   --location=LOCATION \
@@ -73,7 +73,7 @@ Replace the following:
 
 To list your reliability recommendations by using the [Recommendations API](https://docs.cloud.google.com/recommender/docs/using-api) , call the [`recommendations.list`](https://docs.cloud.google.com/recommender/docs/reference/rest/v1beta1/projects.locations.recommenders.recommendations/list) method as follows:
 
-```
+```bash
   curl -H "Authorization: Bearer $(gcloud auth print-access-token)"  \
   -H "x-goog-user-project: PROJECT_ID" \
   "https://recommender.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/recommenders/google.firestore.database.RECOMMENDER/recommendations"
@@ -99,7 +99,7 @@ To view insights and detailed recommendations by using the Google Cloud console,
 
 To view insights by using `gcloud` , run the [`gcloud recommender insights list`](https://docs.cloud.google.com/sdk/gcloud/reference/recommender/insights/list) command as follows:
 
-```
+```bash
   gcloud recommender insights list \
   --project=PROJECT_ID \
   --location=LOCATION \
@@ -116,7 +116,7 @@ Replace the following:
 
 To list your insights by using the Recommender API, run the following command:
 
-```
+```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)"  \
 "https://recommender.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/insightTypes/google.firestore.database.INSIGHT_TYPE/insights"
 ```

@@ -18,7 +18,7 @@ EXAMPLES
 
 To retrieve information about the `cf9f748a-7980-4703-b1a1-d1ffff591db0` backup in us-east1.
 
-```
+```bash
 gcloud firestore backups describe --location=us-east1 --backup=cf9f748a-7980-4703-b1a1-d1ffff591db0
 ```
 
@@ -29,7 +29,7 @@ The backup to operate on.
 
 For example, to operate on backup `cf9f748a-7980-4703-b1a1-d1ffff591db0` :
 
-```
+```bash
 gcloud firestore backups describe --backup='cf9f748a-7980-4703-b1a1-d1ffff591db0'
 ```
 
@@ -38,7 +38,7 @@ The location to operate on. Available locations are listed at <https://cloud.goo
 
 For example, to operate on location `us-east1` :
 
-```
+```bash
 gcloud firestore backups describe --location='us-east1'
 ```
 
@@ -52,10 +52,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore backups describe
 ```
 
-```
+```bash
 gcloud beta firestore backups describe
 ```

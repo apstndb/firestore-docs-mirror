@@ -36,7 +36,7 @@ The source code for the samples is available in the [*googleapis/java-firestore*
 
 The following example creates documents in the `cities-beam-sample` collection:
 
-```
+```java
 public class ExampleFirestoreBeamWrite {
   private static final FirestoreOptions FIRESTORE_OPTIONS = FirestoreOptions.getDefaultInstance();
 
@@ -114,7 +114,7 @@ MAX_NUM_WORKERS=max-number-workers
 
 The following example pipeline reads documents from the `cities-beam-sample` collection, applies a filter for documents where field `country` is set to `USA` , and returns the names of the matching documents.
 
-```
+```java
 public class ExampleFirestoreBeamRead {
 
   public static void main(String[] args) {

@@ -18,7 +18,7 @@ When using Java clients, enabling verbose gRPC and gax-java logging is crucial f
 
 To enable detailed logging, modify `logging.properties` file as follows:
 
-```
+```properties
 ## This tracks the lifecycle events of each grpc channel 
 io.grpc.ChannelLogger.level=FINEST
 ## Tracks channel pool events(resizing, shrinking) from GAX level
@@ -27,7 +27,7 @@ com.google.api.gax.grpc.ChannelPool.level=FINEST
 
 Additionally, update the output logging level in `logging.properties` to capture these logs:
 
-```
+```properties
 # This could be changed to a file or other log output
 handlers=java.util.logging.ConsoleHandler
 java.util.logging.ConsoleHandler.level=FINEST
@@ -48,7 +48,7 @@ Add this argument when starting the Java application:
 
 This method is useful for integration tests or applications where logging configuration is managed within the code. Ensure this code runs early in the application's lifecycle.
 
-```
+```java
 LogManager logManager = LogManager.getLogManager();
   try (final InputStream is = Main.class.getResourceAsStream("/logging.properties")) {
 logManager.readConfiguration(is);

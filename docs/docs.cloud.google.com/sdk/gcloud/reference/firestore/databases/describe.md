@@ -22,13 +22,13 @@ EXAMPLES
 
 To describe a Firestore database with a databaseId `testdb` .
 
-```
+```bash
 gcloud firestore databases describe --database=testdb
 ```
 
 If databaseId is not specified, the command will describe information about the `(default)` database.
 
-```
+```bash
 gcloud firestore databases describe
 ```
 
@@ -39,7 +39,7 @@ The database to operate on. The default value is `(default)` .
 
 For example, to operate on database `foo` :
 
-```
+```bash
 gcloud firestore databases describe --database='foo'
 ```
 
@@ -53,10 +53,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore databases describe
 ```
 
-```
+```bash
 gcloud beta firestore databases describe
 ```

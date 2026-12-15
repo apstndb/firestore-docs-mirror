@@ -18,7 +18,7 @@ DESCRIPTION
 
 Filters are case-sensitive and have the following syntax:
 
-```
+```bash
 field = value [AND [field = value]] …
 ```
 
@@ -30,25 +30,25 @@ EXAMPLES
 
 To see the list of all operations, run:
 
-```
+```bash
 gcloud datastore operations list
 ```
 
 To see the list of all export operations, run:
 
-```
+```bash
 gcloud datastore operations list --filter='type:export_entities'
 ```
 
 To see the list of all export operations for kind 'MyKind', run:
 
-```
+```bash
 gcloud datastore operations list --filter='type:export_entities AND kind:MyKind'
 ```
 
 To see the list of all operations with particular labels, run:
 
-```
+```bash
 gcloud datastore operations list --filter='labels.run = daily'
 ```
 
@@ -79,10 +79,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha datastore operations list
 ```
 
-```
+```bash
 gcloud beta datastore operations list
 ```

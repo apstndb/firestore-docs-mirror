@@ -80,7 +80,7 @@ Consider the index `users (tags[*], status ASC)` :
 
 ##### Web
 
-```
+```javascript
 // Query for users where 'tags' contains 'news' and 'status' is 'active'
 const query = db.collection("users")
   .where("tags", "array-contains", "news")
@@ -124,7 +124,7 @@ For example, with a unique index on a field named `tags` :
 
 The following document, `doc1` , is valid to insert:
 
-```
+```json
 {
   "tags": [ "news", "tech", "news", "music" ]
 }
@@ -134,7 +134,7 @@ The index permits duplicate values ( `"news"` ) within the same array of a singl
 
 If you attempt to insert a second document, `doc2` , with a duplicate element, the operation fails:
 
-```
+```json
 {
   "tags": [ "sports", "music" ]
 }

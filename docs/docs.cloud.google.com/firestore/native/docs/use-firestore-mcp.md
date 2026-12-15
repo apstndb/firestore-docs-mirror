@@ -104,7 +104,7 @@ You can use the Agent Development Kit (ADK) for Python to interact with the Fire
 
 The following example demonstrates how to configure an agent with the Firestore MCP server and run a prompt.
 
-```
+```python
 import os
 import google.auth
 from google.auth.transport.requests import Request
@@ -254,7 +254,7 @@ Before you begin, follow these steps using the Google Cloud CLI with the Model A
 
 2.  Run the following command to set the API endpoint for the Model Armor service.
 
-    ```
+    ```bash
     gcloud config set api_endpoint_overrides/modelarmor "https://modelarmor.LOCATION.rep.googleapis.com/"
     ```
 
@@ -272,7 +272,7 @@ Set up a Model Armor floor setting with MCP sanitization enabled. For more infor
 
 See the following example command:
 
-```
+```bash
 gcloud model-armor floorsettings update \
 --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
 --enable-floor-setting-enforcement=TRUE \
@@ -295,7 +295,7 @@ Note the following settings:
 
 To stop Model Armor from automatically scanning traffic to and from Google MCP servers based on the project's floor settings, run the following command:
 
-```
+```bash
 gcloud model-armor floorsettings update \
   --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
   --remove-integrated-services=GOOGLE_MCP_SERVER

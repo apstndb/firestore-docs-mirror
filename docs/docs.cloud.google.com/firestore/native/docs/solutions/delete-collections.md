@@ -38,7 +38,7 @@ The Firebase CLI uses the Firestore REST API to find all documents under the spe
 
 ### Node.js
 
-```
+```javascript
 /**
  * Initiate a recursive delete of documents at a given path.
  * 
@@ -92,7 +92,7 @@ To call the function, get a reference to the function from the Firebase SDK and 
 
 ##### Web
 
-```
+```javascript
 /**
  * Call the 'recursiveDelete' callable function with a path to initiate
  * a server-side delete.
@@ -114,7 +114,7 @@ function deleteAtPath(path) {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```swift
 // Snippet not yet written
 ```
 
@@ -122,13 +122,13 @@ function deleteAtPath(path) {
 
 **Note:** This product is not available on watchOS and App Clip targets.
 
-```
+```objective-c
 // Snippet not yet written
 ```
 
 ##### Kotlin Android
 
-```
+```kotlin
 /**
  * Call the 'recursiveDelete' callable function with a path to initiate
  * a server-side delete.
@@ -149,7 +149,7 @@ fun deleteAtPath(path: String) {
 
 ##### Java Android
 
-```
+```java
 /**
  * Call the 'recursiveDelete' callable function with a path to initiate
  * a server-side delete.

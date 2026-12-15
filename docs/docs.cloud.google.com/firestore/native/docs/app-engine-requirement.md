@@ -24,7 +24,7 @@ If you disable your App Engine app, you also disable access to the Firestore dat
 
 You can check the App Engine unlink state using the REST API:
 
-```
+```bash
 curl  --header "Authorization: Bearer $(gcloud auth print-access-token)" \
 --header "Content-type: application/json" \
 "https://firestore.googleapis.com/v1/projects/PROJECT_ID/databases/(default)"
@@ -38,7 +38,7 @@ If you disable a linked App Engine app, you also disable read and write access t
 
 You can also unlink your database using the REST API:
 
-```
+```bash
 curl -X PATCH \
 --header "Authorization: Bearer $(gcloud auth print-access-token)" \
 --header "Content-type: application/json" \
@@ -83,13 +83,13 @@ First, ensure that the [Firestore API](https://docs.cloud.google.com/firestore/n
 
 Next, import the existing Firestore database into your Terraform state:
 
-```
+```bash
 terraform import google_firestore_database.database "(default)"
 ```
 
 Next, run:
 
-```
+```bash
 terraform plan
 ```
 
@@ -105,7 +105,7 @@ then inspect your Terraform configuration file to see if there were any mistakes
 
 Once you are satisfied with the Terraform plan output, run:
 
-```
+```bash
 terraform apply
 ```
 
@@ -115,7 +115,7 @@ If you have an existing `google_app_engine_application` resource in your Terrafo
 
 Afterwards, once again run:
 
-```
+```bash
 terraform plan
 ```
 
@@ -130,7 +130,7 @@ Terraform will perform the following actions:
 
 Once you are satisfied with the plan output, run
 
-```
+```bash
 terraform apply
 ```
 

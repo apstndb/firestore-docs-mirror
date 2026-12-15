@@ -73,11 +73,11 @@ The following tables show the limits that apply to Firestore with MongoDB compat
 <tr class="even">
 <td>Constraints on document IDs ( <code>_id</code> )</td>
 <td><ul>
-<li>Must be an ObjectId, String, 64-bit integer, 32-bit integer, Double, Binary, or Object. Other BSON types are not supported.</li>
+<li>Must be an ObjectId, String, 64-bit integer, 32-bit integer, Double, Binary, Boolean, or Object. Other BSON types are not supported.</li>
 <li>Must be no larger than 1,500 bytes</li>
 <li><p>For Object-typed IDs:</p>
 <ul>
-<li>Each value within an Object-typed ID must also be of a supported ID type (ObjectId, String, 64-bit integer, 32-bit integer, Double, Binary, or Object) or an Array of values, each of which is of a supported ID type.</li>
+<li>Each value within an Object-typed ID must also be of a supported ID type (ObjectId, String, 64-bit integer, 32-bit integer, Double, Binary, Boolean, or Object) or an Array of values, each of which is of a supported ID type.</li>
 </ul></li>
 <li><p>For String-typed IDs:</p>
 <ul>

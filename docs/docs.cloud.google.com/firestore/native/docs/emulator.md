@@ -90,7 +90,7 @@ firestore.setFirestoreSettings(settings);
 
 ##### Swift
 
-```
+```swift
 let settings = Firestore.firestore().settings
 settings.host = "127.0.0.1:8080"
 settings.cacheSettings = MemoryCacheSettings()
@@ -100,7 +100,7 @@ Firestore.firestore().settings = settings
 
 ### Web version 9
 
-```
+```javascript
 import { getFirestore, connectFirestoreEmulator } from "firebase/firestore";
 
 // firebaseApps previously initialized using initializeApp()
@@ -112,7 +112,7 @@ connectFirestoreEmulator(db, '127.0.0.1', 8080);
 
 > [Learn more](https://firebase.google.com/docs/web/learn-more#modular-version) about the tree-shakeable modular Web API and its advantages over the namespaced API.
 
-```
+```javascript
 // Firebase previously initialized using firebase.initializeApp().
 var db = firebase.firestore();
 if (location.hostname === "localhost") {

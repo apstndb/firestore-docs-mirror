@@ -59,7 +59,7 @@ The following example forces the planner to use index with ID `CICAgOi36pgK` :
 
 ##### Node.js
 
-```
+```javascript
 // Force Planner to use Index ID CICAgOi36pgK
 await db.pipeline()
   .collectionGroup({ collectionId: "customers", forceIndex: "CICAgOi36pgK" })
@@ -69,7 +69,7 @@ await db.pipeline()
 
 ##### Java
 
-```
+```java
 // Force Planner to use Index ID CICAgOi36pgK
 Pipeline.Snapshot results1 =
     firestore.pipeline()
@@ -81,7 +81,7 @@ Pipeline.Snapshot results1 =
 
 ##### Go
 
-```
+```go
 // Force Planner to use Index ID CICAgOi36pgK
 snapshot1 := client.Pipeline().
     CollectionGroup("customers", firestore.WithForceIndex("CICAgOi36pgK")).
@@ -103,7 +103,7 @@ A table scan reads documents in the collection or collection group without using
 
 The following example forces a table scan:
 
-```
+```javascript
 // Force Planner to only do a Full-Table Scan
 db.pipeline()
   .collectionGroup({ collectionId: "customers", forceIndex: "primary" })

@@ -22,7 +22,7 @@ EXAMPLES
 
 To remove unused indexes based on your local configuration, run:
 
-```
+```bash
 gcloud datastore indexes cleanup ~/myapp/index.yaml
 ```
 
@@ -38,7 +38,7 @@ The database to operate on. If not specified, the CLI refers the `(default)` dat
 
 For example, to operate on database `testdb` :
 
-```
+```bash
 gcloud datastore indexes cleanup --database='testdb'
 ```
 
@@ -52,10 +52,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha datastore indexes cleanup
 ```
 
-```
+```bash
 gcloud beta datastore indexes cleanup
 ```

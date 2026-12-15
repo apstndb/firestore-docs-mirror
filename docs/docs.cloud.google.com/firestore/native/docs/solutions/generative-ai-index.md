@@ -24,7 +24,7 @@ The first step in utilizing vector search is to generate vector embeddings. Embe
 
 Once the embeddings are generated you can store them in Firestore using one of the supported SDKs. Here is what that operation looks like in the NodeJS SDK:
 
-```
+```javascript
 const db = new Firestore();
 let collectionRef = db.collection("beans");
 await collectionRef.add({

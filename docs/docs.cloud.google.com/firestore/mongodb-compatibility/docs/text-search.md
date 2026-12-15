@@ -26,7 +26,7 @@ Text searches use the `$text` operator inside a filter. Specify the queried stri
 
 Run the following command to perform a general text search:
 
-```
+```bash
   # Find search
   db.cities.find({ $text: { $search: "french bread" } })
 
@@ -38,7 +38,7 @@ Run the following command to perform a general text search:
 
 If your index is partitioned, then you can filter based on the partition by including the partition in an "and" equality filter within your search. For example, if you had a `city` partition, you could filter a text search as follows:
 
-```
+```bash
 db.myCollection.find( { $and: [
   { $text: { $search: "french bread" } },
   { "city": "Paris" }
@@ -47,7 +47,7 @@ db.myCollection.find( { $and: [
 
 You can also filter an aggregation based on a partition. For example:
 
-```
+```bash
 db.myCollection.aggregate([
  { $match: { $text: { $search: "french bread" } } },
  { "city": "Paris" }
@@ -60,7 +60,7 @@ The value of your partition must be a string. Your partition filter must be join
 
 You can set the text search language using the `$language` argument. For example:
 
-```
+```bash
   db.cities.find({ $text: { $search: "french bread", $language: "en"} })
 ```
 
@@ -70,7 +70,7 @@ If you don't set a language, then the search uses the language of the text index
 
 To search for an exact term, configure the term as a sequence of words enclosed by double quotes. For example:
 
-```
+```bash
   # Find search
   db.cities.find({ $text: { $search: "\"best french bread\"" } })
 
@@ -84,7 +84,7 @@ To search for an exact term, configure the term as a sequence of words enclosed 
 
 To make your text search more precise, specify a chain of terms. For example, the following search returns documents that match the combination **best AND french AND ("bread" OR "is")** :
 
-```
+```bash
   # Find search
   db.cities.find({ $text: { $search: "\"best\" \"french\" bread is" } })
 
@@ -98,7 +98,7 @@ To make your text search more precise, specify a chain of terms. For example, th
 
 To exclude a term from a text search, prefix the term with a hyphen (-):
 
-```
+```bash
   # Find search
   db.cities.find({ $text: { $search: "best bread -french"} })
 
@@ -112,7 +112,7 @@ To exclude a term from a text search, prefix the term with a hyphen (-):
 
 Use the `{$meta: "textScore"}` expression to calculate the relevance score of the documents matched by the text search. To sort the results in descending score order, use `$meta` in a sort expression. Consider the following examples, where ` SCORE_FIELD ` is the name of the field used to store the score value:
 
-```
+```bash
   # Find search
   db.cities
     .find({ $text: { $search: "best french bread" } })
@@ -127,7 +127,7 @@ Use the `{$meta: "textScore"}` expression to calculate the relevance score of th
 
 You can also use text score in projection expressions. For example:
 
-```
+```bash
   # Find search
   db.cities
     .find({ $text: { $search: "best french bread" } })

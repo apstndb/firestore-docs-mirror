@@ -18,61 +18,61 @@ EXAMPLES
 
 To create a Firestore Enterprise database named foo in nam5 for use with MongoDB Compatible API with Data Access Mode enabled.
 
-```
+```bash
 gcloud firestore databases create --database=foo --edition=enterprise --location=nam5 --enable-mongodb-compatible-data-access
 ```
 
 To create a Firestore Enterprise database named foo in nam5 for use with Firestore API Data Access Mode enabled and Realtime Updates disabled.
 
-```
+```bash
 gcloud firestore databases create --database=foo --edition=enterprise --location=nam5 --enable-firestore-data-access
 ```
 
 To create a Firestore Enterprise database named foo in nam5 for use with Firestore API Data Access Mode enabled and Realtime Updates enabled.
 
-```
+```bash
 gcloud firestore databases create --database=foo --edition=enterprise --location=nam5 --enable-firestore-data-access --enable-realtime-updates
 ```
 
 To create a Firestore Native database in `nam5` .
 
-```
+```bash
 gcloud firestore databases create --location=nam5
 ```
 
 To create a Firestore Native database in `us-central1` with tags.
 
-```
+```bash
 gcloud firestore databases create --location=us-central1 --tags=key1=value1,key2=value2
 ```
 
 To create a Datastore Mode database in `us-east1` .
 
-```
+```bash
 gcloud firestore databases create --location=us-east1 --type=datastore-mode
 ```
 
 To create a Datastore Mode database in `us-east1` with a databaseId `foo` .
 
-```
+```bash
 gcloud firestore databases create --database=foo --location=us-east1 --type=datastore-mode
 ```
 
 To create a Firestore Native database in `nam5` with delete protection enabled.
 
-```
+```bash
 gcloud firestore databases create --location=nam5 --delete-protection
 ```
 
 To create a Firestore Native database in `nam5` with Point In Time Recovery (PITR) enabled.
 
-```
+```bash
 gcloud firestore databases create --location=nam5 --enable-pitr
 ```
 
 To create a Firestore Native database in `nam5` encrypted by a Customer-managed encryption key (CMEK).
 
-```
+```bash
 gcloud firestore databases create --location=nam5 --kms-key-name=projects/PROJECT_ID/locations/us/keyRings/KEY_RING_ID/cryptoKeys/CRYPTO_KEY_ID
 ```
 
@@ -83,7 +83,7 @@ The location to operate on. Available locations are listed at <https://cloud.goo
 
 For example, to operate on location `us-east1` :
 
-```
+```bash
 gcloud firestore databases create --location='us-east1'
 ```
 
@@ -160,10 +160,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha firestore databases create
 ```
 
-```
+```bash
 gcloud beta firestore databases create
 ```

@@ -18,7 +18,7 @@ To enable the gRPC transport behavior, add `setTransportOptions` to your client 
 
 ##### Java
 
-```
+```java
 DatastoreOptions datastoreOptions =
        DatastoreOptions.newBuilder()
                .setProjectId("my-project")
@@ -35,7 +35,7 @@ You can deactivate the gRPC transport behavior by reverting to the HTTP transpor
 
 ##### Java
 
-```
+```java
 // Use this code to deactivate the gRPC transport behavior
 // by reverting to the HTTP transport behavior.
 DatastoreOptions datastoreOptions = DatastoreOptions.newBuilder()
@@ -62,7 +62,7 @@ To verify which type of `TransportOptions` the client uses, examine the transpor
 
 ##### Java
 
-```
+```java
 // Compares datastore transport options type
 
 boolean isGRPC = datastore.getOptions().getTransportOptions() instanceof GrpcTransportOptions;
@@ -113,7 +113,7 @@ The following code sample demonstrates how to configure the connection pool in t
 
 ##### Java
 
-```
+```java
 InstantiatingGrpcChannelProvider channelProvider =
         DatastoreSettings.defaultGrpcTransportProviderBuilder()
                 .setChannelPoolSettings(
