@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Query interfaces overview
 
-This page explains the different interfaces available for accessing data in a Firestore in Native mode database.
+Query interfaces in Firestore in Native mode provide distinct methods to retrieve, filter, and transform document data across collections.
 
 ## Operation interfaces
 

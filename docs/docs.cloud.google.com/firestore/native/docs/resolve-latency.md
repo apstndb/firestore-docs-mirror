@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Resolve latency issues
 
-This page shows you how to resolve latency issues with Firestore.
+Firestore latency can increase due to factors such as transaction contention, unindexed queries, or rapid traffic spikes. You can resolve performance issues by identifying whether latency affects read, write, or realtime listener operations.
 
 ## Latency
 

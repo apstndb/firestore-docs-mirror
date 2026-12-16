@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Understand error codes
 
-This page lists error codes that you might encounter and provides suggestions for how to fix each of them.
+You can review error codes that you might encounter in Firestore and find guidance for resolving each of them.
 
 ### DEADLINE_EXCEEDED
 

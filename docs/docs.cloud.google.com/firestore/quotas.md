@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Quotas and limits
 
-This page identifies the request quotas and limits for Firestore.
+Firestore offers Free Tier quotas and enforces operational limits across database resources, operations, and storage. This document lists the specific thresholds and constraints that apply to your databases, including Free Tier usage, databases per project, and document and index limits.
 
 ## Free Tier usage
 

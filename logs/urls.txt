@@ -601,10 +601,10 @@ https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/locations	202
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-configure-env-vars	2026-12-10T20:37:13Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-configure-resources	2026-10-02T06:02:44Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-create-connection-profiles	2026-12-10T20:37:13Z
-https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-data	2026-10-02T06:02:44Z
-https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-import-from-source	2026-12-10T20:37:13Z
+https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-data	2026-12-15T20:13:34Z
+https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-import-from-source	2026-12-15T20:13:34Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-traffic	2026-12-10T20:37:13Z
-https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-troubleshooting	2026-12-10T20:37:13Z
+https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-troubleshooting	2026-12-15T20:13:34Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-write-to-destination	2026-12-10T20:37:13Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/optimize-query-performance	2026-10-02T06:02:44Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/overview	2026-10-02T06:02:44Z
@@ -746,7 +746,7 @@ https://docs.cloud.google.com/firestore/native/docs/query-data/multiple-range-op
 https://docs.cloud.google.com/firestore/native/docs/query-data/order-limit-data	2026-12-14T23:28:22Z
 https://docs.cloud.google.com/firestore/native/docs/query-data/queries	2026-12-13T19:36:48Z
 https://docs.cloud.google.com/firestore/native/docs/query-data/query-cursors	2026-12-14T23:28:30Z
-https://docs.cloud.google.com/firestore/native/docs/query-data/understanding-core-pipelines	2026-10-02T06:02:45Z
+https://docs.cloud.google.com/firestore/native/docs/query-data/understanding-core-pipelines	2026-12-15T20:13:34Z
 https://docs.cloud.google.com/firestore/native/docs/query-explain	2026-12-14T23:28:36Z
 https://docs.cloud.google.com/firestore/native/docs/query-explain-report-reference	2026-10-02T06:02:45Z
 https://docs.cloud.google.com/firestore/native/docs/query-insights	2026-11-23T20:40:57Z
@@ -754,10 +754,10 @@ https://docs.cloud.google.com/firestore/native/docs/real-time_queries_at_scale	2
 https://docs.cloud.google.com/firestore/native/docs/reference/libraries	2026-12-01T17:35:22Z
 https://docs.cloud.google.com/firestore/native/docs/regional-endpoints	2026-12-14T23:28:36Z
 https://docs.cloud.google.com/firestore/native/docs/reliability-recommender	2026-10-02T06:02:45Z
-https://docs.cloud.google.com/firestore/native/docs/resolve-latency	2026-11-16T22:33:03Z
+https://docs.cloud.google.com/firestore/native/docs/resolve-latency	2026-12-15T20:13:34Z
 https://docs.cloud.google.com/firestore/native/docs/resources	2026-10-02T06:02:45Z
 https://docs.cloud.google.com/firestore/native/docs/restore-in-place	2026-12-14T23:28:42Z
-https://docs.cloud.google.com/firestore/native/docs/secure-agent-interactions-mcp	2026-11-17T21:21:51Z
+https://docs.cloud.google.com/firestore/native/docs/secure-agent-interactions-mcp	2026-12-15T21:42:22Z
 https://docs.cloud.google.com/firestore/native/docs/securing-with-vpc-sc	2026-10-02T06:02:45Z
 https://docs.cloud.google.com/firestore/native/docs/security/get-started	2026-12-01T17:35:22Z
 https://docs.cloud.google.com/firestore/native/docs/security/iam	2026-12-14T23:28:36Z
@@ -788,7 +788,7 @@ https://docs.cloud.google.com/firestore/native/docs/trace-span-references	2026-1
 https://docs.cloud.google.com/firestore/native/docs/transaction-data-contention	2026-12-14T23:28:30Z
 https://docs.cloud.google.com/firestore/native/docs/ttl	2026-11-10T22:26:45Z
 https://docs.cloud.google.com/firestore/native/docs/tutorials	2026-10-02T06:02:45Z
-https://docs.cloud.google.com/firestore/native/docs/understand-error-codes	2026-11-16T22:33:03Z
+https://docs.cloud.google.com/firestore/native/docs/understand-error-codes	2026-12-15T20:13:34Z
 https://docs.cloud.google.com/firestore/native/docs/understand-performance-monitoring	2026-12-01T17:35:22Z
 https://docs.cloud.google.com/firestore/native/docs/understand-reads-writes-scale	2026-12-01T17:35:22Z
 https://docs.cloud.google.com/firestore/native/docs/understand-reads-writes-scale-enterprise	2026-10-02T06:02:45Z
@@ -800,7 +800,7 @@ https://docs.cloud.google.com/firestore/native/docs/use-pitr	2026-12-14T23:28:30
 https://docs.cloud.google.com/firestore/native/docs/use-rest-api	2026-12-01T17:35:22Z
 https://docs.cloud.google.com/firestore/native/docs/using-console	2026-11-12T21:18:01Z
 https://docs.cloud.google.com/firestore/native/docs/vector-search	2026-12-14T23:28:36Z
-https://docs.cloud.google.com/firestore/quotas	2026-12-14T23:28:36Z
+https://docs.cloud.google.com/firestore/quotas	2026-12-15T20:13:34Z
 https://docs.cloud.google.com/sdk/gcloud/reference/datastore	2026-05-27T16:47:56Z
 https://docs.cloud.google.com/sdk/gcloud/reference/datastore/export	2026-06-30T20:21:53Z
 https://docs.cloud.google.com/sdk/gcloud/reference/datastore/import	2026-05-27T16:46:31Z

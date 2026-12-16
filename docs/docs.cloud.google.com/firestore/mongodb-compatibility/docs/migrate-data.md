@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Migrate to Firestore with MongoDB compatibility
 
-This guide takes you through the step-by-step process of migrating your MongoDB-compatible source database to a Firestore with MongoDB compatibility database with minimal downtime.
+To migrate a MongoDB-compatible database to Firestore with MongoDB compatibility with minimal downtime, you can continuously replicate data to your destination database, requiring only a brief pause in write operations during final cutover. This document outlines the migration stages, requirements, and limitations.
 
 ## About the migration process
 

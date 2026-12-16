@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Migration troubleshooting
 
-This section provides tips on troubleshooting common issues that can arise when creating and managing Datastream and Dataflow pipelines.
+To diagnose and resolve issues when migrating data to Firestore with MongoDB compatibility, you can check Datastream operation and stream status and handle Dataflow pipeline errors. This document shows you how to inspect failed events in the Dead Letter Queue (DLQ) and reprocess retryable or corrected records.
 
 ## Troubleshooting a Datastream connection profile
 

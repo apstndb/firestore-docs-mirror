@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Import from the source Mongo database
 
-This page describes the first stage of the [migration process](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-data) where you use a Datastream stream to capture the contents of your MongoDB-compatible source database and transfer them into a Cloud Storage bucket.
+In the first stage of data migration, you can use Datastream to capture the contents of your MongoDB-compatible source database and transfer them to a Cloud Storage bucket. This document shows you how to configure, create, and activate the stream to export your data during the [migration process](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-data) .
 
 ## Create YAML configuration files for the stream
 
