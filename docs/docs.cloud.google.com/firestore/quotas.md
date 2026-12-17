@@ -8,7 +8,13 @@ data_source: docs.cloud.google.com
 
 # Quotas and limits
 
-Firestore offers Free Tier quotas and enforces operational limits across database resources, operations, and storage. This document lists the specific thresholds and constraints that apply to your databases, including Free Tier usage, databases per project, and document and index limits.
+Firestore uses quotas and system limits to help maintain fairness and reduce spikes in resource use. Quotas and system limits restrict how much of a resource your Google Cloud projects, folders, and organizations can use.
+
+*Quotas* have default values, but you can typically request adjustments. *System limits* are fixed values that can't be changed.
+
+In most cases, if you try to use more of a resource than its quota or system limit allows, the system blocks access, and your task fails.
+
+For more information about quotas and system limits, see the [Cloud Quotas overview](https://docs.cloud.google.com/docs/quotas/overview) .
 
 ## Free Tier usage
 

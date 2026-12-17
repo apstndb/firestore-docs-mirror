@@ -169,7 +169,7 @@ Firestore with MongoDB compatibility supports the following aggregation pipeline
 
 ### Arithmetic operators
 
-**Limitations** : Arithmetic operators don't support `decimal128` values.
+**Limitations** : `$abs` , `$add` , `$divide` , `$mod` , `$multiply` , and `$subtract` support `decimal128` values. `$ceil` , `$exp` , `$floor` , `$ln` , `$log` , `$log10` , `$pow` , `$round` , `$sqrt` , and `$trunc` don't support `decimal128` values.
 
 | **Operator** | **Supported** |
 |--------------|---------------|
@@ -316,7 +316,7 @@ Firestore with MongoDB compatibility supports the following aggregation pipeline
 | `$addFields`         | Yes           |
 | `$bucket`            | Yes           |
 | `$bucketAuto`        | No            |
-| `$changeStream`      | No            |
+| `$changeStream`      | Yes (Preview) |
 | `$collStats`         | Yes           |
 | `$count`             | Yes           |
 | `$currentOp`         | No            |
@@ -324,7 +324,7 @@ Firestore with MongoDB compatibility supports the following aggregation pipeline
 | `$geoNear`           | No            |
 | `$graphLookup`       | No            |
 | `$group`             | Yes           |
-| `$indexStats`        | No            |
+| `$indexStats`        | Yes           |
 | `$limit`             | Yes           |
 | `$listLocalSessions` | No            |
 | `$listSessions`      | No            |
@@ -340,7 +340,7 @@ Firestore with MongoDB compatibility supports the following aggregation pipeline
 | `$sample`            | Yes           |
 | `$set`               | Yes           |
 | `$search`            | No            |
-| `$setWindowFields`   | No            |
+| `$setWindowFields`   | Yes           |
 | `$skip`              | Yes           |
 | `$sort`              | Yes           |
 | `$sortByCount`       | Yes           |
@@ -437,6 +437,31 @@ Firestore with MongoDB compatibility supports the following aggregation pipeline
 |--------------|---------------|
 | `$let`       | Yes           |
 
+### Window operators
+
+| **Operator**      | **Supported** |
+|-------------------|---------------|
+| `$addToSet`       | Yes           |
+| `$avg`            | Yes           |
+| `$count`          | Yes           |
+| `$covariancePop`  | No            |
+| `$covarianceSamp` | No            |
+| `$denseRank`      | No            |
+| `$derivative`     | No            |
+| `$documentNumber` | No            |
+| `$expMovingAvg`   | No            |
+| `$first`          | Yes           |
+| `$integral`       | No            |
+| `$last`           | Yes           |
+| `$max`            | Yes           |
+| `$min`            | Yes           |
+| `$push`           | Yes           |
+| `$rank`           | Yes           |
+| `$shift`          | No            |
+| `$stdDevPop`      | No            |
+| `$stdDevSamp`     | No            |
+| `$sum`            | Yes           |
+
 ## Geospatial
 
 Firestore with MongoDB compatibility supports the following Geospatial operators.
@@ -522,7 +547,7 @@ Firestore with MongoDB compatibility supports the following database commands.
 
 | **Command**              | **Supported**                                                             |
 |--------------------------|---------------------------------------------------------------------------|
-| `watch` (Change Streams) | No                                                                        |
+| `watch` (Change Streams) | Yes (Preview)                                                             |
 | `delete`                 | Yes                                                                       |
 | `eval`                   | No                                                                        |
 | `find`                   | Yes                                                                       |

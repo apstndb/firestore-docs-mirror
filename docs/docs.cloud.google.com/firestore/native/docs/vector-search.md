@@ -199,7 +199,7 @@ async function storeEmbedding(event: FirestoreEvent<any>): Promise<void> {
 
 ## Create and manage vector indexes
 
-Before you can perform a nearest neighbor search with your vector embeddings, you must create a corresponding index. The following examples demonstrate how to create and manage vector indexes with the Google Cloud CLI and the console. You can also manage vector indexes with the [Firebase CLI](https://firebase.google.com/docs/reference/firestore/indexes/) and [Terraform](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/firestore_index#example-usage---firestore-index-vector) .
+Before you can perform a nearest neighbor search with your vector embeddings, you must create a corresponding index. The following examples demonstrate how to create and manage vector indexes with the Google Cloud CLI and the console. You can also manage vector indexes with the [Firebase CLI](https://firebase.google.com/docs/firestore/query-data/configure-indexes-json) and [Terraform](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/firestore_index#example-usage---firestore-index-vector) .
 
 ### Create a vector index
 

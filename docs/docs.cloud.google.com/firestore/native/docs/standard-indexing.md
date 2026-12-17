@@ -137,7 +137,7 @@ You can also deploy indexes with the [Firebase CLI](https://firebase.google.com/
 
 To deploy Firestore Standard edition indexes and rules only, add the `--only firestore` flag.
 
-If you make edits to the indexes using the Firebase console, make sure you also update your local indexes file. Refer to the [JSON index definition reference](https://firebase.google.com/docs/reference/firestore/indexes/) .
+If you make edits to the indexes using the Firebase console, make sure you also update your local indexes file. Refer to the [JSON index definition reference](https://firebase.google.com/docs/firestore/query-data/configure-indexes-json) .
 
 ## Use Terraform
 

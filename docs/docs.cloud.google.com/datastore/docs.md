@@ -6,6 +6,8 @@ description: A highly-scalable NoSQL database for your web and mobile applicatio
 data_source: docs.cloud.google.com
 ---
 
+![](https://docs.cloud.google.com/_static/clouddocs/images/icons/categories/databases-color.svg) Databases
+
 # Firestore in Datastore mode documentation
 
 Firestore in Datastore mode is a NoSQL document database built for automatic scaling, high performance, and ease of application development.

@@ -6,6 +6,8 @@ description: A cloud-hosted NoSQL database that's simple enough for rapid protot
 data_source: docs.cloud.google.com
 ---
 
+![](https://docs.cloud.google.com/_static/clouddocs/images/icons/categories/databases-color.svg) Databases
+
 # Firestore with MongoDB compatibility documentation
 
 Firestore with MongoDB compatibility is a serverless, document database service that maximizes developer productivity and includes MongoDB Application Programming Interface (API) compatibility. Firestore with MongoDB compatibility is backed by a serverless infrastructure featuring single-digit milliseconds read performance, automatic scaling, high availability, integration into Google Cloud centralized governance, and pay-per-use pricing.

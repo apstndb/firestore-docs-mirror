@@ -165,7 +165,7 @@ Firestore with MongoDB compatibility supports the following aggregation pipeline
 
 ### Arithmetic operators
 
-**Limitations** : Arithmetic operators don't support `decimal128` values.
+**Limitations** : `$abs` , `$add` , `$divide` , `$mod` , `$multiply` , and `$subtract` support `decimal128` values. `$ceil` , `$exp` , `$floor` , `$ln` , `$log` , `$log10` , `$pow` , `$round` , `$sqrt` , and `$trunc` don't support `decimal128` values.
 
 | **Operator** | **Supported** |
 |--------------|---------------|
@@ -302,7 +302,7 @@ Firestore with MongoDB compatibility supports the following aggregation pipeline
 | `$geoNear`           | No            |
 | `$graphLookup`       | No            |
 | `$group`             | Yes           |
-| `$indexStats`        | No            |
+| `$indexStats`        | Yes           |
 | `$limit`             | Yes           |
 | `$listLocalSessions` | No            |
 | `$listSessions`      | No            |

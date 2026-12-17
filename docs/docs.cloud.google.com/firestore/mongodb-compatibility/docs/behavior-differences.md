@@ -55,7 +55,7 @@ The following differences apply to naming parts of your data model.
 ### Decimal128
 
 - `NaN` , positive infinity, and negative infinity values are canonicalized on write.
-- Arithmetic operations on Decimal128 are not supported.
+- Decimal128 arithmetic is supported for `$abs` , `$add` , `$avg` , `$divide` , `$mod` (aggregation expression), `$multiply` , `$subtract` , and `$sum` . Other arithmetic and math operators ( `$ceil` , `$exp` , `$floor` , `$ln` , `$log` , `$log10` , `$pow` , `$round` , `$sqrt` , `$trunc` , and the `$mod` query filter) don't support Decimal128 values.
 
 ### Double
 
