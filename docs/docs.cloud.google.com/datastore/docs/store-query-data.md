@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 # Store and query data in Firestore in Datastore mode
 
-This page shows you how to store and query data in Firestore in Datastore mode using the Google Cloud console.
+Firestore in Datastore mode provides structured NoSQL storage for applications that require high scalability. This quickstart shows you how to create entities and run queries by using the Google Cloud console.
 
 ## Before you begin
 

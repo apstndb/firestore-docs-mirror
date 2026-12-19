@@ -6,7 +6,7 @@ description: Resolve issues with Firestore in Datastore mode
 data_source: docs.cloud.google.com
 ---
 
-This page shows you how to resolve issues with Firestore in Datastore mode.
+You can troubleshoot and resolve issues with Firestore in Datastore mode, including increased latency and common error codes such as `ABORTED` and `DEADLINE_EXCEEDED` .
 
 ## Latency
 

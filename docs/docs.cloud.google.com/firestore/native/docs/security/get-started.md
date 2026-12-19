@@ -2,15 +2,17 @@
 name: documents/docs.cloud.google.com/firestore/native/docs/security/get-started
 uri: https://docs.cloud.google.com/firestore/native/docs/security/get-started
 title: Getting started with security rules
-description: A cloud-hosted NoSQL database that's simple enough for rapid prototyping yet scalable and flexible enough to grow to any size.
+description: Get started with security rules for Firestore to protect your app's data for mobile and web apps.
 data_source: docs.cloud.google.com
 ---
 
 # Getting started with security rules
 
-With Firestore Security Rules, you can focus on building a great user experience without having to manage infrastructure or write server-side authentication and authorization code.
+With Firebase Security Rules for Firestore (shortened to Firestore Security Rules), you can focus on building a great mobile and web app user experience by taking advantage of Firestore's integration with Firebase. With this integration, you don't have to manage infrastructure or write server-side authentication and authorization code.
 
-Security rules provide access control and data validation in a simple yet expressive format. To build user-based and role-based access systems that keep your users' data safe, you need to use [Firebase Authentication](https://firebase.google.com/docs/auth/) with Firestore Security Rules.
+Security rules provide access control and data validation in an expressive format. To build user-based and role-based access systems that keep your users' data safe, use [Firebase Authentication](https://firebase.google.com/docs/auth/) with Firestore Security Rules.
+
+If Firebase isn't approved for use in your organization or if you're building a backend service, then you can use Firestore's server-side client libraries for C#, Go, Java, Node.js, PHP, Python, and Ruby. These libraries bypass Firestore Security Rules; you secure server access with Identity and Access Management (IAM).. For more information, see [Security for server-client libraries](https://docs.cloud.google.com/firestore/native/docs/security/iam) .
 
 > **Note:** The server client libraries bypass all Firestore Security Rules and instead authenticate through [Google Application Default Credentials](https://cloud.google.com/docs/authentication/production) . If you're using the server client libraries or the REST or RPC APIs, make sure to set up [Identity and Access Management (IAM) for Firestore](https://docs.cloud.google.com/firestore/native/docs/security/iam) .
 

@@ -6,9 +6,9 @@ description: A highly-scalable NoSQL database for your web and mobile applicatio
 data_source: docs.cloud.google.com
 ---
 
-This page provides examples of indexing strategies that you can use for queries with range and inequality filters on multiple fields to create an efficient query experience.
+To optimize Firestore in Datastore mode query performance when using range and inequality filters on multiple properties, you can apply targeted indexing strategies.
 
-Before you optimize your queries, read about [range and inequality filters on multiple properties](https://docs.cloud.google.com/datastore/docs/multiple-range-fields) concepts .
+Before you begin, read about [range and inequality filters on multiple properties](https://docs.cloud.google.com/datastore/docs/multiple-range-fields) to understand how the database evaluates these constraints.
 
 ## Optimize queries with Query Explain
 

@@ -41,6 +41,7 @@ data_source: docs.cloud.google.com
 - [`ExplainStats`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.ExplainStats) (message)
 - [`Function`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.Function) (message)
 - [`GetDocumentRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.GetDocumentRequest) (message)
+- [`IndexRecommendation`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.IndexRecommendation) (message)
 - [`ListCollectionIdsRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.ListCollectionIdsRequest) (message)
 - [`ListCollectionIdsResponse`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.ListCollectionIdsResponse) (message)
 - [`ListDocumentsRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.ListDocumentsRequest) (message)
@@ -86,6 +87,7 @@ data_source: docs.cloud.google.com
 - [`TargetChange`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.TargetChange) (message)
 - [`TargetChange.TargetChangeType`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.TargetChange.TargetChangeType) (enum)
 - [`TransactionOptions`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.TransactionOptions) (message)
+- [`TransactionOptions.ConcurrencyMode`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.TransactionOptions.ConcurrencyMode) (enum)
 - [`TransactionOptions.ReadOnly`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.TransactionOptions.ReadOnly) (message)
 - [`TransactionOptions.ReadWrite`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.TransactionOptions.ReadWrite) (message)
 - [`UpdateDocumentRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.UpdateDocumentRequest) (message)
@@ -620,6 +622,7 @@ The request for [`Firestore.ExecutePipeline`](https://docs.cloud.google.com/fire
 | Fields                                                                                                                                                        |                                                                                                                                                                                                                                                                                                                                            |
 |---------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `database`                                                                                                                                                    | `string` Required. Database identifier, in the form `projects/{project}/databases/{database}` .                                                                                                                                                                                                                                            |
+| `auto_commit_transaction`                                                                                                                                     | `bool` Optional. Automatically commits the transaction after the pipeline has been executed. Only permitted in combination with `transaction` or `new_transaction` .                                                                                                                                                                       |
 | Union field `pipeline_type` . `pipeline_type` can be only one of the following:                                                                               |                                                                                                                                                                                                                                                                                                                                            |
 | `structured_pipeline`                                                                                                                                         | [`StructuredPipeline`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.StructuredPipeline) A pipelined operation.                                                                                                                                                                       |
 | Union field `consistency_selector` . Optional consistency arguments, defaults to strong consistency. `consistency_selector` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                            |
@@ -629,7 +632,7 @@ The request for [`Firestore.ExecutePipeline`](https://docs.cloud.google.com/fire
 
 ## ExecutePipelineResponse
 
-The response for \[Firestore.Execute\]\[\].
+The response for [`Firestore.ExecutePipeline`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.Firestore.ExecutePipeline) .
 
 | Fields           |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 |------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -682,9 +685,10 @@ Pipeline explain stats.
 
 Depending on the explain options in the original request, this can contain the optimized plan and / or execution stats.
 
-| Fields |                                                                                                                                                                                                                                                      |
-|--------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `data` | [`Any`](https://protobuf.dev/reference/protobuf/google.protobuf/#any) The format depends on the `output_format` options in the request. Currently there are two supported options: `TEXT` and `JSON` . Both supply a `google.protobuf.StringValue` . |
+| Fields                    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+|---------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `data`                    | [`Any`](https://protobuf.dev/reference/protobuf/google.protobuf/#any) The format depends on the `output_format` options in the request. Currently there are two supported options: `TEXT` and `JSON` . Both supply a `google.protobuf.StringValue` .                                                                                                                                                                                                                               |
+| `index_recommendations[]` | [`IndexRecommendation`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.IndexRecommendation) Indexes that would reduce the cost of the explained query. Only populated when `index_recommendations` is enabled in the request's `explain_options` and at least one index that does not exist yet would make the query cheaper. Recommendations are returned here regardless of `output_format` and are not included in `data` . |
 
 ## Function
 
@@ -744,6 +748,17 @@ The request for [`Firestore.GetDocument`](https://docs.cloud.google.com/firestor
 | `transaction`                                                                                                                                                                        | `bytes` Reads the document in a transaction.                                                                                                                                                                                                                                                                                  |
 | `read_time`                                                                                                                                                                          | [`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp) Reads the version of the document at the given time. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. |
 
+## IndexRecommendation
+
+A recommended index for a query.
+
+A recommendation can be passed to `FirestoreAdmin.CreateIndex` after building the parent collection group resource name from `collection_id` and unpacking `index` .
+
+| Fields          |                                                                                                                                                                     |
+|-----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `collection_id` | `string` The collection ID (or kind) the recommended index applies to.                                                                                              |
+| `index`         | [`Any`](https://protobuf.dev/reference/protobuf/google.protobuf/#any) The layout of the recommended index. Currently supplies a `google.firestore.admin.v1.Index` . |
+
 ## ListCollectionIdsRequest
 
 The request for [`Firestore.ListCollectionIds`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.Firestore.ListCollectionIds) .
@@ -773,6 +788,7 @@ The request for [`Firestore.ListDocuments`](https://docs.cloud.google.com/firest
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `parent`                                                                                                                                                                             | `string` Required. The parent resource name. In the format: `projects/{project_id}/databases/{database_id}/documents` or `projects/{project_id}/databases/{database_id}/documents/{document_path}` . For example: `projects/my-project/databases/my-database/documents` or `projects/my-project/databases/my-database/documents/chatrooms/my-chatroom`                                                                                                                                                                                                                                                                                                                                                                               |
 | `collection_id`                                                                                                                                                                      | `string` Optional. The collection ID, relative to `parent` , to list. For example: `chatrooms` or `messages` . This is optional, and when not provided, Firestore will list documents from all collections under the provided `parent` .                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `recursive`                                                                                                                                                                          | `bool` Optional. If the list should recursively include all documents nested under the parent at any level. If the request specifies a `collection_id` , then the list will include all nested documents in the collection under the parent. This is optional, and when not provided, Firestore will only list documents nested immediately under the parent. Requests with `recursive` may not specify `show_missing` .                                                                                                                                                                                                                                                                                                             |
 | `page_size`                                                                                                                                                                          | `int32` Optional. The maximum number of documents to return in a single response. Firestore may return fewer than this value.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `page_token`                                                                                                                                                                         | `string` Optional. A page token, received from a previous `ListDocuments` response. Provide this to retrieve the subsequent page. When paginating, all other parameters (with the exception of `page_size` ) must match the values set in the request that generated the page token.                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `order_by`                                                                                                                                                                           | `string` Optional. The optional ordering of the documents to return. For example: `priority desc, __name__ desc` . This mirrors the [`ORDER BY`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.StructuredQuery.FIELDS.repeated.google.firestore.v1.StructuredQuery.Order.google.firestore.v1.StructuredQuery.order_by) used in Firestore queries but in a string representation. When absent, documents are ordered based on `__name__ ASC` .                                                                                                                                                                                                                                   |
@@ -1786,6 +1802,16 @@ Options for creating a new transaction.
 | `read_only`                                                                                | [`ReadOnly`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.TransactionOptions.ReadOnly) The transaction can only be used for read operations.             |
 | `read_write`                                                                               | [`ReadWrite`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.TransactionOptions.ReadWrite) The transaction can be used for both read and write operations. |
 
+## ConcurrencyMode
+
+The type of concurrency control mode for transactions.
+
+| Enums                          |                                                                         |
+|--------------------------------|-------------------------------------------------------------------------|
+| `CONCURRENCY_MODE_UNSPECIFIED` | Start the transaction with the database-level default concurrency mode. |
+| `OPTIMISTIC`                   | Use optimistic concurrency control for the new transaction.             |
+| `PESSIMISTIC`                  | Use pessimistic concurrency control for the new transaction.            |
+
 ## ReadOnly
 
 Options for a transaction that can only be used to read documents.
@@ -1799,11 +1825,10 @@ Options for a transaction that can only be used to read documents.
 
 Options for a transaction that can be used to read and write documents.
 
-Firestore does not allow 3rd party auth requests to create read-write. transactions.
-
-| Fields              |                                           |
-|---------------------|-------------------------------------------|
-| `retry_transaction` | `bytes` An optional transaction to retry. |
+| Fields              |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+|---------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `retry_transaction` | `bytes` An optional transaction to retry.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `concurrency_mode`  | [`ConcurrencyMode`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.TransactionOptions.ConcurrencyMode) Optional. The concurrency control mode to use for this transaction. A database is able to use different concurrency modes for different transactions simultaneously. 3rd party auth requests are only allowed to create optimistic read-write transactions and must specify that here even if the database-level setting is already configured to optimistic. |
 
 ## UpdateDocumentRequest
 
@@ -1866,13 +1891,23 @@ A message that can hold any of the supported value types.
 <td><code>string_value</code></td>
 <td><p><code>string</code></p>
 <p>A string value.</p>
-<p>The string, represented as UTF-8, must not exceed 1 MiB - 89 bytes. Only the first 1,500 bytes of the UTF-8 representation are considered by queries.</p></td>
+<p>In Standard edition databases:</p>
+<ul>
+<li>The string, represented as UTF-8, must not exceed 1 MiB - 89 bytes.</li>
+<li>Only the first 1,500 bytes of the UTF-8 representation are considered by queries.</li>
+</ul>
+<p>In Enterprise edition databases, there is no limit on the size of the value. However, it is still subject to document and index entry size limits.</p></td>
 </tr>
 <tr class="even">
 <td><code>bytes_value</code></td>
 <td><p><code>bytes</code></p>
 <p>A bytes value.</p>
-<p>Must not exceed 1 MiB - 89 bytes. Only the first 1,500 bytes are considered by queries.</p></td>
+<p>In Standard edition databases:</p>
+<ul>
+<li>The value must not exceed 1 MiB - 89 bytes.</li>
+<li>Only the first 1,500 bytes are considered by queries.</li>
+</ul>
+<p>In Enterprise edition databases, there is no limit on the size of the value. However, it is still subject to document and index entry size limits.</p></td>
 </tr>
 <tr class="odd">
 <td><code>reference_value</code></td>
@@ -1888,7 +1923,8 @@ A message that can hold any of the supported value types.
 <td><code>array_value</code></td>
 <td><p><a href="https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.ArrayValue"><code>ArrayValue</code></a></p>
 <p>An array value.</p>
-<p>Cannot directly contain another array value, though can contain a map which contains another array.</p></td>
+<p>In Standard edition databases, an array value cannot directly contain another array value, though it can contain a map which contains another array.</p>
+<p>In Enterprise edition databases, an array value can contain another array value.</p></td>
 </tr>
 <tr class="even">
 <td><code>map_value</code></td>

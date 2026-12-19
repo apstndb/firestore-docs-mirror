@@ -1558,6 +1558,8 @@ Datastore mode's automatic ID generator will keep track of IDs that have been al
 
 > **Important:** Don't use the value `0` (zero) for the ID. If you do, you will get an automatically allocated ID.
 
+Automatic ID assignment for incomplete keys during `commit` ( `insert` or `upsert` ), explicit allocation with `allocateIds()` , and ID reservation with `reserveIds()` all require the `datastore.entities.allocateIds` [IAM permission](https://docs.cloud.google.com/datastore/docs/access/iam#required_permissions_for_api_methods) .
+
 ## Ancestor paths
 
 Entities in a Datastore mode database form a hierarchically structured space similar to the directory structure of a file system. When you create an entity, you can optionally designate another entity as its *parent* ; the new entity is a *child* of the parent entity (note that unlike in a file system, the parent entity need not actually exist). An entity without a parent is a *root entity* . The association between an entity and its parent is permanent, and cannot be changed once the entity is created. Datastore mode will never assign the same numeric ID to two entities with the same parent, or to two root entities (those without a parent).

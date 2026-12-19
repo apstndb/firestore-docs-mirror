@@ -198,7 +198,8 @@ A filter.
 ```
 {
 
-  // Union field filter_type can be only one of the following:
+  // The following is a list of mutually exclusive fields. At most one of the
+  // fields will be set in a response:
   "compositeFilter": {
     object (CompositeFilter)
   },
@@ -208,16 +209,17 @@ A filter.
   "unaryFilter": {
     object (UnaryFilter)
   }
-  // End of list of possible types for union field filter_type.
+  // End of mutually exclusive fields.
 }
 ```
 
-| Fields                                                                                          |                                                                                                                                                                      |
-|-------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Union field `filter_type` . The type of filter. `filter_type` can be only one of the following: |                                                                                                                                                                      |
-| `compositeFilter`                                                                               | `object ( `[`CompositeFilter`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/StructuredQuery#CompositeFilter)` )` A composite filter.               |
-| `fieldFilter`                                                                                   | `object ( `[`FieldFilter`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/StructuredQuery#FieldFilter)` )` A filter on a document field.             |
-| `unaryFilter`                                                                                   | `object ( `[`UnaryFilter`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/StructuredQuery#UnaryFilter)` )` A filter that takes exactly one argument. |
+| Fields                                                                                                                         |                                                                                                                                                                      |
+|--------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| The type of filter. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response: |                                                                                                                                                                      |
+| `compositeFilter`                                                                                                              | `object ( `[`CompositeFilter`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/StructuredQuery#CompositeFilter)` )` A composite filter.               |
+| `fieldFilter`                                                                                                                  | `object ( `[`FieldFilter`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/StructuredQuery#FieldFilter)` )` A filter on a document field.             |
+| `unaryFilter`                                                                                                                  | `object ( `[`UnaryFilter`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/StructuredQuery#UnaryFilter)` )` A filter that takes exactly one argument. |
+| End of mutually exclusive fields.                                                                                              |                                                                                                                                                                      |
 
 ## CompositeFilter
 
@@ -410,19 +412,21 @@ A filter with a single operand.
 {
   "op": enum (Operator),
 
-  // Union field operand_type can be only one of the following:
+  // The following is a list of mutually exclusive fields. At most one of the
+  // fields will be set in a response:
   "field": {
     object (FieldReference)
   }
-  // End of list of possible types for union field operand_type.
+  // End of mutually exclusive fields.
 }
 ```
 
-| Fields                                                                                                    |                                                                                                                                                            |
-|-----------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `op`                                                                                                      | `enum ( `[`Operator`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/StructuredQuery#Operator_2)` )` The unary operator to apply.          |
-| Union field `operand_type` . The argument to the filter. `operand_type` can be only one of the following: |                                                                                                                                                            |
-| `field`                                                                                                   | `object ( `[`FieldReference`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/FieldReference)` )` The field to which to apply the operator. |
+| Fields                                                                                                                                 |                                                                                                                                                            |
+|----------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `op`                                                                                                                                   | `enum ( `[`Operator`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/StructuredQuery#Operator_2)` )` The unary operator to apply.          |
+| The argument to the filter. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response: |                                                                                                                                                            |
+| `field`                                                                                                                                | `object ( `[`FieldReference`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/FieldReference)` )` The field to which to apply the operator. |
+| End of mutually exclusive fields.                                                                                                      |                                                                                                                                                            |
 
 ## Operator
 

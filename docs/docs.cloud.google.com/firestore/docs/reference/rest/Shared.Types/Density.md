@@ -27,7 +27,7 @@ The density configuration for the index.
 <tr class="even">
 <td><code>SPARSE_ALL</code></td>
 <td><p>An index entry will only exist if ALL fields are present in the document.</p>
-<p>This is both the default and only allowed value for Standard Edition databases (for both Cloud Firestore <code>ANY_API</code> and Cloud Datastore <code>DATASTORE_MODE_API</code> ).</p>
+<p>This is both the default and only allowed value for Standard edition databases (for both Cloud Firestore <code>ANY_API</code> and Cloud Datastore <code>DATASTORE_MODE_API</code> ).</p>
 <p>Take for example the following document:</p>
 <pre data-fenced=""><code>{
   &quot;__name__&quot;: &quot;...&quot;,
@@ -41,7 +41,7 @@ The density configuration for the index.
 <tr class="odd">
 <td><code>SPARSE_ANY</code></td>
 <td><p>An index entry will exist if ANY field are present in the document.</p>
-<p>This is used as the definition of a sparse index for Enterprise Edition databases.</p>
+<p>This is used as the definition of a sparse index for Enterprise edition databases.</p>
 <p>Take for example the following document:</p>
 <pre data-fenced=""><code>{
   &quot;__name__&quot;: &quot;...&quot;,
@@ -55,7 +55,7 @@ The density configuration for the index.
 <tr class="even">
 <td><code>DENSE</code></td>
 <td><p>An index entry will exist regardless of if the fields are present or not.</p>
-<p>This is the default density for an Enterprise Edition database.</p>
+<p>This is the default density for an Enterprise edition database.</p>
 <p>The index will store <code>unset</code> values for fields that are not present in the document.</p></td>
 </tr>
 </tbody>

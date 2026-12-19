@@ -80,7 +80,10 @@ The following table lists the permissions that the caller must have to perform e
 </tr>
 <tr class="odd">
 <td><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/latest/projects.databases.documents/createDocument"><code>createDocument</code></a></td>
-<td><code>datastore.entities.create</code></td>
+<td><code>datastore.entities.create</code><br />
+<code>datastore.entities.allocateIds</code> (if <code>documentId</code> is not specified)<br />
+<br />
+Client libraries that generate document IDs client-side (for example, <code>add</code> ) and call <code>commit</code> don't require <code>datastore.entities.allocateIds</code> .</td>
 </tr>
 <tr class="even">
 <td><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/latest/projects.databases.documents/delete"><code>delete</code></a></td>
@@ -346,61 +349,62 @@ The following permission is required for the database resource you're attaching 
 
 The following table lists the permissions that Firestore supports.
 
-| Database permission name                       | Description                                                                                                    |     |
-|------------------------------------------------|----------------------------------------------------------------------------------------------------------------|-----|
-| `datastore.databases.get`                      | Begin or rollback a transaction.                                                                               |     |
-| `datastore.databases.import`                   | Import entities into a database.                                                                               |     |
-| `datastore.databases.export`                   | Export entities from a database.                                                                               |     |
-| `datastore.databases.bulkDelete`               | Bulk delete entities from a database.                                                                          |     |
-| `datastore.databases.getMetadata`              | Read metadata from a database.                                                                                 |     |
-| `datastore.databases.list`                     | List databases in a project.                                                                                   |     |
-| `datastore.databases.create`                   | Create a database.                                                                                             |     |
-| `datastore.databases.update`                   | Update a database.                                                                                             |     |
-| `datastore.databases.delete`                   | Delete a database.                                                                                             |     |
-| `datastore.databases.clone`                    | Clone a database.                                                                                              |     |
-| `datastore.databases.createTagBinding`         | Create a tag binding for a database.                                                                           |     |
-| `datastore.databases.deleteTagBinding`         | Delete a tag binding for a database.                                                                           |     |
-| `datastore.databases.listTagBindings`          | List all tag bindings for a database.                                                                          |     |
-| `datastore.databases.listEffectiveTagBindings` | List effective tag bindings for a database.                                                                    |     |
-| Entity permission name                         | Description                                                                                                    |     |
-| `datastore.entities.create`                    | Create a document.                                                                                             |     |
-| `datastore.entities.delete`                    | Delete a document.                                                                                             |     |
-| `datastore.entities.get`                       | Read a document.                                                                                               |     |
-| `datastore.entities.list`                      | List the names of documents in a project. ( `datastore.entities.get` is required to access the document data.) |     |
-| `datastore.entities.update`                    | Update a document.                                                                                             |     |
-| Index permission name                          | Description                                                                                                    |     |
-| `datastore.schemas.create`                     | Create an index.                                                                                               |     |
-| `datastore.schemas.delete`                     | Delete an index.                                                                                               |     |
-| `datastore.schemas.get`                        | Read metadata from an index.                                                                                   |     |
-| `datastore.schemas.list`                       | List the indexes in a project.                                                                                 |     |
-| `datastore.schemas.update`                     | Update an index.                                                                                               |     |
-| Operation permission name                      | Description                                                                                                    |     |
-| `datastore.operations.cancel`                  | Cancel a long-running operation.                                                                               |     |
-| `datastore.operations.delete`                  | Delete a long-running operation.                                                                               |     |
-| `datastore.operations.get`                     | Gets the latest state of a long-running operation.                                                             |     |
-| `datastore.operations.list`                    | List long-running operations.                                                                                  |     |
-| Project permission name                        | Description                                                                                                    |     |
-| `resourcemanager.projects.get`                 | Browse resources in the project.                                                                               |     |
-| `resourcemanager.projects.list`                | List owned projects.                                                                                           |     |
-| Location permission name                       | Description                                                                                                    |     |
-| `datastore.locations.get`                      | Get details about a database location. Required to create a new database.                                      |     |
-| `datastore.locations.list`                     | List available database locations. Required to create a new database.                                          |     |
-| Key Visualizer permission name                 | Description                                                                                                    |     |
-| `datastore.keyVisualizerScans.get`             | Get details about Key Visualizer scans.                                                                        |     |
-| `datastore.keyVisualizerScans.list`            | List available Key Visualizer scans.                                                                           |     |
-| Backup Schedule permission name                | Description                                                                                                    |     |
-| `datastore.backupSchedules.get`                | Get details about a backup schedule.                                                                           |     |
-| `datastore.backupSchedules.list`               | List available backup schedules.                                                                               |     |
-| `datastore.backupSchedules.create`             | Create a backup schedule.                                                                                      |     |
-| `datastore.backupSchedules.update`             | Update a backup schedule.                                                                                      |     |
-| `datastore.backupSchedules.delete`             | Delete a backup schedule.                                                                                      |     |
-| Backup permission name                         | Description                                                                                                    |     |
-| `datastore.backups.get`                        | Get details about a backup.                                                                                    |     |
-| `datastore.backups.list`                       | List available backups.                                                                                        |     |
-| `datastore.backups.delete`                     | Delete a backup.                                                                                               |     |
-| `datastore.backups.restoreDatabase`            | Restore a database from a backup.                                                                              |     |
-| Insights permission name                       | Description                                                                                                    |     |
-| `datastore.insights.get`                       | Get insights of a resource                                                                                     |     |
+| Database permission name                       | Description                                                                                                           |     |
+|------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|-----|
+| `datastore.databases.get`                      | Begin or rollback a transaction.                                                                                      |     |
+| `datastore.databases.import`                   | Import entities into a database.                                                                                      |     |
+| `datastore.databases.export`                   | Export entities from a database.                                                                                      |     |
+| `datastore.databases.bulkDelete`               | Bulk delete entities from a database.                                                                                 |     |
+| `datastore.databases.getMetadata`              | Read metadata from a database.                                                                                        |     |
+| `datastore.databases.list`                     | List databases in a project.                                                                                          |     |
+| `datastore.databases.create`                   | Create a database.                                                                                                    |     |
+| `datastore.databases.update`                   | Update a database.                                                                                                    |     |
+| `datastore.databases.delete`                   | Delete a database.                                                                                                    |     |
+| `datastore.databases.clone`                    | Clone a database.                                                                                                     |     |
+| `datastore.databases.createTagBinding`         | Create a tag binding for a database.                                                                                  |     |
+| `datastore.databases.deleteTagBinding`         | Delete a tag binding for a database.                                                                                  |     |
+| `datastore.databases.listTagBindings`          | List all tag bindings for a database.                                                                                 |     |
+| `datastore.databases.listEffectiveTagBindings` | List effective tag bindings for a database.                                                                           |     |
+| Entity permission name                         | Description                                                                                                           |     |
+| `datastore.entities.allocateIds`               | Allocate server-generated IDs for new documents (for example, when calling `createDocument` without a `documentId` ). |     |
+| `datastore.entities.create`                    | Create a document.                                                                                                    |     |
+| `datastore.entities.delete`                    | Delete a document.                                                                                                    |     |
+| `datastore.entities.get`                       | Read a document.                                                                                                      |     |
+| `datastore.entities.list`                      | List the names of documents in a project. ( `datastore.entities.get` is required to access the document data.)        |     |
+| `datastore.entities.update`                    | Update a document.                                                                                                    |     |
+| Index permission name                          | Description                                                                                                           |     |
+| `datastore.schemas.create`                     | Create an index.                                                                                                      |     |
+| `datastore.schemas.delete`                     | Delete an index.                                                                                                      |     |
+| `datastore.schemas.get`                        | Read metadata from an index.                                                                                          |     |
+| `datastore.schemas.list`                       | List the indexes in a project.                                                                                        |     |
+| `datastore.schemas.update`                     | Update an index.                                                                                                      |     |
+| Operation permission name                      | Description                                                                                                           |     |
+| `datastore.operations.cancel`                  | Cancel a long-running operation.                                                                                      |     |
+| `datastore.operations.delete`                  | Delete a long-running operation.                                                                                      |     |
+| `datastore.operations.get`                     | Gets the latest state of a long-running operation.                                                                    |     |
+| `datastore.operations.list`                    | List long-running operations.                                                                                         |     |
+| Project permission name                        | Description                                                                                                           |     |
+| `resourcemanager.projects.get`                 | Browse resources in the project.                                                                                      |     |
+| `resourcemanager.projects.list`                | List owned projects.                                                                                                  |     |
+| Location permission name                       | Description                                                                                                           |     |
+| `datastore.locations.get`                      | Get details about a database location. Required to create a new database.                                             |     |
+| `datastore.locations.list`                     | List available database locations. Required to create a new database.                                                 |     |
+| Key Visualizer permission name                 | Description                                                                                                           |     |
+| `datastore.keyVisualizerScans.get`             | Get details about Key Visualizer scans.                                                                               |     |
+| `datastore.keyVisualizerScans.list`            | List available Key Visualizer scans.                                                                                  |     |
+| Backup Schedule permission name                | Description                                                                                                           |     |
+| `datastore.backupSchedules.get`                | Get details about a backup schedule.                                                                                  |     |
+| `datastore.backupSchedules.list`               | List available backup schedules.                                                                                      |     |
+| `datastore.backupSchedules.create`             | Create a backup schedule.                                                                                             |     |
+| `datastore.backupSchedules.update`             | Update a backup schedule.                                                                                             |     |
+| `datastore.backupSchedules.delete`             | Delete a backup schedule.                                                                                             |     |
+| Backup permission name                         | Description                                                                                                           |     |
+| `datastore.backups.get`                        | Get details about a backup.                                                                                           |     |
+| `datastore.backups.list`                       | List available backups.                                                                                               |     |
+| `datastore.backups.delete`                     | Delete a backup.                                                                                                      |     |
+| `datastore.backups.restoreDatabase`            | Restore a database from a backup.                                                                                     |     |
+| Insights permission name                       | Description                                                                                                           |     |
+| `datastore.insights.get`                       | Get insights of a resource                                                                                            |     |
 
 ## Role change latency
 

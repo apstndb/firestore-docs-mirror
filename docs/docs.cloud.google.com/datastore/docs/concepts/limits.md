@@ -6,9 +6,7 @@ description: A highly-scalable NoSQL database for your web and mobile applicatio
 data_source: docs.cloud.google.com
 ---
 
-This page describes production limits for Firestore in Datastore mode.
-
-> **Note:** These values are subject to change.
+The following production limits apply to Firestore in Datastore mode, including thresholds for entity sizes, indexes, and transactions. Understanding these boundaries helps you design reliable data models and avoid errors. These values are subject to change.
 
 ## Firestore in Datastore mode limits
 

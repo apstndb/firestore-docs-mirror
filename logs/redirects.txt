@@ -10,7 +10,6 @@ https://docs.cloud.google.com/datastore/reference/admin/rest https://docs.cloud.
 https://docs.cloud.google.com/datastore/reference/admin/rpc https://docs.cloud.google.com/datastore/docs/reference/admin/rpc
 https://docs.cloud.google.com/datastore/reference/data/rest https://docs.cloud.google.com/datastore/docs/reference/data/rest
 https://docs.cloud.google.com/datastore/reference/data/rpc https://docs.cloud.google.com/datastore/docs/reference/data/rpc
-https://docs.cloud.google.com/datastore/reference/rest/v1/projects/allocateIds https://docs.cloud.google.com/datastore/docs/reference/data/rest/v1/projects/allocateIds
 https://docs.cloud.google.com/datastore/reference/rest/v1/projects/beginTransaction https://docs.cloud.google.com/datastore/docs/reference/data/rest/v1/projects/beginTransaction
 https://docs.cloud.google.com/datastore/reference/rest/v1/projects/commit https://docs.cloud.google.com/datastore/docs/reference/data/rest/v1/projects/commit
 https://docs.cloud.google.com/datastore/reference/rest/v1/projects/lookup https://docs.cloud.google.com/datastore/docs/reference/data/rest/v1/projects/lookup

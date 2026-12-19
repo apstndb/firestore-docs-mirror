@@ -19,7 +19,9 @@ SELECT COUNT(*) FROM ( SELECT * FROM k where a = true );
 
 ### HTTP request
 
-Choose a location:
+Choose an endpoint:
+
+global africa-south1 asia-east1 asia-east2 asia-northeast1 asia-northeast2 asia-northeast3 asia-south1 asia-south2 asia-southeast1 asia-southeast2 asia-southeast3 australia-southeast1 australia-southeast2 europe-central2 europe-north1 europe-north2 europe-southwest1 europe-west1 europe-west10 europe-west12 europe-west2 europe-west3 europe-west4 europe-west6 europe-west8 europe-west9 me-central1 me-central2 me-west1 northamerica-northeast1 northamerica-northeast2 northamerica-south1 southamerica-east1 southamerica-west1 us-central1 us-east1 us-east4 us-east5 us-south1 us-west1 us-west2 us-west3 us-west4 eu us
 
   
 `POST https://firestore.googleapis.com/v1/{parent=projects/*/databases/*/documents}:runAggregationQuery`
@@ -44,31 +46,35 @@ The request body contains data with the following structure:
     object (ExplainOptions)
   },
 
-  // Union field query_type can be only one of the following:
+  // The following is a list of mutually exclusive fields. At most one of the
+  // fields will be set in a response:
   "structuredAggregationQuery": {
     object (StructuredAggregationQuery)
   }
-  // End of list of possible types for union field query_type.
+  // End of mutually exclusive fields.
 
-  // Union field consistency_selector can be only one of the following:
+  // The following is a list of mutually exclusive fields. At most one of the
+  // fields will be set in a response:
   "transaction": string,
   "newTransaction": {
     object (TransactionOptions)
   },
   "readTime": string
-  // End of list of possible types for union field consistency_selector.
+  // End of mutually exclusive fields.
 }
 ```
 
-| Fields                                                                                                                                                            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `explainOptions`                                                                                                                                                  | `object ( `[`ExplainOptions`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/ExplainOptions)` )` Optional. Explain options for the query. If set, additional query statistics will be returned. If not, only query results will be returned.                                                                                                                                                                                                                                                                                                                                            |
-| Union field `query_type` . The query to run. `query_type` can be only one of the following:                                                                       |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `structuredAggregationQuery`                                                                                                                                      | `object ( `[`StructuredAggregationQuery`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.documents/runAggregationQuery#StructuredAggregationQuery)` )` An aggregation query.                                                                                                                                                                                                                                                                                                                                                                                         |
-| Union field `consistency_selector` . The consistency mode for the query, defaults to strong consistency. `consistency_selector` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `transaction`                                                                                                                                                     | `string ( `[`bytes`](https://developers.google.com/discovery/v1/type-format)` format)` Run the aggregation within an already active transaction. The value here is the opaque transaction ID to execute the query in. A base64-encoded string.                                                                                                                                                                                                                                                                                                                                                          |
-| `newTransaction`                                                                                                                                                  | `object ( `[`TransactionOptions`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/TransactionOptions)` )` Starts a new transaction as part of the query, defaulting to read-only. The new transaction ID will be returned as the first response in the stream.                                                                                                                                                                                                                                                                                                                           |
-| `readTime`                                                                                                                                                        | `string ( `[`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp)` format)` Executes the query at the given timestamp. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: `"2014-10-02T15:01:23Z"` , `"2014-10-02T15:01:23.045123456Z"` or `"2014-10-02T15:01:23+05:30"` . |
+| Fields                                                                                                                                                                         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `explainOptions`                                                                                                                                                               | `object ( `[`ExplainOptions`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/ExplainOptions)` )` Optional. Explain options for the query. If set, additional query statistics will be returned. If not, only query results will be returned.                                                                                                                                                                                                                                                                                                                                            |
+| The query to run. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:                                                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `structuredAggregationQuery`                                                                                                                                                   | `object ( `[`StructuredAggregationQuery`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.documents/runAggregationQuery#StructuredAggregationQuery)` )` An aggregation query.                                                                                                                                                                                                                                                                                                                                                                                         |
+| End of mutually exclusive fields.                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| The consistency mode for the query, defaults to strong consistency. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response: |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `transaction`                                                                                                                                                                  | `string ( `[`bytes`](https://developers.google.com/discovery/v1/type-format)` format)` Run the aggregation within an already active transaction. The value here is the opaque transaction ID to execute the query in. A base64-encoded string.                                                                                                                                                                                                                                                                                                                                                          |
+| `newTransaction`                                                                                                                                                               | `object ( `[`TransactionOptions`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/TransactionOptions)` )` Starts a new transaction as part of the query, defaulting to read-only. The new transaction ID will be returned as the first response in the stream.                                                                                                                                                                                                                                                                                                                           |
+| `readTime`                                                                                                                                                                     | `string ( `[`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp)` format)` Executes the query at the given timestamp. This must be a microsecond precision timestamp within the past one hour, or if Point-in-Time Recovery is enabled, can additionally be a whole minute timestamp within the past 7 days. Uses RFC 3339, where generated output will always be Z-normalized and use 0, 3, 6 or 9 fractional digits. Offsets other than "Z" are also accepted. Examples: `"2014-10-02T15:01:23Z"` , `"2014-10-02T15:01:23.045123456Z"` or `"2014-10-02T15:01:23+05:30"` . |
+| End of mutually exclusive fields.                                                                                                                                              |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 ### Response body
 
@@ -121,11 +127,12 @@ Firestore query for running an aggregation over a [`StructuredQuery`](https://do
     }
   ],
 
-  // Union field query_type can be only one of the following:
+  // The following is a list of mutually exclusive fields. At most one of the
+  // fields will be set in a response:
   "structuredQuery": {
     object (StructuredQuery)
   }
-  // End of list of possible types for union field query_type.
+  // End of mutually exclusive fields.
 }
 ```
 
@@ -151,13 +158,17 @@ Firestore query for running an aggregation over a [`StructuredQuery`](https://do
 </ul></td>
 </tr>
 <tr class="even">
-<td>Union field <code>query_type</code> . The base query to aggregate over. <code>query_type</code> can be only one of the following:</td>
+<td>The base query to aggregate over. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:</td>
 <td></td>
 </tr>
 <tr class="odd">
 <td><code>structuredQuery</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/StructuredQuery"><code>StructuredQuery</code></a><code> )</code></p>
 <p>Nested structured query.</p></td>
+</tr>
+<tr class="even">
+<td>End of mutually exclusive fields.</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -172,7 +183,8 @@ Defines an aggregation that produces a single result.
 {
   "alias": string,
 
-  // Union field operator can be only one of the following:
+  // The following is a list of mutually exclusive fields. At most one of the
+  // fields will be set in a response:
   "count": {
     object (Count)
   },
@@ -182,7 +194,7 @@ Defines an aggregation that produces a single result.
   "avg": {
     object (Avg)
   }
-  // End of list of possible types for union field operator.
+  // End of mutually exclusive fields.
 }
 ```
 
@@ -227,7 +239,7 @@ OVER (
 </ul></td>
 </tr>
 <tr class="even">
-<td>Union field <code>operator</code> . The type of aggregation to perform, required. <code>operator</code> can be only one of the following:</td>
+<td>The type of aggregation to perform, required. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:</td>
 <td></td>
 </tr>
 <tr class="odd">
@@ -244,6 +256,10 @@ OVER (
 <td><code>avg</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.documents/runAggregationQuery#Avg"><code>Avg</code></a><code> )</code></p>
 <p>Average aggregator.</p></td>
+</tr>
+<tr class="even">
+<td>End of mutually exclusive fields.</td>
+<td></td>
 </tr>
 </tbody>
 </table>

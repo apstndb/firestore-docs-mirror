@@ -12,33 +12,33 @@ This quickstart shows you how to set up Firestore, add data, and read data by us
 
 > **Note:** This quickstart uses the Firebase console instead of the Google Cloud console.
 
-1.  If you haven't already, create a Firebase project: In the [Firebase console](https://console.firebase.google.com/) , click **Add project** , then follow the on-screen instructions to create a Firebase project or to add Firebase services to an existing Google Cloud project.
+1.  In the [Firebase console](https://console.firebase.google.com/) , click **Create a new Firebase project** (or **Create a project** in the project picker), and then follow the on-screen instructions to create a Firebase project or to add Firebase services to an existing Google Cloud project.
 
 2.  In the left panel, go to **Databases & Storage** \> [**Firestore**](https://console.firebase.google.com/project/_/firestore/) .
 
-3.  Click **Create database** .
+3.  Click **Create database** (or **Add database** if your project already has a database).
 
-4.  Select a [location](https://docs.cloud.google.com/firestore/docs/locations#types) for your database.
+4.  Select **Standard edition** and then click **Next** .
+
+5.  Keep the preselected `(default)` **Database ID** (or enter a custom **Database ID** if your project is on the Blaze plan), select a [location](https://docs.cloud.google.com/firestore/docs/locations#types) for your database, and then click **Next** .
 
     If you aren't able to select a location, then your project's ["location for default Google Cloud resources"](https://docs.cloud.google.com/firestore/docs/locations#default-cloud-location) has already been set. Some of your project's resources (like the default Firestore instance) share a common location dependency, and their location can be set either during project creation or when setting up another service that shares this location dependency.
 
-5.  Select a starting mode for your Firestore Security Rules:
+6.  Select a starting mode for your Firestore Security Rules:
 
     Test mode  
     Good for getting started with the mobile and web client libraries, but allows anyone to read and overwrite your data. After testing, **make sure to review the [Secure your data](https://docs.cloud.google.com/firestore/native/docs/create-database-web-mobile-client-library#secure_your_data) section.**
 
     To get started with the web, Apple platforms, or Android SDK, select test mode.
 
-    Locked mode  
+    Production mode  
     Denies all reads and writes from mobile and web clients. Your authenticated application servers (C#, Go, Java, Node.js, PHP, Python, or Ruby) can still access your database.
 
-    To get started with the C#, Go, Java, Node.js, PHP, Python, or Ruby server client library, select locked mode.
+    To get started with the C#, Go, Java, Node.js, PHP, Python, or Ruby server client library, select production mode.
 
     Your initial set of Firestore Security Rules will apply to your default Firestore database. If you create multiple databases for your project, you can deploy Firestore Security Rules for each database.
 
-6.  Click **Create** .
-
-> **Firestore and App Engine:** You can't use both Firestore and Datastore in the same App Engine app. If you need to use Datastore with App Engine, we recommend that you use Firestore with a different project.
+7.  Click **Create** .
 
 When you enable Firestore, it also enables the API in the [Cloud API Manager](https://console.cloud.google.com/projectselector/apis/api/firestore.googleapis.com/overview) .
 
@@ -803,7 +803,7 @@ service cloud.firestore {
 }
 ```
 
-### Locked mode
+### Production mode
 
 ```
 // Deny read/write access to all users under any conditions

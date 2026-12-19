@@ -15,9 +15,12 @@ data_source: docs.cloud.google.com
 - [`BulkDeleteDocumentsMetadata`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.BulkDeleteDocumentsMetadata) (message)
 - [`BulkDeleteDocumentsRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.BulkDeleteDocumentsRequest) (message)
 - [`BulkDeleteDocumentsResponse`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.BulkDeleteDocumentsResponse) (message)
+- [`ChangeStream`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ChangeStream) (message)
 - [`CloneDatabaseMetadata`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.CloneDatabaseMetadata) (message)
 - [`CloneDatabaseRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.CloneDatabaseRequest) (message)
+- [`CollectionGroupScope`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.CollectionGroupScope) (message)
 - [`CreateBackupScheduleRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.CreateBackupScheduleRequest) (message)
+- [`CreateChangeStreamRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.CreateChangeStreamRequest) (message)
 - [`CreateDatabaseMetadata`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.CreateDatabaseMetadata) (message)
 - [`CreateDatabaseRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.CreateDatabaseRequest) (message)
 - [`CreateIndexRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.CreateIndexRequest) (message)
@@ -38,8 +41,10 @@ data_source: docs.cloud.google.com
 - [`Database.PointInTimeRecoveryEnablement`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Database.PointInTimeRecoveryEnablement) (enum)
 - [`Database.SourceInfo`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Database.SourceInfo) (message)
 - [`Database.SourceInfo.BackupSource`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Database.SourceInfo.BackupSource) (message)
+- [`DatabaseScope`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.DatabaseScope) (message)
 - [`DeleteBackupRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.DeleteBackupRequest) (message)
 - [`DeleteBackupScheduleRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.DeleteBackupScheduleRequest) (message)
+- [`DeleteChangeStreamRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.DeleteChangeStreamRequest) (message)
 - [`DeleteDatabaseMetadata`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.DeleteDatabaseMetadata) (message)
 - [`DeleteDatabaseRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.DeleteDatabaseRequest) (message)
 - [`DeleteIndexRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.DeleteIndexRequest) (message)
@@ -60,6 +65,7 @@ data_source: docs.cloud.google.com
 - [`FieldOperationMetadata.TtlConfigDelta.ChangeType`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.FieldOperationMetadata.TtlConfigDelta.ChangeType) (enum)
 - [`GetBackupRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.GetBackupRequest) (message)
 - [`GetBackupScheduleRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.GetBackupScheduleRequest) (message)
+- [`GetChangeStreamRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.GetChangeStreamRequest) (message)
 - [`GetDatabaseRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.GetDatabaseRequest) (message)
 - [`GetFieldRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.GetFieldRequest) (message)
 - [`GetIndexRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.GetIndexRequest) (message)
@@ -88,6 +94,8 @@ data_source: docs.cloud.google.com
 - [`ListBackupSchedulesResponse`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ListBackupSchedulesResponse) (message)
 - [`ListBackupsRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ListBackupsRequest) (message)
 - [`ListBackupsResponse`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ListBackupsResponse) (message)
+- [`ListChangeStreamsRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ListChangeStreamsRequest) (message)
+- [`ListChangeStreamsResponse`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ListChangeStreamsResponse) (message)
 - [`ListDatabasesRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ListDatabasesRequest) (message)
 - [`ListDatabasesResponse`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ListDatabasesResponse) (message)
 - [`ListFieldsRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ListFieldsRequest) (message)
@@ -181,6 +189,20 @@ Requires one of the following OAuth scopes:
 
 For more information, see the [Authentication Overview](https://docs.cloud.google.com/docs/authentication#authorization-gcp) .
 
+**CreateChangeStream**
+
+`rpc CreateChangeStream( `[`CreateChangeStreamRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.CreateChangeStreamRequest)` ) returns ( `[`ChangeStream`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ChangeStream)` )`
+
+Creates a new change stream for the database.
+
+Authorization scopes  
+Requires one of the following OAuth scopes:
+
+- `https://www.googleapis.com/auth/datastore`
+- `https://www.googleapis.com/auth/cloud-platform`
+
+For more information, see the [Authentication Overview](https://docs.cloud.google.com/docs/authentication#authorization-gcp) .
+
 **CreateDatabase**
 
 `rpc CreateDatabase( `[`CreateDatabaseRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.CreateDatabaseRequest)` ) returns ( `[`Operation`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.longrunning#google.longrunning.Operation)` )`
@@ -242,6 +264,20 @@ For more information, see the [Authentication Overview](https://docs.cloud.googl
 `rpc DeleteBackupSchedule( `[`DeleteBackupScheduleRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.DeleteBackupScheduleRequest)` ) returns ( `[`Empty`](https://protobuf.dev/reference/protobuf/google.protobuf/#empty)` )`
 
 Deletes a backup schedule.
+
+Authorization scopes  
+Requires one of the following OAuth scopes:
+
+- `https://www.googleapis.com/auth/datastore`
+- `https://www.googleapis.com/auth/cloud-platform`
+
+For more information, see the [Authentication Overview](https://docs.cloud.google.com/docs/authentication#authorization-gcp) .
+
+**DeleteChangeStream**
+
+`rpc DeleteChangeStream( `[`DeleteChangeStreamRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.DeleteChangeStreamRequest)` ) returns ( `[`Empty`](https://protobuf.dev/reference/protobuf/google.protobuf/#empty)` )`
+
+Deletes a change stream.
 
 Authorization scopes  
 Requires one of the following OAuth scopes:
@@ -365,6 +401,20 @@ Requires one of the following OAuth scopes:
 
 For more information, see the [Authentication Overview](https://docs.cloud.google.com/docs/authentication#authorization-gcp) .
 
+**GetChangeStream**
+
+`rpc GetChangeStream( `[`GetChangeStreamRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.GetChangeStreamRequest)` ) returns ( `[`ChangeStream`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ChangeStream)` )`
+
+Gets information about a change stream.
+
+Authorization scopes  
+Requires one of the following OAuth scopes:
+
+- `https://www.googleapis.com/auth/datastore`
+- `https://www.googleapis.com/auth/cloud-platform`
+
+For more information, see the [Authentication Overview](https://docs.cloud.google.com/docs/authentication#authorization-gcp) .
+
 **GetDatabase**
 
 `rpc GetDatabase( `[`GetDatabaseRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.GetDatabaseRequest)` ) returns ( `[`Database`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Database)` )`
@@ -454,6 +504,20 @@ For more information, see the [Authentication Overview](https://docs.cloud.googl
 `rpc ListBackups( `[`ListBackupsRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ListBackupsRequest)` ) returns ( `[`ListBackupsResponse`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ListBackupsResponse)` )`
 
 Lists all the backups.
+
+Authorization scopes  
+Requires one of the following OAuth scopes:
+
+- `https://www.googleapis.com/auth/datastore`
+- `https://www.googleapis.com/auth/cloud-platform`
+
+For more information, see the [Authentication Overview](https://docs.cloud.google.com/docs/authentication#authorization-gcp) .
+
+**ListChangeStreams**
+
+`rpc ListChangeStreams( `[`ListChangeStreamsRequest`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ListChangeStreamsRequest)` ) returns ( `[`ListChangeStreamsResponse`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ListChangeStreamsResponse)` )`
+
+Lists all change streams in a database.
 
 Authorization scopes  
 Requires one of the following OAuth scopes:
@@ -676,6 +740,22 @@ This type has no fields.
 
 The response for [`FirestoreAdmin.BulkDeleteDocuments`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.FirestoreAdmin.BulkDeleteDocuments) .
 
+## ChangeStream
+
+A Change Stream is a resource that allows users to receive change notifications from a Firestore database.
+
+| Fields                                                                                                                                                                                                                                                                                                                                           |                                                                                                                                                                                                                                                                                                                                                 |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `name`                                                                                                                                                                                                                                                                                                                                           | `string` Identifier. The external resource name of the change stream. Format `projects/{project}/databases/{database}/changeStreams/{change_stream}`                                                                                                                                                                                            |
+| `retention_period`                                                                                                                                                                                                                                                                                                                               | [`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration) Required. The retention period of the change stream. This is the amount of time a change event is available on the change stream. Must be from 1 to 7 days, inclusive. The retention_period must be in day granularity, i.e. it must be a multiple of 24 hours. |
+| `create_time`                                                                                                                                                                                                                                                                                                                                    | [`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp) Output only. The time the Change Stream was created.                                                                                                                                                                                                          |
+| `update_time`                                                                                                                                                                                                                                                                                                                                    | [`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp) Output only. The time the Change Stream was last updated.                                                                                                                                                                                                     |
+| `start_time`                                                                                                                                                                                                                                                                                                                                     | [`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp) Output only. The time the Change Stream started recording events.                                                                                                                                                                                             |
+| `etag`                                                                                                                                                                                                                                                                                                                                           | `string` Optional. An etag used to determine which version of the configuration is being edited.                                                                                                                                                                                                                                                |
+| Union field `scope` . The scope of the Change Stream determines which change events are visible to the Change Stream. If a Change Stream is scoped to a collection group and another database scoped Change Stream is enabled then the event will be recorded twice. One of the following must be set. `scope` can be only one of the following: |                                                                                                                                                                                                                                                                                                                                                 |
+| `database_scope`                                                                                                                                                                                                                                                                                                                                 | [`DatabaseScope`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.DatabaseScope) If set, the change stream is scoped to the entire database.                                                                                                                                     |
+| `collection_group_scope`                                                                                                                                                                                                                                                                                                                         | [`CollectionGroupScope`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.CollectionGroupScope) If set, the change stream is scoped to a collection group.                                                                                                                        |
+
 ## CloneDatabaseMetadata
 
 Metadata for the [`long-running operation`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.longrunning#google.longrunning.Operation) from the \[CloneDatabase\]\[google.firestore.admin.v1.CloneDatabase\] request.
@@ -701,6 +781,14 @@ The request message for [`FirestoreAdmin.CloneDatabase`](https://docs.cloud.goog
 | `encryption_config` | [`EncryptionConfig`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Database.EncryptionConfig) Optional. Encryption configuration for the cloned database. If this field is not specified, the cloned database will use the same encryption configuration as the source database, namely [`use_source_encryption`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Database.EncryptionConfig.FIELDS.google.firestore.admin.v1.Database.EncryptionConfig.SourceEncryptionOptions.google.firestore.admin.v1.Database.EncryptionConfig.use_source_encryption) . |
 | `tags`              | `map<string, string>` Optional. Immutable. Tags to be bound to the cloned database. The tags should be provided in the format of `tagKeys/{tag_key_id} -> tagValues/{tag_value_id}` .                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
+## CollectionGroupScope
+
+The change stream is scoped to a collection group. Only events associated with the given collection group are visible to the Change Stream. Only a single change stream can be enabled per collection group.
+
+| Fields                |                                               |
+|-----------------------|-----------------------------------------------|
+| `collection_group_id` | `string` Required. The collection group name. |
+
 ## CreateBackupScheduleRequest
 
 The request for [`FirestoreAdmin.CreateBackupSchedule`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.FirestoreAdmin.CreateBackupSchedule) .
@@ -709,6 +797,16 @@ The request for [`FirestoreAdmin.CreateBackupSchedule`](https://docs.cloud.googl
 |-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `parent`          | `string` Required. The parent database. Format `projects/{project}/databases/{database}`                                                                                                   |
 | `backup_schedule` | [`BackupSchedule`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.BackupSchedule) Required. The backup schedule to create. |
+
+## CreateChangeStreamRequest
+
+Request for [`FirestoreAdmin.CreateChangeStream`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.FirestoreAdmin.CreateChangeStream) .
+
+| Fields             |                                                                                                                                                                                                                                                                                                                                    |
+|--------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `parent`           | `string` Required. The parent database to create the change stream for. Format is `projects/{project}/databases/{database}` .                                                                                                                                                                                                      |
+| `change_stream`    | [`ChangeStream`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ChangeStream) Required. The change stream to create.                                                                                                                                               |
+| `change_stream_id` | `string` Required. The ID to use for the change stream, which will become the final component of the change stream's resource name. This value should be 4-63 characters. Valid characters are lowercase letters, numbers, and hyphens. The first character must be a letter, and the last character must be a letter or a number. |
 
 ## CreateDatabaseMetadata
 
@@ -766,7 +864,7 @@ A Cloud Firestore Database.
 | `delete_time`                         | [`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp) Output only. The timestamp at which this database was deleted. Only set if the database has been deleted.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `location_id`                         | `string` Required. The location of the database. Available locations are listed at <https://cloud.google.com/firestore/docs/locations> .                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `type`                                | [`DatabaseType`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Database.DatabaseType) Required. The type of the database. See <https://cloud.google.com/datastore/docs/firestore-or-datastore> for information about how to choose.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `concurrency_mode`                    | [`ConcurrencyMode`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Database.ConcurrencyMode) The concurrency control mode to use for this database. If unspecified in a CreateDatabase request, this will default based on the database edition: Optimistic for Enterprise and Pessimistic for all other databases.                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `concurrency_mode`                    | [`ConcurrencyMode`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Database.ConcurrencyMode) The default concurrency control mode to use for this database. If unspecified in a CreateDatabase request, this will default based on the database edition: Optimistic for Enterprise and Pessimistic for all other databases. While transactions can explicitly specify their own concurrency mode, this setting defines the default behavior when left unspecified. Important: This database-level setting is not respected for Firestore with MongoDB compatibility. All transactions through the MongoDB compatibility layer will use optimistic concurrency control, regardless of this setting.                                                                      |
 | `version_retention_period`            | [`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration) Output only. The period during which past versions of data are retained in the database. Any [`read`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.GetDocumentRequest.FIELDS.google.protobuf.Timestamp.google.firestore.v1.GetDocumentRequest.read_time) or [`query`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.v1#google.firestore.v1.ListDocumentsRequest.FIELDS.google.protobuf.Timestamp.google.firestore.v1.ListDocumentsRequest.read_time) can specify a `read_time` within this window, and will read the state of the database at that time. If the PITR feature is enabled, the retention period is 7 days. Otherwise, the retention period is 1 hour. |
 | `earliest_version_time`               | [`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp) Output only. The earliest timestamp at which older versions of the data can be read from the database. See \[version_retention_period\] above; this field is populated with `now - version_retention_period` . This value is continuously updated, and becomes stale the moment it is queried. If you are using this value to recover data, make sure to account for the time from the moment when the value is queried to the moment when you initiate the recovery.                                                                                                                                                                                                                                                                                 |
 | `point_in_time_recovery_enablement`   | [`PointInTimeRecoveryEnablement`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Database.PointInTimeRecoveryEnablement) Whether to enable the PITR feature on this database.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -779,9 +877,9 @@ A Cloud Firestore Database.
 | `tags`                                | `map<string, string>` Optional. Input only. Immutable. Tag keys/values directly bound to this resource. For example: "123/environment": "production", "123/costCenter": "marketing"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `etag`                                | `string` This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `database_edition`                    | [`DatabaseEdition`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Database.DatabaseEdition) Immutable. The edition of the database.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `realtime_updates_mode`               | [`RealtimeUpdatesMode`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.RealtimeUpdatesMode) Immutable. The default Realtime Updates mode to use for this database.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `firestore_data_access_mode`          | [`DataAccessMode`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Database.DataAccessMode) Optional. The Firestore API data access mode to use for this database. If not set on write: - the default value is DATA_ACCESS_MODE_DISABLED for Enterprise Edition. - the default value is DATA_ACCESS_MODE_ENABLED for Standard Edition.                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `mongodb_compatible_data_access_mode` | [`DataAccessMode`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Database.DataAccessMode) Optional. The MongoDB compatible API data access mode to use for this database. If not set on write, the default value is DATA_ACCESS_MODE_ENABLED for Enterprise Edition. The value is always DATA_ACCESS_MODE_DISABLED for Standard Edition.                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `realtime_updates_mode`               | [`RealtimeUpdatesMode`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.RealtimeUpdatesMode) Optional. The default Realtime Updates mode to use for this database.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `firestore_data_access_mode`          | [`DataAccessMode`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Database.DataAccessMode) Optional. The Firestore API data access mode to use for this database. If not set on write: - the default value is DATA_ACCESS_MODE_DISABLED for Enterprise edition. - the default value is DATA_ACCESS_MODE_ENABLED for Standard edition.                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `mongodb_compatible_data_access_mode` | [`DataAccessMode`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Database.DataAccessMode) Optional. The MongoDB compatible API data access mode to use for this database. If not set on write, the default value is DATA_ACCESS_MODE_ENABLED for Enterprise edition. The value is always DATA_ACCESS_MODE_DISABLED for Standard edition.                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `free_tier`                           | `bool` Output only. Background: Free tier is the ability of a Firestore database to use a small amount of resources every day without being charged. Once usage exceeds the free tier limit further usage is charged. Whether this database can make use of the free tier. Only one database per project can be eligible for the free tier. The first (or next) database that is created in a project without a free tier database will be marked as eligible for the free tier. Databases that are created while there is a free tier database will not be eligible for the free tier.                                                                                                                                                                                                                                                 |
 
 ## AppEngineIntegrationMode
@@ -810,8 +908,8 @@ The type of concurrency control mode for transactions.
 | Enums                           |                                                                                                                                                                                                                                                                                                        |
 |---------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `CONCURRENCY_MODE_UNSPECIFIED`  | Not used.                                                                                                                                                                                                                                                                                              |
-| `OPTIMISTIC`                    | Use optimistic concurrency control by default. This mode is available for Cloud Firestore databases. This is the default setting for Cloud Firestore Enterprise Edition databases.                                                                                                                     |
-| `PESSIMISTIC`                   | Use pessimistic concurrency control by default. This mode is available for Cloud Firestore databases. This is the default setting for Cloud Firestore Standard Edition databases.                                                                                                                      |
+| `OPTIMISTIC`                    | Use optimistic concurrency control by default. This mode is available for Cloud Firestore databases. This is the default setting for Cloud Firestore Enterprise edition databases.                                                                                                                     |
+| `PESSIMISTIC`                   | Use pessimistic concurrency control by default. This mode is available for Cloud Firestore databases. This is the default setting for Cloud Firestore Standard edition databases.                                                                                                                      |
 | `OPTIMISTIC_WITH_ENTITY_GROUPS` | Use optimistic concurrency control with entity groups by default. This mode is enabled for some databases that were automatically upgraded from Cloud Datastore to Cloud Firestore with Datastore Mode. It is not recommended for any new databases, and not supported for Firestore Native databases. |
 
 ## DataAccessMode
@@ -943,6 +1041,12 @@ Information about a backup that was used to restore a database.
 |----------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `backup` | `string` The resource name of the backup that was used to restore this database. Format: `projects/{project}/locations/{location}/backups/{backup}` . |
 
+## DatabaseScope
+
+This type has no fields.
+
+The change stream is scoped to the entire database. All events in the database are visible to the Change Stream. One Database scope Change Stream is allowed per database.
+
 ## DeleteBackupRequest
 
 The request for [`FirestoreAdmin.DeleteBackup`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.FirestoreAdmin.DeleteBackup) .
@@ -958,6 +1062,15 @@ The request for \[FirestoreAdmin.DeleteBackupSchedules\]\[\].
 | Fields |                                                                                                                                        |
 |--------|----------------------------------------------------------------------------------------------------------------------------------------|
 | `name` | `string` Required. The name of the backup schedule. Format `projects/{project}/databases/{database}/backupSchedules/{backup_schedule}` |
+
+## DeleteChangeStreamRequest
+
+Request for [`FirestoreAdmin.DeleteChangeStream`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.FirestoreAdmin.DeleteChangeStream) .
+
+| Fields |                                                                                                                                                 |
+|--------|-------------------------------------------------------------------------------------------------------------------------------------------------|
+| `name` | `string` Required. The name of the change stream to delete. Format is `projects/{project}/databases/{database}/changeStreams/{change_stream}` . |
+| `etag` | `string` Optional. The etag of the change stream to delete. If this is not the current etag of the change stream, the deletion will fail.       |
 
 ## DeleteDatabaseMetadata
 
@@ -1160,6 +1273,14 @@ The request for [`FirestoreAdmin.GetBackupSchedule`](https://docs.cloud.google.c
 |--------|----------------------------------------------------------------------------------------------------------------------------------------|
 | `name` | `string` Required. The name of the backup schedule. Format `projects/{project}/databases/{database}/backupSchedules/{backup_schedule}` |
 
+## GetChangeStreamRequest
+
+Request for [`FirestoreAdmin.GetChangeStream`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.FirestoreAdmin.GetChangeStream) .
+
+| Fields |                                                                                                                                                   |
+|--------|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| `name` | `string` Required. The name of the change stream to retrieve. Format is `projects/{project}/databases/{database}/changeStreams/{change_stream}` . |
+
 ## GetDatabaseRequest
 
 The request for [`FirestoreAdmin.GetDatabase`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.FirestoreAdmin.GetDatabase) .
@@ -1222,18 +1343,100 @@ The request for [`FirestoreAdmin.ImportDocuments`](https://docs.cloud.google.com
 
 Cloud Firestore indexes enable simple and complex queries against documents in a database.
 
-| Fields                 |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `name`                 | `string` Output only. A server defined name for this index. The form of this name for composite indexes will be: `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{composite_index_id}` For single field indexes, this field will be empty.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `query_scope`          | [`QueryScope`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Index.QueryScope) Indexes with a collection query scope specified allow queries against a collection that is the child of a specific document, specified at query time, and that has the same collection ID. Indexes with a collection group query scope specified allow queries against all collections descended from a specific document, specified at query time, and that have the same collection ID as this index.                                                                                                                                                                                                               |
-| `api_scope`            | [`ApiScope`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Index.ApiScope) The API scope supported by this index.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `fields[]`             | [`IndexField`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Index.IndexField) The fields supported by this index. For composite indexes, this requires a minimum of 2 and a maximum of 100 fields. The last field entry is always for the field path `__name__` . If, on creation, `__name__` was not specified as the last field, it will be added automatically with the same direction as that of the last field defined. If the final field in a composite index is not directional, the `__name__` will be ordered ASCENDING (unless explicitly specified). For single field indexes, this will always be exactly one entry with a field path equal to the field path of the associated field. |
-| `state`                | [`State`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Index.State) Output only. The serving state of the index.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `density`              | [`Density`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Index.Density) Immutable. The density configuration of the index.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `multikey`             | `bool` Optional. Whether the index is multikey. By default, the index is not multikey. For non-multikey indexes, none of the paths in the index definition reach or traverse an array, except via an explicit array index. For multikey indexes, at most one of the paths in the index definition reach or traverse an array, except via an explicit array index. Violations will result in errors. Note this field only applies to index with MONGODB_COMPATIBLE_API ApiScope.                                                                                                                                                                                                                                                                                       |
-| `shard_count`          | `int32` Optional. The number of shards for the index.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `unique`               | `bool` Optional. Whether it is an unique index. Unique index ensures all values for the indexed field(s) are unique across documents.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `search_index_options` | [`SearchIndexOptions`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Index.SearchIndexOptions) Optional. Options for search indexes that are at the index definition level.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+In Standard edition databases, single-field indexes are managed using the [`google.firestore.admin.v1.Field`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Field) resource, and composite indexes are managed using the [`google.firestore.admin.v1.Index`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Index) resource.
+
+In Enterprise edition databases, both single-field and composite indexes are managed using the [`google.firestore.admin.v1.Index`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Index) resource.
+
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fields</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>name</code></td>
+<td><p><code>string</code></p>
+<p>A server-defined name for this index. Output only.</p>
+<p>When used in the <a href="https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Index"><code>google.firestore.admin.v1.Index</code></a> resource, the value is of the form: <code>projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{index_id}</code></p>
+<p>When used in the <a href="https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Field"><code>google.firestore.admin.v1.Field</code></a> resource, the value is empty.</p></td>
+</tr>
+<tr class="even">
+<td><code>query_scope</code></td>
+<td><p><a href="https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Index.QueryScope"><code>QueryScope</code></a></p>
+<p>Indexes with a collection query scope specified allow queries against a collection that is the child of a specific document, specified at query time, and that has the same collection ID.</p>
+<p>Indexes with a collection group query scope specified allow queries against all collections descended from a specific document, specified at query time, and that have the same collection ID as this index.</p></td>
+</tr>
+<tr class="odd">
+<td><code>api_scope</code></td>
+<td><p><a href="https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Index.ApiScope"><code>ApiScope</code></a></p>
+<p>The API scope supported by this index.</p></td>
+</tr>
+<tr class="even">
+<td><code>fields[]</code></td>
+<td><p><a href="https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Index.IndexField"><code>IndexField</code></a></p>
+<p>The fields supported by this index.</p>
+<p>At most 100 fields may be specified.</p>
+<p>In Standard edition databases only:</p>
+<ul>
+<li>At least 2 fields must be specified.</li>
+<li>The last field entry is always for the field path <code>__name__</code> . If, on creation, <code>__name__</code> was not specified as the last field, it will be added automatically with the same direction as that of the last field defined. If the final field in the index is not directional, the <code>__name__</code> will be ordered ASCENDING (unless explicitly specified).</li>
+</ul></td>
+</tr>
+<tr class="odd">
+<td><code>state</code></td>
+<td><p><a href="https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Index.State"><code>State</code></a></p>
+<p>Output only. The serving state of the index.</p></td>
+</tr>
+<tr class="even">
+<td><code>density</code></td>
+<td><p><a href="https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Index.Density"><code>Density</code></a></p>
+<p>Immutable. The density configuration of the index.</p></td>
+</tr>
+<tr class="odd">
+<td><code>multikey</code></td>
+<td><p><code>bool</code></p>
+<p>Optional. Whether the index is multikey. By default, the index is not multikey. For non-multikey indexes, none of the paths in the index definition reach or traverse an array, except via an explicit array index. For multikey indexes, at most one of the paths in the index definition reach or traverse an array, except via an explicit array index. Violations will result in errors.</p>
+<p>Note this field only applies to index with MONGODB_COMPATIBLE_API ApiScope.</p></td>
+</tr>
+<tr class="even">
+<td><code>shard_count</code></td>
+<td><p><code>int32</code></p>
+<p>Optional. The number of physical shards for the index.</p>
+<p>In Cloud Firestore, data and index entries are stored in contiguous, ordered key ranges called splits. While document keys within a collection are hashed to distribute write traffic across splits, secondary index entries are ordered lexicographically by their indexed field values.</p>
+<p>When an index contains fields with sequential or monotonically increasing or decreasing values (such as timestamps or auto-incrementing IDs), every incoming index write targets the boundary of the index keyspace on a single split. Because sequential writes continuously advance to the newest split at the edge of the range, automatic load-based splitting cannot divide the write traffic across storage servers. Under high write rates, this concentration creates an append hotspot on that single split, resulting in elevated write latency, contention errors, and transaction aborts.</p>
+<p>Sharded indexes solve this write bottleneck by hash partitioning the secondary index keyspace. When <code>shard_count</code> is configured to N, Firestore automatically prepends a virtual computed shard field (with values from 0 to N-1) as the leading field of the index. This splits a single sequential key range into N independent key ranges, uniformly scattering adjacent writes across distinct splits and storage servers to enable linear write scaling.</p>
+<p>Query trade-offs:</p>
+<p>Hash partitioning trades query performance for write throughput. Because matching index entries are scattered across all shards, queries executing against a sharded index cannot read from a single contiguous range. The query engine must fan out parallel seeks across all N shards and merge the ordered results. Even index point lookups and queries with <code>LIMIT 1</code> must seek across all N shards.</p>
+<p>Sizing and best practices:</p>
+<ul>
+<li>Indexes cannot be updated in-place. <code>shard_count</code> is immutable once an index is created; to "reshard" an index, create a new index with the desired <code>shard_count</code> and delete the original index.</li>
+<li>Use sharded indexes only for indexes experiencing write bottlenecks (typically exceeding 500-1,000 writes/sec) on sequential or timestamp fields.</li>
+<li>Do not shard indexes on uniformly distributed fields (such as UUIDs or hash tokens), where writes naturally spread across splits without sharding. Sharding uniform indexes adds query overhead without improving write throughput.</li>
+<li>Do not shard read-heavy or low-write collections.</li>
+<li>Size <code>shard_count</code> based on expected peak write throughput. Because a single split sustains roughly 500-1,000 writes/sec on sequential keys, estimate <code>shard_count ≈ ceil(peak_write_qps / 500)</code> .</li>
+<li>e.g., 4 for up to ~2,000-4,000 writes/sec, 16 for up to ~10,000+ writes/sec.</li>
+<li>Setting an excessively high shard count produces diminishing write returns while needlessly increasing read latency and seek costs.</li>
+</ul>
+<p>If &lt;= 1, the index is unsharded (1 physical shard).</p></td>
+</tr>
+<tr class="odd">
+<td><code>unique</code></td>
+<td><p><code>bool</code></p>
+<p>Optional. Whether it is an unique index. Unique index ensures all values for the indexed field(s) are unique across documents.</p></td>
+</tr>
+<tr class="even">
+<td><code>search_index_options</code></td>
+<td><p><a href="https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Index.SearchIndexOptions"><code>SearchIndexOptions</code></a></p>
+<p>Optional. Options for search indexes that are at the index definition level. This field is only currently supported for indexes with MONGODB_COMPATIBLE_API ApiScope.</p></td>
+</tr>
+</tbody>
+</table>
 
 ## ApiScope
 
@@ -1268,7 +1471,7 @@ The density configuration for the index.
 <tr class="even">
 <td><code>SPARSE_ALL</code></td>
 <td><p>An index entry will only exist if ALL fields are present in the document.</p>
-<p>This is both the default and only allowed value for Standard Edition databases (for both Cloud Firestore <code>ANY_API</code> and Cloud Datastore <code>DATASTORE_MODE_API</code> ).</p>
+<p>This is both the default and only allowed value for Standard edition databases (for both Cloud Firestore <code>ANY_API</code> and Cloud Datastore <code>DATASTORE_MODE_API</code> ).</p>
 <p>Take for example the following document:</p>
 <pre data-fenced=""><code>{
   &quot;__name__&quot;: &quot;...&quot;,
@@ -1282,7 +1485,7 @@ The density configuration for the index.
 <tr class="odd">
 <td><code>SPARSE_ANY</code></td>
 <td><p>An index entry will exist if ANY field are present in the document.</p>
-<p>This is used as the definition of a sparse index for Enterprise Edition databases.</p>
+<p>This is used as the definition of a sparse index for Enterprise edition databases.</p>
 <p>Take for example the following document:</p>
 <pre data-fenced=""><code>{
   &quot;__name__&quot;: &quot;...&quot;,
@@ -1296,7 +1499,7 @@ The density configuration for the index.
 <tr class="even">
 <td><code>DENSE</code></td>
 <td><p>An index entry will exist regardless of if the fields are present or not.</p>
-<p>This is the default density for an Enterprise Edition database.</p>
+<p>This is the default density for an Enterprise edition database.</p>
 <p>The index will store <code>unset</code> values for fields that are not present in the document.</p></td>
 </tr>
 </tbody>
@@ -1347,9 +1550,9 @@ The configuration for how to index a field for search.
 
 The specification for how to build a geo search index for a field.
 
-| Fields                       |                                                                                                   |
-|------------------------------|---------------------------------------------------------------------------------------------------|
-| `geo_json_indexing_disabled` | `bool` Optional. Disables geoJSON indexing for the field. By default, geoJSON points are indexed. |
+| Fields                       |                                                                                                                                                                          |
+|------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `geo_json_indexing_disabled` | `bool` Optional. Disables geoJSON indexing for the field. By default, geoJSON points are indexed. Firestore GeoPoints are indexed regardless of the value of this field. |
 
 ## SearchTextIndexSpec
 
@@ -1372,19 +1575,19 @@ The specification for how to build a text search index for a field.
 
 Ways to index the text field value.
 
-| Enums                         |                                                    |
-|-------------------------------|----------------------------------------------------|
-| `TEXT_INDEX_TYPE_UNSPECIFIED` | The index type is unspecified. Not a valid option. |
-| `TOKENIZED`                   | Field values are tokenized.                        |
+| Enums                         |                                                                                                  |
+|-------------------------------|--------------------------------------------------------------------------------------------------|
+| `TEXT_INDEX_TYPE_UNSPECIFIED` | The index type is unspecified. Not a valid option.                                               |
+| `TOKENIZED`                   | Field values are tokenized. This is the only way currently supported for MONGODB_COMPATIBLE_API. |
 
 ## TextMatchType
 
 Types of text matches that are supported for the field.
 
-| Enums                         |                                                    |
-|-------------------------------|----------------------------------------------------|
-| `TEXT_MATCH_TYPE_UNSPECIFIED` | The match type is unspecified. Not a valid option. |
-| `MATCH_GLOBALLY`              | Match on any indexed field.                        |
+| Enums                         |                                                                                                  |
+|-------------------------------|--------------------------------------------------------------------------------------------------|
+| `TEXT_MATCH_TYPE_UNSPECIFIED` | The match type is unspecified. Not a valid option.                                               |
+| `MATCH_GLOBALLY`              | Match on any indexed field. This is the only way currently supported for MONGODB_COMPATIBLE_API. |
 
 ## VectorConfig
 
@@ -1505,6 +1708,22 @@ The response for [`FirestoreAdmin.ListBackups`](https://docs.cloud.google.com/fi
 |-----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `backups[]`     | [`Backup`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.Backup) List of all backups for the project.                                                                                                                                                                     |
 | `unreachable[]` | `string` List of locations that existing backups were not able to be fetched from. Instead of failing the entire requests when a single location is unreachable, this response returns a partial result set and list of locations unable to be reached here. The request can be retried against a single location to get a concrete error. |
+
+## ListChangeStreamsRequest
+
+Request for [`FirestoreAdmin.ListChangeStreams`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.FirestoreAdmin.ListChangeStreams) .
+
+| Fields   |                                                                                                                           |
+|----------|---------------------------------------------------------------------------------------------------------------------------|
+| `parent` | `string` Required. The parent database to list change streams from. Format is `projects/{project}/databases/{database}` . |
+
+## ListChangeStreamsResponse
+
+Response to [`FirestoreAdmin.ListChangeStreams`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.FirestoreAdmin.ListChangeStreams) .
+
+| Fields             |                                                                                                                                                                           |
+|--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `change_streams[]` | [`ChangeStream`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.ChangeStream) The list of change streams. |
 
 ## ListDatabasesRequest
 
@@ -1674,9 +1893,13 @@ The request for [`FirestoreAdmin.UpdateBackupSchedule`](https://docs.cloud.googl
 
 ## UpdateDatabaseMetadata
 
-This type has no fields.
-
 Metadata related to the update database operation.
+
+| Fields       |                                                                                                                                                                               |
+|--------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `start_time` | [`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp) The time this operation started.                                                            |
+| `end_time`   | [`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp) The time this operation completed. Will be unset if operation still in progress.            |
+| `state`      | [`OperationState`](https://docs.cloud.google.com/firestore/docs/reference/rpc/google.firestore.admin.v1#google.firestore.admin.v1.OperationState) The state of the operation. |
 
 ## UpdateDatabaseRequest
 

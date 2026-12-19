@@ -33,7 +33,8 @@ A message that can hold any of the supported value types.
 ```
 {
 
-  // Union field value_type can be only one of the following:
+  // The following is a list of mutually exclusive fields. At most one of the
+  // fields will be set in a response:
   "nullValue": null,
   "booleanValue": boolean,
   "integerValue": string,
@@ -59,7 +60,7 @@ A message that can hold any of the supported value types.
   "pipelineValue": {
     object (Pipeline)
   }
-  // End of list of possible types for union field value_type.
+  // End of mutually exclusive fields.
 }
 ```
 
@@ -76,7 +77,7 @@ A message that can hold any of the supported value types.
 </thead>
 <tbody>
 <tr class="odd">
-<td>Union field <code>value_type</code> . Must have a value set. <code>value_type</code> can be only one of the following:</td>
+<td>Must have a value set. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:</td>
 <td></td>
 </tr>
 <tr class="even">
@@ -110,13 +111,23 @@ A message that can hold any of the supported value types.
 <td><code>stringValue</code></td>
 <td><p><code>string</code></p>
 <p>A string value.</p>
-<p>The string, represented as UTF-8, must not exceed 1 MiB - 89 bytes. Only the first 1,500 bytes of the UTF-8 representation are considered by queries.</p></td>
+<p>In Standard edition databases:</p>
+<ul>
+<li>The string, represented as UTF-8, must not exceed 1 MiB - 89 bytes.</li>
+<li>Only the first 1,500 bytes of the UTF-8 representation are considered by queries.</li>
+</ul>
+<p>In Enterprise edition databases, there is no limit on the size of the value. However, it is still subject to document and index entry size limits.</p></td>
 </tr>
 <tr class="even">
 <td><code>bytesValue</code></td>
 <td><p><code>string ( </code><a href="https://developers.google.com/discovery/v1/type-format"><code>bytes</code></a><code> format)</code></p>
 <p>A bytes value.</p>
-<p>Must not exceed 1 MiB - 89 bytes. Only the first 1,500 bytes are considered by queries.</p>
+<p>In Standard edition databases:</p>
+<ul>
+<li>The value must not exceed 1 MiB - 89 bytes.</li>
+<li>Only the first 1,500 bytes are considered by queries.</li>
+</ul>
+<p>In Enterprise edition databases, there is no limit on the size of the value. However, it is still subject to document and index entry size limits.</p>
 <p>A base64-encoded string.</p></td>
 </tr>
 <tr class="odd">
@@ -133,7 +144,8 @@ A message that can hold any of the supported value types.
 <td><code>arrayValue</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/firestore/docs/reference/rest/Shared.Types/ArrayValue"><code>ArrayValue</code></a><code> )</code></p>
 <p>An array value.</p>
-<p>Cannot directly contain another array value, though can contain a map which contains another array.</p></td>
+<p>In Standard edition databases, an array value cannot directly contain another array value, though it can contain a map which contains another array.</p>
+<p>In Enterprise edition databases, an array value can contain another array value.</p></td>
 </tr>
 <tr class="even">
 <td><code>mapValue</code></td>
@@ -175,6 +187,10 @@ A message that can hold any of the supported value types.
 <li>Not allowed to be used when writing documents.</li>
 </ul></td>
 </tr>
+<tr class="odd">
+<td>End of mutually exclusive fields.</td>
+<td></td>
+</tr>
 </tbody>
 </table>
 
@@ -207,7 +223,7 @@ For example, the expression `like(user_name, "%alice%")` is represented as:
 
 ```
 name: "like"
-args { fieldReference: "user_name" }
+args { field_reference: "user_name" }
 args { stringValue: "%alice%" }
 ```
 

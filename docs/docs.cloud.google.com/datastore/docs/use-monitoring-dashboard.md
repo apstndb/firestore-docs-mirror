@@ -6,7 +6,7 @@ description: A highly-scalable NoSQL database for your web and mobile applicatio
 data_source: docs.cloud.google.com
 ---
 
-This page describes how to use the Cloud Monitoring dashboard to view the available metrics, create a custom dashboard, and set alerts.
+To monitor performance and latency for your Firestore in Datastore mode databases, you can use Cloud Monitoring. This document shows you how to view available metrics, create custom dashboards, and configure alerting policies.
 
 ## View Firestore in Datastore mode metrics
 

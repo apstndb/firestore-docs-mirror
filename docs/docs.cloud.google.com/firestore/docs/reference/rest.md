@@ -122,6 +122,15 @@ A regional service endpoint is a base URL that specifies the network address of 
 | [`list`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.backupSchedules/list)     | `GET /v1/{parent=projects/*/databases/*}/backupSchedules` List backup schedules.                      |
 | [`patch`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.backupSchedules/patch)   | `PATCH /v1/{backupSchedule.name=projects/*/databases/*/backupSchedules/*}` Updates a backup schedule. |
 
+## REST Resource: [v1.projects.databases.changeStreams](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.changeStreams)
+
+| Methods                                                                                                            |                                                                                                        |
+|--------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
+| [`create`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.changeStreams/create) | `POST /v1/{parent=projects/*/databases/*}/changeStreams` Creates a new change stream for the database. |
+| [`delete`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.changeStreams/delete) | `DELETE /v1/{name=projects/*/databases/*/changeStreams/*}` Deletes a change stream.                    |
+| [`get`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.changeStreams/get)       | `GET /v1/{name=projects/*/databases/*/changeStreams/*}` Gets information about a change stream.        |
+| [`list`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.changeStreams/list)     | `GET /v1/{parent=projects/*/databases/*}/changeStreams` Lists all change streams in a database.        |
+
 ## REST Resource: [v1.projects.databases.collectionGroups.fields](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/projects.databases.collectionGroups.fields)
 
 | Methods                                                                                                                    |                                                                                                                                   |

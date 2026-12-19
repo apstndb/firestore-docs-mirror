@@ -6,7 +6,7 @@ description: A highly-scalable NoSQL database for your web and mobile applicatio
 data_source: docs.cloud.google.com
 ---
 
-This page describes how to access a Firestore in Datastore mode database from different platforms.
+You can access a Firestore in Datastore mode database from applications running in Google Cloud, such as App Engine and Compute Engine, or from external platforms. This document shows you how to authenticate your application and establish database connectivity based on your hosting environment.
 
 ## Before you begin
 

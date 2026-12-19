@@ -15,7 +15,8 @@ The source could be a [`Backup`](https://docs.cloud.google.com/firestore/docs/re
 ```
 {
 
-  // Union field encryption_type can be only one of the following:
+  // The following is a list of mutually exclusive fields. At most one of the
+  // fields will be set in a response:
   "googleDefaultEncryption": {
     object (GoogleDefaultEncryptionOptions)
   },
@@ -25,16 +26,17 @@ The source could be a [`Backup`](https://docs.cloud.google.com/firestore/docs/re
   "customerManagedEncryption": {
     object (CustomerManagedEncryptionOptions)
   }
-  // End of list of possible types for union field encryption_type.
+  // End of mutually exclusive fields.
 }
 ```
 
-| Fields                                                                                                                      |                                                                                                                                                                                                                                   |
-|-----------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Union field `encryption_type` . The method for encrypting the database. `encryption_type` can be only one of the following: |                                                                                                                                                                                                                                   |
-| `googleDefaultEncryption`                                                                                                   | `object ( `[`GoogleDefaultEncryptionOptions`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/EncryptionConfig#GoogleDefaultEncryptionOptions)` )` Use Google default encryption.                                  |
-| `useSourceEncryption`                                                                                                       | `object ( `[`SourceEncryptionOptions`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/EncryptionConfig#SourceEncryptionOptions)` )` The database will use the same encryption configuration as the source.        |
-| `customerManagedEncryption`                                                                                                 | `object ( `[`CustomerManagedEncryptionOptions`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/EncryptionConfig#CustomerManagedEncryptionOptions)` )` Use Customer Managed Encryption Keys (CMEK) for encryption. |
+| Fields                                                                                                                                             |                                                                                                                                                                                                                                   |
+|----------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| The method for encrypting the database. The following is a list of mutually exclusive fields. At most one of the fields will be set in a response: |                                                                                                                                                                                                                                   |
+| `googleDefaultEncryption`                                                                                                                          | `object ( `[`GoogleDefaultEncryptionOptions`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/EncryptionConfig#GoogleDefaultEncryptionOptions)` )` Use Google default encryption.                                  |
+| `useSourceEncryption`                                                                                                                              | `object ( `[`SourceEncryptionOptions`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/EncryptionConfig#SourceEncryptionOptions)` )` The database will use the same encryption configuration as the source.        |
+| `customerManagedEncryption`                                                                                                                        | `object ( `[`CustomerManagedEncryptionOptions`](https://docs.cloud.google.com/firestore/docs/reference/rest/v1/EncryptionConfig#CustomerManagedEncryptionOptions)` )` Use Customer Managed Encryption Keys (CMEK) for encryption. |
+| End of mutually exclusive fields.                                                                                                                  |                                                                                                                                                                                                                                   |
 
 ## GoogleDefaultEncryptionOptions
 
