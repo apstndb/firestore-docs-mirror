@@ -121,6 +121,105 @@ func write(ctx context.Context, w io.Writer, projectID string, databaseID string
 }
 ```
 
+### Node.js
+
+To authenticate to Firestore, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+
+```javascript
+'use strict';
+
+const {v1} = require('@google-cloud/firestore');
+const {status} = require('@grpc/grpc-js');
+
+const client = new v1.FirestoreClient();
+
+/**
+ * Writes documents to a Firestore database using a bidirectional stream.
+ *
+ * @param {string} projectId - The Google Cloud project ID (for example, 'example-project-id')
+ * @param {string} databaseId - ID of the Firestore database, for example '(default)' or a caller-chosen custom database ID.
+ */
+async function write(projectId, databaseId) {
+  try {
+    const database = `projects/${projectId}/databases/${databaseId}`;
+    const documentPath = `${database}/documents/example-collection/example-document`;
+
+    const documentFields = {
+      title: {stringValue: 'Example Document'},
+      active: {booleanValue: true},
+    };
+
+    const writeOperation = {
+      update: {
+        name: documentPath,
+        fields: documentFields,
+      },
+    };
+
+    // Establish a bidirectional stream to send write operations
+    await new Promise((resolve, reject) => {
+      const stream = client.write({
+        otherArgs: {
+          headers: {
+            'google-cloud-resource-prefix': database,
+            'x-goog-request-params': `database=${database}`,
+          },
+        },
+      });
+
+      let initialized = false;
+
+      stream.on('data', response => {
+        if (!initialized) {
+          initialized = true;
+          stream.write({
+            streamId: response.streamId,
+            streamToken: response.streamToken,
+            writes: [writeOperation],
+          });
+          stream.end();
+          return;
+        }
+
+        if (response.commitTime) {
+          console.log(`Commit time: ${JSON.stringify(response.commitTime)}`);
+        }
+        if (response.writeResults) {
+          for (const result of response.writeResults) {
+            console.log(`Update time: ${JSON.stringify(result.updateTime)}`);
+          }
+        }
+      });
+
+      stream.on('error', err => {
+        reject(err);
+      });
+
+      stream.on('end', () => {
+        resolve();
+      });
+
+      // Initialize the stream with the target database before sending write operations
+      stream.write({database});
+    });
+  } catch (err) {
+    if (
+      err.code === status.INVALID_ARGUMENT ||
+      err.code === status.NOT_FOUND ||
+      err.code === status.PERMISSION_DENIED ||
+      err.code === status.ALREADY_EXISTS
+    ) {
+      console.error(
+        `error: failed to write to Firestore database "${databaseId}" in project "${projectId}": ${err.message}`
+      );
+    }
+    throw err;
+  }
+}
+
+module.exports = { write };
+```
+
 ## What's next
 
 To search and filter code samples for other Google Cloud products, see the [Google Cloud sample browser](https://docs.cloud.google.com/docs/samples?product=firestore) .

@@ -57,6 +57,7 @@ https://docs.cloud.google.com/datastore/docs/locations	2026-10-02T04:27:15Z
 https://docs.cloud.google.com/datastore/docs/manage-databases	2026-12-14T19:47:43Z
 https://docs.cloud.google.com/datastore/docs/multiple-range-fields	2026-12-11T17:19:54Z
 https://docs.cloud.google.com/datastore/docs/multiple-range-optimize-indexes	2026-12-18T17:11:47Z
+https://docs.cloud.google.com/datastore/docs/pass-request-tags	2026-12-29T00:39:35Z
 https://docs.cloud.google.com/datastore/docs/pitr	2026-10-02T04:27:15Z
 https://docs.cloud.google.com/datastore/docs/pre-migration/multi-r	2026-10-02T04:28:18Z
 https://docs.cloud.google.com/datastore/docs/query-explain-analyze	2026-10-02T04:27:15Z
@@ -258,7 +259,7 @@ https://docs.cloud.google.com/datastore/docs/troubleshoot-java-client	2026-12-11
 https://docs.cloud.google.com/datastore/docs/troubleshooting	2026-12-18T17:11:47Z
 https://docs.cloud.google.com/datastore/docs/ttl	2026-10-02T04:27:15Z
 https://docs.cloud.google.com/datastore/docs/understand-performance-monitoring	2026-10-02T04:27:15Z
-https://docs.cloud.google.com/datastore/docs/usage-insights	2026-12-01T04:46:17Z
+https://docs.cloud.google.com/datastore/docs/usage-insights	2026-12-29T00:39:35Z
 https://docs.cloud.google.com/datastore/docs/use-cmek	2026-12-11T17:19:54Z
 https://docs.cloud.google.com/datastore/docs/use-monitoring-dashboard	2026-12-18T17:11:47Z
 https://docs.cloud.google.com/datastore/docs/use-pitr	2026-12-11T17:20:34Z
@@ -459,7 +460,7 @@ https://docs.cloud.google.com/firestore/docs/reference/rpc/google.longrunning	20
 https://docs.cloud.google.com/firestore/docs/reference/rpc/google.rpc	2025-10-17T23:18:41Z
 https://docs.cloud.google.com/firestore/docs/reference/rpc/google.type	2025-10-17T23:18:34Z
 https://docs.cloud.google.com/firestore/docs/release-notes	2026-12-14T20:17:15Z
-https://docs.cloud.google.com/firestore/docs/samples	2026-10-02T06:02:41Z
+https://docs.cloud.google.com/firestore/docs/samples	2026-12-29T00:00:25Z
 https://docs.cloud.google.com/firestore/docs/samples/firestore-admin-firestoreadmin-backup-delete	2026-12-18T18:20:58Z
 https://docs.cloud.google.com/firestore/docs/samples/firestore-admin-firestoreadmin-backup-get	2026-12-18T18:20:58Z
 https://docs.cloud.google.com/firestore/docs/samples/firestore-admin-firestoreadmin-backups-list	2026-12-18T18:20:58Z
@@ -607,16 +608,16 @@ https://docs.cloud.google.com/firestore/docs/samples/firestore-transaction-docum
 https://docs.cloud.google.com/firestore/docs/samples/firestore-transaction-document-update-async	2026-10-02T06:02:44Z
 https://docs.cloud.google.com/firestore/docs/samples/firestore-transaction-document-update-conditional	2026-10-02T06:02:44Z
 https://docs.cloud.google.com/firestore/docs/samples/firestore-transaction-document-update-conditional-async	2026-10-02T06:02:44Z
-https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-batch-get-documents	2026-12-18T18:20:58Z
-https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-batch-write	2026-12-18T18:20:58Z
-https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-begin-transaction	2026-12-18T18:20:58Z
-https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-collectionids-list	2026-12-18T18:20:58Z
-https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-document-create	2026-12-18T18:20:58Z
-https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-document-get	2026-12-18T18:20:58Z
-https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-partition-query	2026-12-18T18:20:58Z
+https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-batch-get-documents	2026-12-29T00:00:25Z
+https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-batch-write	2026-12-29T00:00:25Z
+https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-begin-transaction	2026-12-29T00:00:25Z
+https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-collectionids-list	2026-12-29T00:00:25Z
+https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-document-create	2026-12-29T00:00:25Z
+https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-document-get	2026-12-29T00:00:25Z
+https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-partition-query	2026-12-29T00:00:25Z
 https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-run-aggregation-query	2026-12-18T18:20:58Z
-https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-run-query	2026-12-18T18:20:58Z
-https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-write	2026-12-18T18:20:58Z
+https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-run-query	2026-12-29T00:00:25Z
+https://docs.cloud.google.com/firestore/docs/samples/firestore-v1-firestore-write	2026-12-29T00:00:25Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs	2026-12-17T03:06:46Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/apis	2026-10-16T06:18:47Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/audit-logging	2026-10-02T06:02:44Z
@@ -651,6 +652,7 @@ https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-troub
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/migrate-write-to-destination	2026-12-10T20:37:13Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/optimize-query-performance	2026-10-02T06:02:44Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/overview	2026-10-02T06:02:44Z
+https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/pass-request-tags	2026-12-29T00:39:35Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/pitr	2026-12-01T17:35:22Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/query-explain	2026-10-02T06:02:44Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/query-explain-reference	2026-10-02T06:02:44Z
@@ -665,7 +667,7 @@ https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/saved-queries
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/securing-with-vpc-sc	2026-10-02T06:02:28Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/security/iam	2026-12-10T20:37:36Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/server-side-encryption	2026-09-25T07:47:05Z
-https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/storage-size	2026-12-10T20:37:13Z
+https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/storage-size	2026-12-28T22:49:03Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/supported-data-types-drivers	2026-12-10T20:37:13Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/supported-features-36	2026-12-16T19:26:24Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/supported-features-40	2026-12-16T19:26:24Z
@@ -678,7 +680,7 @@ https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/text-search	2
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/ttl	2026-12-10T20:37:13Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/understand-error-codes	2026-10-02T06:02:28Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/understand-reads-writes-scale	2026-10-02T06:02:28Z
-https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/usage-insights	2026-12-01T06:31:32Z
+https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/usage-insights	2026-12-29T00:39:35Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/use-cmek	2026-12-10T20:37:13Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/use-monitoring-dashboard	2026-12-10T20:37:13Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/use-pitr	2026-12-10T20:37:13Z
@@ -824,7 +826,7 @@ https://docs.cloud.google.com/firestore/native/docs/solutions/shard-timestamp	20
 https://docs.cloud.google.com/firestore/native/docs/solutions/workflows	2026-10-02T06:02:45Z
 https://docs.cloud.google.com/firestore/native/docs/standard-index-overview	2026-12-10T20:37:26Z
 https://docs.cloud.google.com/firestore/native/docs/standard-indexing	2026-12-16T19:45:39Z
-https://docs.cloud.google.com/firestore/native/docs/storage-size	2026-12-14T23:28:48Z
+https://docs.cloud.google.com/firestore/native/docs/storage-size	2026-12-28T22:49:03Z
 https://docs.cloud.google.com/firestore/native/docs/tags	2026-10-02T06:02:45Z
 https://docs.cloud.google.com/firestore/native/docs/text-search	2026-12-10T20:37:26Z
 https://docs.cloud.google.com/firestore/native/docs/trace-span-references	2026-10-02T06:02:45Z

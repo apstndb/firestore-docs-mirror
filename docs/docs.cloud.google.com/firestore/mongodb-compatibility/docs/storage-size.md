@@ -165,58 +165,63 @@ The total size of the change stream event is 149 bytes:
 
 ## Text search index entry size
 
-The size of a text search index entry in an index is the sum of:
+The size of a text search index entry for each indexed string value is the sum of:
 
-- The string size of the collection name
-- The size of the `_id` value
-- The sum of bytes from indexed field values (x2)
+- The [string size](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/storage-size#string-size) of the collection name
+- The size of the `_id` field value
+- Two times the [string size](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/storage-size#string-size) of the indexed field value
 - 48 additional bytes for general metadata
 
-Consider an example for an insert event for a document with `_id` `my_task_id` in the `tasks` collection:
+Consider a document in the `tasks` collection:
 
-```javascript
+```json
 {
-    "_id": "my_place",
-     "type": "Restaurant",
-     "visited": false,
-     "priority": 1,
-     "location": GeoPoint(longitude, latitude)
+  "_id": "my_task_id",
+  "type": "Personal",
+  "done": false,
+  "priority": 1,
+  "description": "Learn Cloud Firestore"
 }
 ```
 
-The total size of a text search index entry on `description` is 105 bytes based on:
+For a text search index on the `description` field, the total size of the entry is 109 bytes:
 
 - 6 bytes for the collection name `tasks`
-- 11 bytes for the `_id` value
-- 44 bytes, based on 22 bytes for the `description` field x2
+- 11 bytes for the `_id` field value
+- 44 bytes for the `description` field value (22 bytes × 2)
 - 48 additional bytes for general metadata
 
 ## Geospatial index entry size
 
-The size of a geospatial index entry in an index is the sum of:
+The size of a geospatial index entry for each indexed geo point value is the sum of:
 
-- The string size of the collection name
-- The size of the `_id` value
-- 128 bytes for each indexed geo point
+- The [string size](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/storage-size#string-size) of the collection name
+- The size of the `_id` field value
+- The [string size](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/storage-size#string-size) of the indexed field name (for nested fields, the sum of the string sizes of each segment in the field path)
+- 128 bytes for the indexed geo point
 - 48 additional bytes for general metadata
 
-Consider an example for an insert event for a document with `_id` `my_place` in the `places` collection:
+Consider a document in the `places` collection:
 
-```javascript
+```json
 {
-    "_id": "my_place",
-     "type": "Restaurant",
-     "visited": false,
-     "priority": 1,
-     "location": GeoPoint(longitude, latitude)
+  "_id": "my_place",
+  "type": "Restaurant",
+  "visited": false,
+  "priority": 1,
+  "location": {
+    "type": "Point",
+    "coordinates": [-122.084, 37.4221]
+  }
 }
 ```
 
-The total size of a geospatial index entry on `location` is 192 bytes based on:
+For a geospatial index on the `location` field, the total size of the entry is 201 bytes:
 
 - 7 bytes for the collection name `places`
-- 9 bytes for the document ID
-- 128 bytes for the `location` field
+- 9 bytes for the `_id` field value
+- 9 bytes for the `location` field name
+- 128 bytes for the `location` field value
 - 48 additional bytes for general metadata
 
 ## What's next

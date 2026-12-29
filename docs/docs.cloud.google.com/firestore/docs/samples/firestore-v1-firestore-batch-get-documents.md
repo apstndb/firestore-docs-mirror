@@ -68,6 +68,57 @@ func batchGetDocuments(ctx context.Context, w io.Writer, projectID string, datab
 }
 ```
 
+### Node.js
+
+To authenticate to Firestore, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+
+```javascript
+const {v1} = require('@google-cloud/firestore');
+const {status} = require('@grpc/grpc-js');
+
+const client = new v1.FirestoreClient();
+
+/**
+ * Retrieves documents in batches from Firestore.
+ *
+ * @param {string} projectId - The Google Cloud project ID.
+ * @param {string} databaseId - The ID of the Firestore database, typically '(default)'.
+ * @param {string} collectionId - The ID of the Firestore collection containing the target documents.
+ * @param {string} documentId - The ID of the Firestore document to retrieve.
+ */
+async function batchGetDocuments(projectId, databaseId, collectionId, documentId) {
+  try {
+    const database = `projects/${projectId}/databases/${databaseId}`;
+    const documents = [
+      `projects/${projectId}/databases/${databaseId}/documents/${collectionId}/${documentId}`,
+    ];
+
+    const stream = client.batchGetDocuments({
+      database,
+      documents,
+    });
+
+    for await (const response of stream) {
+      if (response.found) {
+        console.log(`Found document: ${response.found.name}`);
+      } else if (response.missing) {
+        console.log(`Missing document: ${response.missing}`);
+      }
+    }
+  } catch (err) {
+    if (err.code === status.NOT_FOUND) {
+      console.error(
+        `Error: Check that the resource exists and the ID is correct: ${err.message}`
+      );
+    } else {
+      console.error(
+        `Error: BatchGetDocuments request failed for document ${documentId} in project ${projectId}: ${err.message}`
+      );
+    }
+  }
+}
+```
+
 ### Python
 
 To authenticate to Firestore, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .

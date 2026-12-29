@@ -82,6 +82,8 @@ The GroupBy section organizes usage metrics based on dimensions determined by th
 - **Namespace** : Available when the Datastore API is enabled.
 - **Kind** : Generally available across all API configurations.
 
+To learn how to pass request tags, see [Pass request tags](https://docs.cloud.google.com/datastore/docs/pass-request-tags) ( [Preview](https://cloud.google.com/products#product-launch-stages) ).
+
 ## Usage insights data
 
 Usage insights in the Google Cloud console displays the following fields:

@@ -229,57 +229,55 @@ For a composite index with collection group scope that indexes the `done` and `p
 
 ## Text search index entry size
 
-The size of a text search index entry in an index is the sum of:
+The size of a text search index entry for each indexed field value is the sum of:
 
-- The string size of the collection name
-- The size of the document ID value
-- The sum of bytes from indexed field values (x2)
-- 48 additional bytes for general metadata
+- The [document name size](https://docs.cloud.google.com/firestore/native/docs/storage-size#document-name-size) of the indexed document
+- Two times the [string size](https://docs.cloud.google.com/firestore/native/docs/storage-size#string-size) of the indexed field value
+- 32 additional bytes for general metadata
 
-Consider an example for an insert event for a document with document ID `my_task_id` in the `tasks` collection:
+Consider a document in the subcollection `users/jeff/tasks` with a string document ID of `my_task_id` :
 
-```javascript
+```json
 {
-     "type": "Personal",
-     "done": false,
-     "priority": 1,
-     "description": "Learn Cloud Firestore"
+  "type": "Personal",
+  "done": false,
+  "priority": 1,
+  "description": "Learn Cloud Firestore"
 }
 ```
 
-The total size of a text search index entry on `description` is 105 bytes based on:
+For a text search index on the `description` field, the total size of the entry is 120 bytes:
 
-- 6 bytes for the collection name `tasks`
-- 11 bytes for the document ID value
-- 44 bytes, based on 22 bytes for the `description` field x2
-- 48 additional bytes for general metadata
+- 44 bytes for the document name `users/jeff/tasks/my_task_id`
+- 44 bytes for the `description` field value (22 bytes × 2)
+- 32 additional bytes for general metadata
 
 ## Geospatial index entry size
 
-The size of a geospatial index entry in an index is the sum of:
+The size of a geospatial index entry for each indexed geo point value is the sum of:
 
-- The string size of the collection name
-- The size of the document ID value
-- 128 bytes for each indexed geo point
-- 48 additional bytes for general metadata
+- The [document name size](https://docs.cloud.google.com/firestore/native/docs/storage-size#document-name-size) of the indexed document
+- The [string size](https://docs.cloud.google.com/firestore/native/docs/storage-size#string-size) of the indexed field name (for nested fields, the sum of the string sizes of each segment in the field path)
+- 128 bytes for the indexed geo point
+- 32 additional bytes for general metadata
 
-Consider an example for an insert event for a document with document ID `my_place` in the `places` collection:
+Consider a document in the subcollection `users/jeff/places` with a string document ID of `my_place` :
 
 ```javascript
 {
-     "type": "Restaurant",
-     "visited": false,
-     "priority": 1,
-     "location": GeoPoint(longitude, latitude)
+  "type": "Restaurant",
+  "visited": false,
+  "priority": 1,
+  "location": GeoPoint(37.4221, -122.084)
 }
 ```
 
-The total size of a geospatial index entry on `location` is 192 bytes based on:
+For a geospatial index on the `location` field, the total size of the entry is 212 bytes:
 
-- 7 bytes for the collection name `places`
-- 9 bytes for the document ID
-- 128 bytes for the `location` field
-- 48 additional bytes for general metadata
+- 43 bytes for the document name `users/jeff/places/my_place`
+- 9 bytes for the `location` field name
+- 128 bytes for the `location` field value
+- 32 additional bytes for general metadata
 
 ## What's next
 

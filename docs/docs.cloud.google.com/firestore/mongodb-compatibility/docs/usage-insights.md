@@ -83,6 +83,8 @@ It is important to note that the sum of metrics in the GroupBy section might not
 
   For example, a database primarily using the Firestore MongoDB compatibility operations will default to **Collection** for its usage breakdown.
 
+  To learn how to pass request tags, see [Pass request tags](https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/pass-request-tags) ( [Preview](https://cloud.google.com/products#product-launch-stages) ).
+
   ## Usage insights data
 
   Usage insights in the Google Cloud console displays the following fields:

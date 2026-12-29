@@ -56,6 +56,47 @@ func getDocument(ctx context.Context, w io.Writer, projectID string, documentPat
 }
 ```
 
+### Node.js
+
+To authenticate to Firestore, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
+
+```javascript
+const {v1} = require('@google-cloud/firestore');
+const {status} = require('@grpc/grpc-js');
+
+const client = new v1.FirestoreClient();
+
+/**
+ * Retrieves a Firestore document using the Firestore API.
+ *
+ * @param {string} projectId - The Google Cloud project ID.
+ * @param {string} databaseId - The Firestore database ID, such as '(default)'.
+ * @param {string} documentPath - The relative slash-separated path of the document within the database.
+ */
+async function getDocument(projectId, databaseId, documentPath) {
+  try {
+    const name = `projects/${projectId}/databases/${databaseId}/documents/${documentPath}`;
+    const request = {
+      name,
+    };
+
+    const [document] = await client.getDocument(request);
+
+    console.log(`Retrieved document: ${document.name}`);
+  } catch (err) {
+    if (err.code === status.NOT_FOUND) {
+      console.error(
+        `Error: Check that the document exists and the document path is correct: ${err.message}`
+      );
+    } else {
+      console.error(
+        `Error: Failed to retrieve document ${documentPath} in database ${databaseId} for project ${projectId}: ${err.message}`
+      );
+    }
+  }
+}
+```
+
 ### Python
 
 To authenticate to Firestore, set up Application Default Credentials. For more information, see [Set up authentication for a local development environment](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) .
