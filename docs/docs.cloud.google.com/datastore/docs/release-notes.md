@@ -12,6 +12,12 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/datastore-release-notes.xml) directly.
 
+## December 29, 2026
+
+Feature
+
+Requests tags are available for Datastore. These tags let you attach custom tags to database requests. You can then use these tags to analyze requests in the usage insights dashboard. This feature is in [Preview](https://cloud.google.com/products#product-launch-stages) . For more information, see [Pass requests tags](https://docs.cloud.google.com/datastore/docs/pass-request-tags) .
+
 ## December 09, 2026
 
 Feature

@@ -159,7 +159,7 @@ https://docs.cloud.google.com/datastore/docs/reference/data/rpc/google.type	2025
 https://docs.cloud.google.com/datastore/docs/reference/gql_reference	2026-10-02T04:28:18Z
 https://docs.cloud.google.com/datastore/docs/reference/libraries	2026-12-13T17:17:04Z
 https://docs.cloud.google.com/datastore/docs/regional-endpoints	2026-12-11T17:19:54Z
-https://docs.cloud.google.com/datastore/docs/release-notes	2026-12-10T01:39:53Z
+https://docs.cloud.google.com/datastore/docs/release-notes	2026-12-30T04:11:58Z
 https://docs.cloud.google.com/datastore/docs/reliability-recommender	2026-10-02T04:27:15Z
 https://docs.cloud.google.com/datastore/docs/resources	2026-10-02T04:27:15Z
 https://docs.cloud.google.com/datastore/docs/restore-in-place	2026-12-11T17:19:54Z
@@ -658,7 +658,7 @@ https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/query-explain
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/query-explain-reference	2026-10-02T06:02:44Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/query-insights	2026-11-16T08:44:42Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/querydata	2026-12-01T06:31:32Z
-https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/release-notes	2026-12-14T20:17:37Z
+https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/release-notes	2026-12-30T05:32:42Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/reliability-recommender	2026-12-10T20:37:13Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/resolve-latency	2026-10-02T06:02:28Z
 https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/resources	2026-10-16T06:18:47Z
